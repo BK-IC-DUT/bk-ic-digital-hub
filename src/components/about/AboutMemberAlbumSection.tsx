@@ -9,9 +9,11 @@ import {
   Search,
   ZoomIn,
   Sparkles,
-  BookOpen
+  BookOpen,
+  X
 } from 'lucide-react';
 import { ImageLightboxModal } from '../common/ImageLightboxModal';
+import { SectionHeading } from '../editorial/SectionHeading';
 
 export const DEFAULT_MEMBER_AVATAR = '/imageAVT/defaults.jpg';
 export const AVATAR_VERSION = 'v=20261120c';
@@ -444,8 +446,33 @@ export const ALBUM_DATA: DepartmentGroup[] = [
   }
 ];
 
+const DEPT_BADGE_CONFIG: Record<string, { label: string; badge: string; bg: string }> = {
+  'Ban chủ nhiệm': {
+    label: 'BCN',
+    badge: 'bg-amber-500 text-white shadow-sm shadow-amber-500/30',
+    bg: 'border-amber-200/80 bg-amber-50/80 text-amber-800'
+  },
+  'Ban điều hành': {
+    label: 'BĐH',
+    badge: 'bg-[#0284C7] text-white shadow-sm shadow-sky-500/30',
+    bg: 'border-sky-200/80 bg-sky-50/80 text-sky-800'
+  },
+  'Ban thành viên': {
+    label: 'BTV',
+    badge: 'bg-[#1749B5] text-white shadow-sm shadow-blue-500/30',
+    bg: 'border-blue-200/80 bg-blue-50/80 text-[#1749B5]'
+  }
+};
+
+const getDeptConfig = (deptName: string) => {
+  const normalized = deptName.toLowerCase();
+  if (normalized.includes('chủ nhiệm')) return DEPT_BADGE_CONFIG['Ban chủ nhiệm'];
+  if (normalized.includes('điều hành')) return DEPT_BADGE_CONFIG['Ban điều hành'];
+  return DEPT_BADGE_CONFIG['Ban thành viên'];
+};
+
 export const AboutMemberAlbumSection: React.FC = () => {
-  const [selectedDeptId, setSelectedDeptId] = useState<'bcn' | 'bdh' | 'btv'>('bcn');
+  const [selectedDeptId, setSelectedDeptId] = useState<'all' | 'bcn' | 'bdh' | 'btv'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [albumData, setAlbumData] = useState<DepartmentGroup[]>(ALBUM_DATA);
 
@@ -529,20 +556,32 @@ export const AboutMemberAlbumSection: React.FC = () => {
   }, [avatarRegistry]);
 
   const totalMembersCount = albumData.reduce((acc, d) => acc + d.members.length, 0);
-  const activeDept = albumData.find((d) => d.id === selectedDeptId) || albumData[0];
+
+  const allMembers = useMemo(() => {
+    return albumData.flatMap((d) => d.members);
+  }, [albumData]);
+
+  const currentMembersPool = useMemo(() => {
+    if (selectedDeptId === 'all') return allMembers;
+    const dept = albumData.find((d) => d.id === selectedDeptId);
+    return dept ? dept.members : allMembers;
+  }, [selectedDeptId, albumData, allMembers]);
+
+  const activeDept = albumData.find((d) => d.id === selectedDeptId);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const filteredMembers = useMemo(() => {
-    if (!normalizedQuery) return activeDept.members;
-    return activeDept.members.filter((m) =>
+    if (!normalizedQuery) return currentMembersPool;
+    return currentMembersPool.filter((m) =>
       m.fullName.toLowerCase().includes(normalizedQuery) ||
       m.faculty.toLowerCase().includes(normalizedQuery) ||
       m.studentId.toLowerCase().includes(normalizedQuery) ||
       (m.memberId && m.memberId.toLowerCase().includes(normalizedQuery)) ||
       (m.classId && m.classId.toLowerCase().includes(normalizedQuery)) ||
-      m.position.toLowerCase().includes(normalizedQuery)
+      m.position.toLowerCase().includes(normalizedQuery) ||
+      m.departmentName.toLowerCase().includes(normalizedQuery)
     );
-  }, [activeDept, normalizedQuery]);
+  }, [currentMembersPool, normalizedQuery]);
 
   const openMemberLightbox = useCallback((member: MemberItem) => {
     const activePhoto = getActiveAvatar(member.studentId);
@@ -558,86 +597,111 @@ export const AboutMemberAlbumSection: React.FC = () => {
 
   return (
     <section id="album" className="relative scroll-mt-24 py-10 sm:py-14">
-      {/* Top Archive Hero Banner (Modeled directly after DUT AI Archive) */}
-      <div className="rounded-[32px] bg-gradient-to-r from-[#1749B5] via-[#2052D9] to-[#0D2E7C] p-7 sm:p-10 md:p-12 text-white relative overflow-hidden shadow-xl shadow-blue-950/15">
-        {/* Ambient Glows */}
-        <div className="absolute top-0 right-0 w-80 h-80 bg-radial from-white/15 to-transparent blur-2xl pointer-events-none" />
-        <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-radial from-[#6B9DFF]/20 to-transparent blur-3xl pointer-events-none" />
-
-        {/* Top Right Book Icon matching reference UI */}
-        <div className="absolute top-6 right-6 sm:top-8 sm:right-8 z-20">
-          <div className="p-2.5 rounded-2xl bg-white/10 border border-white/20 text-white/80 backdrop-blur-md hover:bg-white/20 transition-colors">
-            <BookOpen className="w-5 h-5 text-white/90" />
-          </div>
+      {/* ===================================================================== */}
+      {/* 1. TOP HEADER & KEY INSTITUTIONAL STATS (LIGHT EDITORIAL SHOWCASE)    */}
+      {/* ===================================================================== */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end pb-8 border-b border-slate-200/80">
+        <div className="lg:col-span-7">
+          <SectionHeading
+            eyebrow="06 • KHO LƯU TRỮ THÀNH VIÊN (GEN 1 ARCHIVE)"
+            title="Tập thể Thành viên BK-IC"
+            subtitle="Ghi dấu hành trình cống hiến, tài năng và ngọn lửa đam mê sáng tạo của thế hệ thành viên sáng lập (GEN 1) – những mảnh ghép tạo nên bản sắc Bách Khoa Innovation Club."
+          />
         </div>
 
-        <div className="relative z-10 max-w-4xl space-y-6">
-          {/* Eyebrow Tag */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-xs font-semibold tracking-wide text-white">
-            <Sparkles className="w-3.5 h-3.5 text-[#93C5FD]" />
-            <span className="uppercase font-mono text-[11px]">KHO LƯU TRỮ THÀNH VIÊN • GEN 1 ARCHIVE</span>
+        {/* 4 Stat Badges in a crisp, light, elegant grid */}
+        <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3">
+          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-[#1749B5]/40 transition-colors">
+            <span className="text-2xl sm:text-3xl font-black text-[#1749B5] font-mono block">
+              {totalMembersCount}
+            </span>
+            <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide block mt-1">
+              Thành viên GEN 1
+            </span>
           </div>
 
-          {/* Main Headline */}
-          <div className="space-y-3">
-            <h3 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight">
-              Tập thể Thành viên BK-IC
-            </h3>
-            <p className="text-slate-200 text-xs sm:text-base leading-relaxed max-w-2xl font-normal">
-              Ghi dấu hành trình cống hiến, tài năng và ngọn lửa đam mê sáng tạo của thế hệ thành viên sáng lập (GEN 1) – những mảnh ghép tạo nên bản sắc Bách Khoa Innovation Club.
-            </p>
+          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-[#1749B5]/40 transition-colors">
+            <span className="text-2xl sm:text-3xl font-black text-[#0284C7] font-mono block">
+              03
+            </span>
+            <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide block mt-1">
+              Ban Chuyên trách
+            </span>
           </div>
 
-          {/* Compact Stat Badge Pill Row */}
-          <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
-            <div className="p-4 sm:p-5 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md text-center min-w-[110px] sm:min-w-[130px] space-y-1">
-              <span className="text-2xl sm:text-3xl font-black text-white font-mono block">
-                {totalMembersCount}
-              </span>
-              <span className="text-[10px] sm:text-xs font-semibold text-slate-200 uppercase tracking-wider block">
-                Thành viên GEN 1
-              </span>
-            </div>
+          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-[#1749B5]/40 transition-colors">
+            <span className="text-2xl sm:text-3xl font-black text-emerald-600 font-mono block">
+              100%
+            </span>
+            <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide block mt-1">
+              Đổi mới Sáng tạo
+            </span>
+          </div>
 
-            <div className="p-4 sm:p-5 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md text-center min-w-[110px] sm:min-w-[130px] space-y-1">
-              <span className="text-2xl sm:text-3xl font-black text-white font-mono block">
-                03
-              </span>
-              <span className="text-[10px] sm:text-xs font-semibold text-slate-200 uppercase tracking-wider block">
-                Ban Hoạt động
-              </span>
-            </div>
-
-            <div className="p-4 sm:p-5 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md text-center min-w-[110px] sm:min-w-[130px] space-y-1">
-              <span className="text-2xl sm:text-3xl font-black text-white font-mono block">
-                GEN 1
-              </span>
-              <span className="text-[10px] sm:text-xs font-semibold text-slate-200 uppercase tracking-wider block">
-                Khóa Sáng lập 2026
-              </span>
-            </div>
+          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-[#1749B5]/40 transition-colors">
+            <span className="text-2xl sm:text-3xl font-black text-slate-800 font-mono block">
+              2026
+            </span>
+            <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide block mt-1">
+              Khóa Sáng lập
+            </span>
           </div>
         </div>
       </div>
 
-      {/* Filter and Navigation Toolbar */}
-      <div className="mt-8 sm:mt-10 flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-slate-200/80">
-        {/* Search Input Bar with Icon */}
-        <div className="w-full md:max-w-xs">
+      {/* ===================================================================== */}
+      {/* 2. FILTER AND NAVIGATION TOOLBAR                                      */}
+      {/* ===================================================================== */}
+      <div className="mt-8 sm:mt-10 flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200/80">
+        {/* Search Input Bar */}
+        <div className="w-full md:max-w-sm">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Tìm tên, khoa, lớp, MSSV, mã TV..."
-              className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#1749B5]/20 focus:border-[#1749B5] transition"
+              placeholder="Tìm theo tên, MSSV, khoa, lớp, ban..."
+              className="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-white border border-slate-200 text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#1749B5]/20 focus:border-[#1749B5] transition shadow-2xs"
             />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 cursor-pointer"
+                title="Xóa tìm kiếm"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
           </div>
         </div>
 
-        {/* 3 Department Filter Pills */}
-        <div className="flex flex-wrap gap-3">
+        {/* Multi-mode Department Filter Pills */}
+        <div className="flex flex-wrap items-center gap-2">
+          {/* All Members Button */}
+          <button
+            type="button"
+            onClick={() => setSelectedDeptId('all')}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-semibold transition-all duration-200 cursor-pointer ${
+              selectedDeptId === 'all'
+                ? 'bg-[#0B1536] text-white shadow-md shadow-slate-900/15'
+                : 'bg-white text-slate-700 border border-slate-200/90 hover:bg-slate-50'
+            }`}
+          >
+            <span>Tất cả</span>
+            <span
+              className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                selectedDeptId === 'all'
+                  ? 'bg-white/20 text-white'
+                  : 'bg-slate-100 text-slate-600'
+              }`}
+            >
+              {totalMembersCount}
+            </span>
+          </button>
+
+          {/* Department Pills */}
           {albumData.map((dept) => {
             const isSelected = dept.id === selectedDeptId;
             return (
@@ -645,15 +709,14 @@ export const AboutMemberAlbumSection: React.FC = () => {
                 key={dept.id}
                 type="button"
                 onClick={() => setSelectedDeptId(dept.id)}
-                className={`inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs font-semibold transition-all duration-200 cursor-pointer ${
                   isSelected
-                    ? 'bg-[#10182D] text-white shadow-md shadow-slate-900/10'
+                    ? 'bg-[#0B1536] text-white shadow-md shadow-slate-900/15'
                     : 'bg-white text-slate-700 border border-slate-200/90 hover:bg-slate-50'
                 }`}
               >
-                {/* Number Circle Badge */}
                 <span
-                  className={`h-5 w-5 rounded-full flex items-center justify-center font-mono text-[10px] font-bold ${
+                  className={`h-4 w-4 rounded-full flex items-center justify-center font-mono text-[9px] font-bold ${
                     isSelected
                       ? 'bg-[#1749B5] text-white'
                       : 'bg-blue-50 text-[#1749B5]'
@@ -662,12 +725,16 @@ export const AboutMemberAlbumSection: React.FC = () => {
                   {dept.num}
                 </span>
 
-                {/* Dept Name */}
                 <span>{dept.name}</span>
 
-                {/* Member Count Badge */}
-                <span className={`text-[11px] font-normal ${isSelected ? 'text-slate-300' : 'text-slate-400'}`}>
-                  {dept.members.length} thành viên
+                <span
+                  className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                    isSelected
+                      ? 'bg-white/20 text-white'
+                      : 'bg-slate-100 text-slate-600'
+                  }`}
+                >
+                  {dept.members.length}
                 </span>
               </button>
             );
@@ -675,43 +742,73 @@ export const AboutMemberAlbumSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Active Department Content Showcase */}
-      <div className="mt-8 space-y-6">
-        {/* Department Title & Description Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2 border-b border-slate-100">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#1749B5] uppercase tracking-wider font-mono">
-              <Layers className="h-3.5 w-3.5" />
-              <span>{activeDept.num} • {activeDept.name}</span>
+      {/* ===================================================================== */}
+      {/* 3. ACTIVE CONTEXT BANNER / SHOWCASE HEADER                            */}
+      {/* ===================================================================== */}
+      <div className="mt-6 mb-8">
+        {selectedDeptId === 'all' ? (
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r from-slate-50 via-blue-50/30 to-sky-50/40 border border-slate-200/80">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#1749B5] uppercase tracking-wider font-mono">
+                <Layers className="h-3.5 w-3.5 text-[#0284C7]" />
+                <span>TOÀN THỂ THẾ HỆ SÁNG LẬP • GEN 1</span>
+              </div>
+              <h4 className="text-lg sm:text-xl font-bold text-slate-900">
+                30 Gương mặt Tiên phong BK-IC
+              </h4>
+              <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
+                Đội ngũ nhân sự hội tụ từ các khoa chuyên ngành khác nhau của Trường Đại học Bách khoa (DUT), cùng chung sứ mệnh phát triển hệ sinh thái Đổi mới Sáng tạo.
+              </p>
             </div>
-            <h4 className="text-xl sm:text-2xl font-black text-[#10182D] tracking-tight">
-              {activeDept.headline}
-            </h4>
-            <p className="text-xs sm:text-sm text-[#475467] leading-relaxed max-w-3xl">
-              {activeDept.description}
-            </p>
+            <div className="shrink-0 self-start sm:self-center">
+              <span className="text-xs font-mono font-bold text-[#1749B5] bg-white border border-blue-200/80 px-3 py-1.5 rounded-xl shadow-2xs">
+                Hiển thị: {filteredMembers.length} / {totalMembersCount} thành viên
+              </span>
+            </div>
           </div>
+        ) : (
+          activeDept && (
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r from-slate-50 via-blue-50/30 to-sky-50/40 border border-slate-200/80">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-2 text-xs font-bold text-[#1749B5] uppercase tracking-wider font-mono">
+                  <Layers className="h-3.5 w-3.5 text-[#0284C7]" />
+                  <span>{activeDept.num} • {activeDept.name}</span>
+                </div>
+                <h4 className="text-lg sm:text-xl font-bold text-slate-900">
+                  {activeDept.headline}
+                </h4>
+                <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
+                  {activeDept.description}
+                </p>
+              </div>
+              <div className="shrink-0 self-start sm:self-center">
+                <span className="text-xs font-mono font-bold text-[#1749B5] bg-white border border-blue-200/80 px-3 py-1.5 rounded-xl shadow-2xs">
+                  {activeDept.shortName} • {filteredMembers.length} thành viên
+                </span>
+              </div>
+            </div>
+          )
+        )}
+      </div>
 
-          <div className="shrink-0 text-right">
-            <span className="text-xs font-mono font-bold text-[#1749B5] bg-blue-50 border border-blue-200/80 px-3 py-1 rounded-full">
-              GEN 1 • {activeDept.shortName} ({activeDept.members.length})
-            </span>
-          </div>
-        </div>
+      {/* ===================================================================== */}
+      {/* 4. MEMBER GRID — MODERN PERSONA BADGE CARDS                          */}
+      {/* ===================================================================== */}
+      {filteredMembers.length > 0 ? (
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+          {filteredMembers.map((member) => {
+            const deptConfig = getDeptConfig(member.departmentName);
 
-        {/* Member Grid — Modern 4-column cards with vertical portrait photos */}
-        {filteredMembers.length > 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-            {filteredMembers.map((member) => (
+            return (
               <div
                 key={member.id}
                 style={{ contentVisibility: 'auto', containIntrinsicSize: '280px 420px' }}
-                className="group relative rounded-2xl border border-slate-200/90 bg-white p-3 sm:p-4 shadow-xs hover:border-[#1749B5] hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+                className="group relative rounded-3xl border border-slate-200/90 bg-white hover:border-[#1749B5]/70 hover:shadow-xl hover:shadow-blue-900/10 transition-all duration-300 flex flex-col justify-between overflow-hidden"
               >
-                {/* Top: Vertical Portrait Photograph Container */}
+                {/* Top: Vertical Portrait Container */}
                 <div
                   onClick={() => openMemberLightbox(member)}
-                  className="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-gradient-to-br from-slate-100 to-slate-200 cursor-zoom-in group/img"
+                  className="relative aspect-[3/4] w-full overflow-hidden bg-gradient-to-br from-slate-100 to-slate-200 cursor-zoom-in group/img"
                   title="Bấm để xem ảnh chi tiết"
                 >
                   <img
@@ -721,7 +818,7 @@ export const AboutMemberAlbumSection: React.FC = () => {
                     height={400}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-top group-hover/img:scale-105 transition-transform duration-500 ease-out"
                     onError={(e) => {
                       const img = e.currentTarget;
                       img.onerror = null;
@@ -731,78 +828,120 @@ export const AboutMemberAlbumSection: React.FC = () => {
                     }}
                   />
 
+                  {/* Soft Bottom Vignette for Contrast */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-80 group-hover/img:opacity-60 transition-opacity pointer-events-none" />
+
+                  {/* Top Badges */}
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10 pointer-events-none">
+                    <span
+                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase shadow-sm backdrop-blur-md ${
+                        deptConfig.badge
+                      }`}
+                    >
+                      {deptConfig.label}
+                    </span>
+
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-black/45 text-white backdrop-blur-md border border-white/20">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span>GEN 1</span>
+                    </span>
+                  </div>
+
                   {/* Hover Overlay with Action Pill */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-end justify-between p-2.5">
-                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-white bg-slate-900/70 backdrop-blur-md px-2 py-0.5 rounded-full border border-white/20">
-                      <ZoomIn className="h-3 w-3 text-[#93C5FD]" />
-                      <span>Xem chi tiết</span>
+                  <div className="absolute inset-0 bg-slate-950/20 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-slate-900/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/30 shadow-lg transform group-hover/img:scale-105 transition-transform">
+                      <ZoomIn className="h-3.5 w-3.5 text-[#38BDF8]" />
+                      <span>Phóng to ảnh</span>
                     </span>
-                    <span className="text-[10px] font-mono text-white/90 bg-slate-900/70 backdrop-blur-md px-1.5 py-0.5 rounded border border-white/20">
-                      {member.studentId}
+                  </div>
+
+                  {/* Bottom Photo Strip: Student ID & Class */}
+                  <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-white/90 pointer-events-none">
+                    <span className="bg-black/55 backdrop-blur-md px-2 py-0.5 rounded text-[10px] border border-white/10 font-medium">
+                      MSSV: {member.studentId}
                     </span>
+                    {member.classId && (
+                      <span className="bg-white/25 backdrop-blur-md px-2 py-0.5 rounded text-[10px] text-white border border-white/20 font-medium">
+                        {member.classId}
+                      </span>
+                    )}
                   </div>
                 </div>
 
-                {/* Bottom: Information Block in Vertical Flow */}
-                <div className="mt-3 space-y-2 flex-1 flex flex-col justify-between">
+                {/* Bottom: Information Block */}
+                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
                   <div>
-                    <h5 className="text-sm sm:text-base font-bold text-[#10182D] group-hover:text-[#1749B5] transition-colors leading-tight line-clamp-1" title={member.fullName}>
+                    <h5
+                      className="text-base font-bold text-slate-900 group-hover:text-[#1749B5] transition-colors leading-snug line-clamp-1"
+                      title={member.fullName}
+                    >
                       {member.fullName}
                     </h5>
-                    <span className="text-xs font-semibold text-[#1749B5] block mt-0.5 line-clamp-1">
-                      {member.position}
-                    </span>
+
+                    <div className="mt-1.5">
+                      <span
+                        className={`inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${
+                          deptConfig.bg
+                        }`}
+                      >
+                        {member.position}
+                      </span>
+                    </div>
                   </div>
 
-                  <div className="pt-2 border-t border-slate-100 space-y-1.5 text-xs text-[#475467]">
+                  <div className="pt-2 border-t border-slate-100 space-y-2 text-xs">
                     {/* Khoa */}
-                    <div className="flex items-center gap-1.5" title={`Khoa: ${member.faculty}`}>
-                      <GraduationCap className="h-3.5 w-3.5 text-[#1749B5] shrink-0" />
-                      <span className="line-clamp-1 text-[11px] sm:text-xs font-medium text-slate-700">{member.faculty}</span>
+                    <div className="flex items-center gap-1.5 text-slate-600" title={`Khoa: ${member.faculty}`}>
+                      <GraduationCap className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                      <span className="line-clamp-1 text-[11px] font-medium text-slate-700">
+                        {member.faculty}
+                      </span>
                     </div>
 
-                    {/* Mã số sinh viên & Lớp */}
-                    <div className="flex items-center justify-between text-[10px] sm:text-[11px]">
-                      <div className="flex items-center gap-1 font-mono">
-                        <span className="text-slate-400 font-medium">MSSV:</span>
-                        <span className="font-semibold text-slate-800">{member.studentId}</span>
-                      </div>
-                      {member.classId && (
-                        <span className="font-mono text-slate-600 bg-slate-100/90 border border-slate-200/60 px-1.5 py-0.5 rounded text-[10px]" title="Lớp sinh hoạt">
-                          {member.classId}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Mã số thành viên */}
+                    {/* Member ID */}
                     {member.memberId && (
-                      <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 pt-0.5">
-                        <span>Mã TV:</span>
-                        <span className="text-slate-600 font-medium">{member.memberId}</span>
+                      <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 bg-slate-50 px-2 py-1 rounded-md border border-slate-100">
+                        <span className="text-slate-400 font-sans">Mã TV:</span>
+                        <span className="text-slate-700 font-semibold tracking-wide">
+                          {member.memberId}
+                        </span>
                       </div>
                     )}
                   </div>
 
-                  {/* Card Bottom Tag */}
-                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] font-medium text-slate-400">
-                    <span className="inline-flex items-center gap-1 text-emerald-600 font-semibold">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      <span>GEN 1</span>
-                    </span>
-                    <span className="font-mono">DUT • 2026</span>
-                  </div>
+                  {/* Card Bottom Button */}
+                  <button
+                    type="button"
+                    onClick={() => openMemberLightbox(member)}
+                    className="w-full mt-2 py-2 px-3 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-600 hover:text-[#1749B5] border border-slate-200/80 hover:border-blue-200 text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <ZoomIn className="w-3.5 h-3.5" />
+                    <span>Xem ảnh chi tiết</span>
+                  </button>
                 </div>
               </div>
-            ))}
-          </div>
-        ) : (
-          <div className="rounded-3xl border border-dashed border-slate-200 bg-white/60 p-10 text-center space-y-2">
-            <Users className="h-8 w-8 text-slate-300 mx-auto" />
-            <h5 className="text-sm font-bold text-slate-700">Không tìm thấy thành viên phù hợp</h5>
-            <p className="text-xs text-slate-400">Thử tìm kiếm với từ khóa khác.</p>
-          </div>
-        )}
-      </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="rounded-3xl border border-dashed border-slate-200 bg-white/60 p-12 text-center space-y-3">
+          <Users className="h-10 w-10 text-slate-300 mx-auto" />
+          <h5 className="text-base font-bold text-slate-700">Không tìm thấy thành viên phù hợp</h5>
+          <p className="text-xs text-slate-400 max-w-sm mx-auto">
+            Không có kết quả nào khớp với từ khóa "{searchQuery}". Vui lòng thử tìm kiếm với tên hoặc MSSV khác.
+          </p>
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-50 text-[#1749B5] text-xs font-bold hover:bg-blue-100 transition-colors cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+              <span>Xóa bộ lọc</span>
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Lightbox Modal for Full Detail Image Inspection */}
       <ImageLightboxModal

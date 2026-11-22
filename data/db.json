@@ -213,7 +213,7 @@
           "timestamp": "2026-10-26T02:54:41.382Z"
         }
       ],
-      "lastLoginAt": "2026-11-12T13:21:46.900Z"
+      "lastLoginAt": "2026-11-21T01:43:23.368Z"
     },
     {
       "id": "usr-1792983281489",
@@ -222,7 +222,7 @@
       "fullName": "Nguyễn Đoàn Anh Thư",
       "studentId": "106240046",
       "phone": "0986245497",
-      "faculty": "Khoa Điện tử - Viễn thông",
+      "faculty": "Khoa Điện tử và Trí tuệ nhân tạo",
       "classId": "24DT1",
       "academicYear": "24",
       "role": "member",
@@ -266,7 +266,7 @@
       "role": "leader",
       "unit": "BDH",
       "committee": "BDH",
-      "position": "Thành viên Ban Điều Hành",
+      "position": "Thành viên Ban Chủ Nhiệm",
       "joinDate": "2026-10-26",
       "status": "active",
       "statusEffectiveDate": "2026-10-26",
@@ -292,14 +292,14 @@
       "lastLoginAt": "2026-11-17T08:19:34.072Z",
       "unitHistory": [
         {
-          "id": "uh-1795147473488",
+          "id": "uh-1795146762124",
           "previousUnit": "BN",
           "newUnit": "BDH",
           "previousPosition": "Thành viên Ban Chủ Nhiệm",
           "newPosition": "Thành viên Ban Chủ Nhiệm",
           "effectiveDate": "2026-11-20",
           "approvedBy": "Quản trị viên Hệ thống (Admin)",
-          "timestamp": "2026-11-20T04:04:33.488Z"
+          "timestamp": "2026-11-20T03:52:42.124Z"
         },
         {
           "id": "uh-1794505342295",
@@ -349,7 +349,7 @@
           "timestamp": "2026-10-26T02:54:41.382Z"
         }
       ],
-      "lastLoginAt": "2026-11-12T16:41:38.923Z"
+      "lastLoginAt": "2026-11-19T03:00:48.221Z"
     },
     {
       "id": "usr-1792983281492",
@@ -396,7 +396,7 @@
       "fullName": "Nguyễn Tuấn Dũng",
       "studentId": "106220169",
       "phone": "0941569117",
-      "faculty": "Khoa Điện tử - Viễn thông",
+      "faculty": "Khoa Điện tử  và Trí tuệ nhân tạo",
       "classId": "22DT5",
       "academicYear": "22",
       "role": "member",
@@ -425,7 +425,7 @@
           "timestamp": "2026-10-26T02:54:41.382Z"
         }
       ],
-      "lastLoginAt": "2026-11-10T10:48:31.634Z"
+      "lastLoginAt": "2026-11-21T11:32:15.161Z"
     },
     {
       "id": "usr-1792983281495",
@@ -434,7 +434,7 @@
       "fullName": "Nguyễn Trọng Sang",
       "studentId": "118240268",
       "phone": "0948070914",
-      "faculty": "Khoa Quản lý Dự án",
+      "faculty": "Khoa Quản lý Dự án và Công nghiệp",
       "classId": "24QLCN3",
       "academicYear": "24",
       "role": "member",
@@ -919,7 +919,7 @@
           "timestamp": "2026-10-26T02:54:41.382Z"
         }
       ],
-      "lastLoginAt": "2026-11-12T18:37:51.003Z"
+      "lastLoginAt": "2026-11-21T09:22:53.162Z"
     },
     {
       "id": "usr-1792983281509",
@@ -998,14 +998,14 @@
       "lastLoginAt": "2026-11-12T07:28:16.240Z",
       "unitHistory": [
         {
-          "id": "uh-1795147506009",
+          "id": "uh-1795251409693",
           "previousUnit": "BDH",
           "newUnit": "BTV",
           "previousPosition": "Thành viên Ban Điều hành",
-          "newPosition": "Thành viên Ban Thành viên",
-          "effectiveDate": "2026-11-20",
+          "newPosition": "Thành viên Ban Thành viene",
+          "effectiveDate": "2026-11-21",
           "approvedBy": "Quản trị viên Hệ thống (Admin)",
-          "timestamp": "2026-11-20T04:05:06.009Z"
+          "timestamp": "2026-11-21T08:56:49.693Z"
         },
         {
           "id": "uh-1794532443851",
@@ -1244,7 +1244,7 @@
       ],
       "mustChangePassword": false,
       "isRecoverySession": false,
-      "lastLoginAt": "2026-11-20T04:04:16.035Z",
+      "lastLoginAt": "2026-11-21T08:55:56.457Z",
       "resetTokenHash": "7f745d51bc826458289b3acd808a9fa58948843c9f4c9f5672bc8c30e6396837",
       "resetTokenExpiresAt": "2026-10-25T04:41:39.728Z"
     }
@@ -3898,8 +3898,32 @@
   "exportLogs": [],
   "auditLogs": [
     {
-      "id": "audit-1795147506009",
-      "timestamp": "2026-11-20T04:05:06.009Z",
+      "id": "audit-1795260735161",
+      "timestamp": "2026-11-21T11:32:15.161Z",
+      "actorId": "usr-1792983281494",
+      "actorName": "Nguyễn Tuấn Dũng",
+      "actorRole": "member",
+      "actorUnit": "BTV",
+      "action": "Đăng nhập hệ thống",
+      "targetType": "User",
+      "targetId": "usr-1792983281494",
+      "details": "Đăng nhập thành công với email nguyentuandung2608@gmail.com (Vai trò: member)"
+    },
+    {
+      "id": "audit-1795252973162",
+      "timestamp": "2026-11-21T09:22:53.162Z",
+      "actorId": "usr-1792983281508",
+      "actorName": "Trần Đại Nhật Hải",
+      "actorRole": "member",
+      "actorUnit": "BTV",
+      "action": "Đăng nhập hệ thống",
+      "targetType": "User",
+      "targetId": "usr-1792983281508",
+      "details": "Đăng nhập thành công với email tdnh1492006@gmail.com (Vai trò: member)"
+    },
+    {
+      "id": "audit-1795251417910",
+      "timestamp": "2026-11-21T08:56:57.910Z",
       "actorId": "usr-admin",
       "actorName": "Quản trị viên Hệ thống (Admin)",
       "actorRole": "admin",
@@ -3910,32 +3934,20 @@
       "details": "Cập nhật hồ sơ thành viên Lê Hồng Ngân (105250375)"
     },
     {
-      "id": "audit-1795147485611",
-      "timestamp": "2026-11-20T04:04:45.611Z",
+      "id": "audit-1795251409693",
+      "timestamp": "2026-11-21T08:56:49.693Z",
       "actorId": "usr-admin",
       "actorName": "Quản trị viên Hệ thống (Admin)",
       "actorRole": "admin",
       "actorUnit": "BN",
       "action": "Cập nhật thông tin thành viên",
       "targetType": "User",
-      "targetId": "usr-1792983281490",
-      "details": "Cập nhật hồ sơ thành viên Nguyễn Thị Thục Trang (121240105)"
+      "targetId": "usr-1792983281510",
+      "details": "Cập nhật hồ sơ thành viên Lê Hồng Ngân (105250375)"
     },
     {
-      "id": "audit-1795147473488",
-      "timestamp": "2026-11-20T04:04:33.488Z",
-      "actorId": "usr-admin",
-      "actorName": "Quản trị viên Hệ thống (Admin)",
-      "actorRole": "admin",
-      "actorUnit": "BN",
-      "action": "Cập nhật thông tin thành viên",
-      "targetType": "User",
-      "targetId": "usr-1792983281490",
-      "details": "Cập nhật hồ sơ thành viên Nguyễn Thị Thục Trang (121240105)"
-    },
-    {
-      "id": "audit-1795147456037",
-      "timestamp": "2026-11-20T04:04:16.037Z",
+      "id": "audit-1795251356458",
+      "timestamp": "2026-11-21T08:55:56.458Z",
       "actorId": "usr-admin",
       "actorName": "Quản trị viên Hệ thống (Admin)",
       "actorRole": "admin",
@@ -3944,6 +3956,234 @@
       "targetType": "User",
       "targetId": "usr-admin",
       "details": "Đăng nhập thành công với email admin.bkic@dut.udn.vn (Vai trò: admin)"
+    },
+    {
+      "id": "audit-1795233523869",
+      "timestamp": "2026-11-21T03:58:43.869Z",
+      "actorId": "usr-admin",
+      "actorName": "Quản trị viên Hệ thống (Admin)",
+      "actorRole": "admin",
+      "actorUnit": "BN",
+      "action": "Đăng nhập hệ thống",
+      "targetType": "User",
+      "targetId": "usr-admin",
+      "details": "Đăng nhập thành công với email admin.bkic@dut.udn.vn (Vai trò: admin)"
+    },
+    {
+      "id": "audit-1795225403368",
+      "timestamp": "2026-11-21T01:43:23.368Z",
+      "actorId": "usr-1792983281488",
+      "actorName": "Lê Anh Khoa",
+      "actorRole": "leader",
+      "actorUnit": "BDH",
+      "action": "Đăng nhập hệ thống",
+      "targetType": "User",
+      "targetId": "usr-1792983281488",
+      "details": "Đăng nhập thành công với email leanhkhoa572005@gmail.com (Vai trò: leader)"
+    },
+    {
+      "id": "audit-1795188865285",
+      "timestamp": "2026-11-20T15:34:25.285Z",
+      "actorId": "usr-admin",
+      "actorName": "Quản trị viên Hệ thống (Admin)",
+      "actorRole": "admin",
+      "actorUnit": "BN",
+      "action": "Đăng nhập hệ thống",
+      "targetType": "User",
+      "targetId": "usr-admin",
+      "details": "Đăng nhập thành công với email admin.bkic@dut.udn.vn (Vai trò: admin)"
+    },
+    {
+      "id": "audit-1795181531139",
+      "timestamp": "2026-11-20T13:32:11.139Z",
+      "actorId": "usr-admin",
+      "actorName": "Quản trị viên Hệ thống (Admin)",
+      "actorRole": "admin",
+      "actorUnit": "BN",
+      "action": "Đăng nhập hệ thống",
+      "targetType": "User",
+      "targetId": "usr-admin",
+      "details": "Đăng nhập thành công với email admin.bkic@dut.udn.vn (Vai trò: admin)"
+    },
+    {
+      "id": "audit-1795146762124",
+      "timestamp": "2026-11-20T03:52:42.124Z",
+      "actorId": "usr-admin",
+      "actorName": "Quản trị viên Hệ thống (Admin)",
+      "actorRole": "admin",
+      "actorUnit": "BN",
+      "action": "Cập nhật thông tin thành viên",
+      "targetType": "User",
+      "targetId": "usr-1792983281490",
+      "details": "Cập nhật hồ sơ thành viên Nguyễn Thị Thục Trang (121240105)"
+    },
+    {
+      "id": "audit-1795146713246",
+      "timestamp": "2026-11-20T03:51:53.246Z",
+      "actorId": "usr-admin",
+      "actorName": "Quản trị viên Hệ thống (Admin)",
+      "actorRole": "admin",
+      "actorUnit": "BN",
+      "action": "Đăng nhập hệ thống",
+      "targetType": "User",
+      "targetId": "usr-admin",
+      "details": "Đăng nhập thành công với email admin.bkic@dut.udn.vn (Vai trò: admin)"
+    },
+    {
+      "id": "audit-1795146625561",
+      "timestamp": "2026-11-20T03:50:25.561Z",
+      "actorId": "usr-admin",
+      "actorName": "Quản trị viên Hệ thống (Admin)",
+      "actorRole": "admin",
+      "actorUnit": "BN",
+      "action": "Cập nhật thông tin thành viên",
+      "targetType": "User",
+      "targetId": "usr-1792983281495",
+      "details": "Cập nhật hồ sơ thành viên Nguyễn Trọng Sang (118240268)"
+    },
+    {
+      "id": "audit-1795146602986",
+      "timestamp": "2026-11-20T03:50:02.986Z",
+      "actorId": "usr-admin",
+      "actorName": "Quản trị viên Hệ thống (Admin)",
+      "actorRole": "admin",
+      "actorUnit": "BN",
+      "action": "Cập nhật thông tin thành viên",
+      "targetType": "User",
+      "targetId": "usr-1792983281494",
+      "details": "Cập nhật hồ sơ thành viên Nguyễn Tuấn Dũng (106220169)"
+    },
+    {
+      "id": "audit-1795146576875",
+      "timestamp": "2026-11-20T03:49:36.875Z",
+      "actorId": "usr-admin",
+      "actorName": "Quản trị viên Hệ thống (Admin)",
+      "actorRole": "admin",
+      "actorUnit": "BN",
+      "action": "Cập nhật thông tin thành viên",
+      "targetType": "User",
+      "targetId": "usr-1792983281489",
+      "details": "Cập nhật hồ sơ thành viên Nguyễn Đoàn Anh Thư (106240046)"
+    },
+    {
+      "id": "audit-1795146553048",
+      "timestamp": "2026-11-20T03:49:13.048Z",
+      "actorId": "usr-admin",
+      "actorName": "Quản trị viên Hệ thống (Admin)",
+      "actorRole": "admin",
+      "actorUnit": "BN",
+      "action": "Đăng nhập hệ thống",
+      "targetType": "User",
+      "targetId": "usr-admin",
+      "details": "Đăng nhập thành công với email admin.bkic@dut.udn.vn (Vai trò: admin)"
+    },
+    {
+      "id": "audit-1795144069686",
+      "timestamp": "2026-11-20T03:07:49.686Z",
+      "actorId": "usr-1792983281488",
+      "actorName": "Lê Anh Khoa",
+      "actorRole": "leader",
+      "actorUnit": "BDH",
+      "action": "Đăng nhập hệ thống",
+      "targetType": "User",
+      "targetId": "usr-1792983281488",
+      "details": "Đăng nhập thành công với email leanhkhoa572005@gmail.com (Vai trò: leader)"
+    },
+    {
+      "id": "audit-1795136993028",
+      "timestamp": "2026-11-20T01:09:53.028Z",
+      "actorId": "usr-1792983281488",
+      "actorName": "Lê Anh Khoa",
+      "actorRole": "leader",
+      "actorUnit": "BDH",
+      "action": "Đăng nhập hệ thống",
+      "targetType": "User",
+      "targetId": "usr-1792983281488",
+      "details": "Đăng nhập thành công với email leanhkhoa572005@gmail.com (Vai trò: leader)"
+    },
+    {
+      "id": "audit-1795097839197",
+      "timestamp": "2026-11-19T14:17:19.197Z",
+      "actorId": "usr-1792983281488",
+      "actorName": "Lê Anh Khoa",
+      "actorRole": "leader",
+      "actorUnit": "BDH",
+      "action": "Đăng nhập hệ thống",
+      "targetType": "User",
+      "targetId": "usr-1792983281488",
+      "details": "Đăng nhập thành công với email leanhkhoa572005@gmail.com (Vai trò: leader)"
+    },
+    {
+      "id": "audit-1795097559816",
+      "timestamp": "2026-11-19T14:12:39.816Z",
+      "actorId": "usr-1792983281488",
+      "actorName": "Lê Anh Khoa",
+      "actorRole": "leader",
+      "actorUnit": "BDH",
+      "action": "Đăng nhập hệ thống",
+      "targetType": "User",
+      "targetId": "usr-1792983281488",
+      "details": "Đăng nhập thành công với email leanhkhoa572005@gmail.com (Vai trò: leader)"
+    },
+    {
+      "id": "audit-1795090003982",
+      "timestamp": "2026-11-19T12:06:43.982Z",
+      "actorId": "usr-1792983281488",
+      "actorName": "Lê Anh Khoa",
+      "actorRole": "leader",
+      "actorUnit": "BDH",
+      "action": "Đăng nhập hệ thống",
+      "targetType": "User",
+      "targetId": "usr-1792983281488",
+      "details": "Đăng nhập thành công với email leanhkhoa572005@gmail.com (Vai trò: leader)"
+    },
+    {
+      "id": "audit-1795071121259",
+      "timestamp": "2026-11-19T06:52:01.259Z",
+      "actorId": "usr-1792983281488",
+      "actorName": "Lê Anh Khoa",
+      "actorRole": "leader",
+      "actorUnit": "BDH",
+      "action": "Đăng nhập hệ thống",
+      "targetType": "User",
+      "targetId": "usr-1792983281488",
+      "details": "Đăng nhập thành công với email leanhkhoa572005@gmail.com (Vai trò: leader)"
+    },
+    {
+      "id": "audit-1795057925823",
+      "timestamp": "2026-11-19T03:12:05.823Z",
+      "actorId": "usr-1792983281488",
+      "actorName": "Lê Anh Khoa",
+      "actorRole": "leader",
+      "actorUnit": "BDH",
+      "action": "Đăng nhập hệ thống",
+      "targetType": "User",
+      "targetId": "usr-1792983281488",
+      "details": "Đăng nhập thành công với email leanhkhoa572005@gmail.com (Vai trò: leader)"
+    },
+    {
+      "id": "audit-1795057248222",
+      "timestamp": "2026-11-19T03:00:48.222Z",
+      "actorId": "usr-1792983281491",
+      "actorName": "Nguyễn Văn Tùng Dương",
+      "actorRole": "member",
+      "actorUnit": "BDH",
+      "action": "Đăng nhập hệ thống",
+      "targetType": "User",
+      "targetId": "usr-1792983281491",
+      "details": "Đăng nhập thành công với email duongnvt2411@gmail.com (Vai trò: member)"
+    },
+    {
+      "id": "audit-1795057166024",
+      "timestamp": "2026-11-19T02:59:26.024Z",
+      "actorId": "usr-1792983281488",
+      "actorName": "Lê Anh Khoa",
+      "actorRole": "leader",
+      "actorUnit": "BDH",
+      "action": "Đăng nhập hệ thống",
+      "targetType": "User",
+      "targetId": "usr-1792983281488",
+      "details": "Đăng nhập thành công với email leanhkhoa572005@gmail.com (Vai trò: leader)"
     },
     {
       "id": "audit-1795017207453",
