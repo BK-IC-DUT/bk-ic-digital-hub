@@ -1,4 +1,4 @@
-// Editorial Section Heading with Minimalist Typography
+// Editorial Section Heading — 1Hub-Inspired Architectural Typography
 import React from 'react';
 
 interface SectionHeadingProps {
@@ -30,21 +30,21 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
     >
       {eyebrow && (
         <div
-          className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider ${
+          className={`inline-flex items-center gap-2 rounded-md px-2.5 py-1 text-[11px] font-mono font-bold uppercase tracking-[0.14em] ${
             dark
-              ? 'bg-gradient-to-r from-[#1749B5]/30 to-[#245BFA]/20 text-[#6B9DFF] border border-[#6B9DFF]/30 shadow-xs'
-              : 'bg-gradient-to-r from-[#1749B5]/10 via-[#245BFA]/10 to-blue-50 text-[#1749B5] border border-[#1749B5]/20 shadow-2xs'
+              ? 'bg-white/10 text-[#38BDF8] border border-white/15'
+              : 'bg-[#F0F8FF] text-[#075985] border border-[#BAE6FD]/80'
           }`}
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-current"></span>
+          <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7]"></span>
           <span>{eyebrow}</span>
         </div>
       )}
 
       <h2
-        className={`font-extrabold tracking-tight leading-tight ${
-          titleClassName || 'text-2xl sm:text-4xl lg:text-5xl'
-        } ${dark ? 'text-white' : 'text-[#10182D]'}`}
+        className={`font-black tracking-[-0.025em] leading-[1.12] ${
+          titleClassName || 'text-2xl sm:text-4xl lg:text-[42px]'
+        } ${dark ? 'text-white' : 'text-[#0F172A]'}`}
       >
         {title}
       </h2>
@@ -52,7 +52,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       {subtitle && (
         <p
           className={`text-sm sm:text-base leading-relaxed font-normal ${
-            dark ? 'text-slate-300' : 'text-[#5E6573]'
+            dark ? 'text-slate-300' : 'text-[#334155]/85'
           }`}
         >
           {subtitle}

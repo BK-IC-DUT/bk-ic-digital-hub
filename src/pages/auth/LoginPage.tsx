@@ -210,8 +210,12 @@ export const LoginPage: React.FC = () => {
           </Link>
 
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center font-bold text-[#6B9DFF] text-base tracking-wider">
-              BK
+            <div className="h-10 w-10 rounded-xl bg-white p-0.5 border border-white/20 flex items-center justify-center shrink-0 shadow-sm">
+              <img
+                src="/images/bkic/bkic_logo.jpg"
+                alt="BK-IC"
+                className="h-full w-full object-contain rounded-lg"
+              />
             </div>
             <div>
               <div className="text-base font-extrabold tracking-tight text-white flex items-center gap-1.5">

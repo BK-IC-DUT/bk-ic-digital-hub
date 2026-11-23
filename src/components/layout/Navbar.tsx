@@ -1,9 +1,7 @@
-// BK-IC Minimalist Editorial Navigation Bar
-// Scroll-based animated layout:
-// - Top State: Floating pill centered at ~76% viewport width
-// - Scrolled State: Full-width 100vw edge-to-edge navbar with Logo far left, Login far right, Menu dead-center
+// BK-IC Digital Hub — 1Hub-Inspired Architectural Navigation Bar
+// Smooth top-to-scrolled transition with hysteresis deadband, BK-IC official palette & iOS safe-area support
 import React, { useState, useEffect, useRef } from 'react';
-import { NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import { Logo } from '../brand/Logo';
 import { getUnitShortName } from '../../utils/unitDisplay';
@@ -13,7 +11,8 @@ import {
   User as UserIcon,
   ShieldCheck,
   LogIn,
-  ChevronDown
+  ChevronDown,
+  ArrowUpRight
 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
@@ -27,18 +26,12 @@ export const Navbar: React.FC = () => {
 
   const { currentUser, currentRole, logout } = useApp();
   const location = useLocation();
-  const navigate = useNavigate();
 
   // Immediate scroll detection with hysteresis deadband
-  // Eliminates jitter/oscillation when scrolling lightly near the threshold
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
       setScrolled((prev) => {
-        // Hysteresis deadband:
-        // - To trigger scrolled state (shrink to edge-to-edge bar): user scrolls down past window.scrollY > 14
-        // - To restore floating pill: user must scroll back up close to top (y <= 5)
-        // This prevents the continuous shrink/expand loop when scrolling lightly near the boundary.
         if (!prev && window.scrollY > 14) {
           return true;
         }
@@ -49,9 +42,7 @@ export const Navbar: React.FC = () => {
       });
     };
 
-    // Initial check on mount
     handleScroll();
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -63,7 +54,7 @@ export const Navbar: React.FC = () => {
     setPartnershipDropdown(false);
   }, [location.pathname]);
 
-  // Click outside listener for dropdowns
+  // Click outside & Escape key listener for dropdowns
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (activitiesRef.current && !activitiesRef.current.contains(event.target as Node)) {
@@ -90,83 +81,67 @@ export const Navbar: React.FC = () => {
     };
   }, []);
 
-  // 6 Subcategories for Hoạt động (clean labels only, no symbols or descriptions)
+  // 6 Official Activity Subcategories
   const activitySubItems = [
-    { to: '/activities/sinh-hoat', label: 'Sinh hoạt nội bộ' },
-    { to: '/activities/workshop', label: 'Workshop thường niên' },
-    { to: '/activities/cuoc-thi', label: 'Cuộc thi sáng tạo' },
-    { to: '/activities/du-an', label: 'Dự án đồng hành' },
-    { to: '/activities/bk-shark', label: 'Sân khấu BK Shark' },
-    { to: '/activities/tuyen-thanh-vien', label: 'Tuyển thành viên mới' }
+    { to: '/activities/sinh-hoat', label: 'Sinh hoạt nội bộ', desc: 'Lịch sinh hoạt thứ Ba hàng tuần' },
+    { to: '/activities/workshop', label: 'Workshop thường niên', desc: 'Tập huấn chuyên môn & công nghệ' },
+    { to: '/activities/cuoc-thi', label: 'Cuộc thi sáng tạo', desc: 'Sân chơi công nghệ & khởi nghiệp' },
+    { to: '/activities/du-an', label: 'Dự án đồng hành', desc: 'Các dự án sinh viên được bảo trợ' },
+    { to: '/activities/bk-shark', label: 'Sân khấu BK SHARK', desc: 'Đấu trường gọi vốn & pitching' },
+    { to: '/activities/tuyen-thanh-vien', label: 'Tuyển thành viên', desc: 'Cơ hội gia nhập cộng đồng BK-IC' }
   ];
 
-  // Subcategories for Hợp tác (Companion Projects Focus)
+  // Partnership Subcategories
   const partnershipSubItems = [
-    { to: '/partnership', label: 'Vườn ươm Dự án Đồng hành' },
-    { to: '/partnership#benefits', label: 'Giá trị & Quyền lợi hỗ trợ' },
-    { to: '/partnership#criteria', label: 'Tiêu chí & Lĩnh vực ưu tiên' },
-    { to: '/partnership#process', label: 'Lộ trình ươm tạo 4 bước' },
-    { to: '/partnership#request-form', label: 'Nộp hồ sơ dự án mới' }
+    { to: '/partnership', label: 'Vườn ươm dự án', desc: 'Tổng quan chương trình đồng hành' },
+    { to: '/partnership#benefits', label: 'Quyền lợi hỗ trợ', desc: 'Cố vấn, không gian & kết nối' },
+    { to: '/partnership#criteria', label: 'Tiêu chí & Hình thức', desc: 'Lĩnh vực ưu tiên & hợp tác đối tác' },
+    { to: '/partnership#process', label: 'Lộ trình ươm tạo', desc: 'Quy trình 4 bước minh bạch' },
+    { to: '/partnership#request-form', label: 'Nộp hồ sơ dự án', desc: 'Gửi đề xuất hợp tác trực tuyến' }
   ];
 
   const isAboutActive = location.pathname === '/about';
   const isActivitiesActive = location.pathname.startsWith('/activities');
   const isPartnershipActive = location.pathname.startsWith('/partnership');
+  const isNewsActive = location.pathname === '/news';
   const isLoginActive = location.pathname === '/login';
 
   return (
     <>
-      {/* Outer Sticky Wrapper:
-          - Top State: floating with padding-top pt-3 sm:pt-4 + iOS safe-area-inset-top
-          - Scrolled State: full-bleed pt-0 pb-0 + iOS safe-area-inset-top */}
       <header
-        style={{ paddingTop: scrolled ? 'env(safe-area-inset-top, 0px)' : 'calc(env(safe-area-inset-top, 0px) + 0.75rem)' }}
-        className={`sticky top-0 z-50 w-full pointer-events-none transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
-          scrolled ? 'pt-0 pb-0' : 'pt-3 sm:pt-4 pb-2'
-        }`}
+        style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
+        className="sticky top-0 z-50 w-full h-[calc(4rem+env(safe-area-inset-top,0px))] pointer-events-none"
       >
-        {/* Navigation Container:
-            - Top State: Floating pill at 76% viewport width (w-[92%] sm:w-[86%] lg:w-[76%] rounded-[32px])
-            - Scrolled State: 100vw full-width edge-to-edge bar (w-full rounded-[0px])
-            - Reverse animation: Smoothly shrinks back from 100% to 76% and morphs from flat to capsule pill */}
         <div
-          className={`mx-auto pointer-events-auto flex h-16 items-center transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none will-change-[width,border-radius,padding] ${
+          className={`mx-auto pointer-events-auto flex h-16 items-center transition-[width,border-radius,padding,transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none will-change-[width,border-radius,padding] ${
             scrolled
-              ? 'w-full rounded-[0px] border border-b-[#E2E6EE] border-t-transparent border-x-transparent bg-white/95 backdrop-blur-xl shadow-xs px-6 sm:px-10 lg:px-14'
-              : 'w-[92%] sm:w-[86%] lg:w-[76%] rounded-[32px] bg-white/90 backdrop-blur-xl border border-slate-200/80 shadow-md shadow-blue-950/5 px-6 sm:px-8 lg:px-10'
+              ? 'w-[100%] translate-y-0 rounded-[0px] border border-b-slate-200/90 border-t-transparent border-x-transparent bg-white/95 backdrop-blur-xl shadow-xs px-5 sm:px-8 lg:px-12'
+              : 'w-[94%] sm:w-[88%] lg:w-[80%] translate-y-2.5 rounded-[20px] border border-slate-200/90 bg-white/95 backdrop-blur-xl shadow-lg shadow-slate-900/5 px-5 sm:px-7 lg:px-8'
           }`}
         >
           {/* ========================================================================= */}
-          {/* DESKTOP VIEW (>= 1024px): 3-Column Balanced Grid (1fr auto 1fr)          */}
+          {/* DESKTOP VIEW (>= 1024px)                                                 */}
           {/* ========================================================================= */}
           <div className="hidden lg:grid grid-cols-[1fr_auto_1fr] w-full h-full items-center">
-
-            {/* COLUMN 1 (LEFT): Brand Logo placed at the left of the pill */}
+            {/* LEFT: Brand Logo */}
             <div className="flex items-center justify-start h-full">
               <div className="shrink-0 flex items-center">
-                {/* Logo serves as the return link to Home */}
-                <Logo showSubtitle={false} size="lg" />
+                <Logo showSubtitle={false} size="md" />
               </div>
             </div>
 
-            {/* COLUMN 2 (CENTER): Exactly Centered Menu (Về chúng tôi | Hoạt động | Hợp tác) */}
-            <nav className="flex items-center justify-center shrink-0 gap-1.5 xl:gap-3 text-[14px] font-medium text-[#20232B] px-2">
+            {/* CENTER: Clean Hub Navigation */}
+            <nav className="flex items-center justify-center shrink-0 gap-1 xl:gap-2 text-[14px] font-semibold text-[#334155] px-2">
               {/* 1. Về chúng tôi */}
               <NavLink
                 to="/about"
-                className={`group relative px-3.5 py-2 rounded-xl transition-colors duration-200 ${isAboutActive
-                    ? 'text-[#1749B5] font-bold'
-                    : 'text-slate-600 hover:text-[#1749B5]'
-                  }`}
+                className={`group relative px-3.5 py-2 rounded-lg transition-colors duration-200 ${
+                  isAboutActive
+                    ? 'text-[#0284C7] bg-[#F0F8FF]'
+                    : 'text-[#334155] hover:text-[#0284C7] hover:bg-slate-50'
+                }`}
               >
                 <span>Về chúng tôi</span>
-                {/* Animated Hover & Active Underline (slides out from left) */}
-                <span
-                  className={`absolute bottom-0.5 left-3.5 right-3.5 h-[2px] rounded-full bg-[#1749B5] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isAboutActive
-                      ? 'scale-x-100 opacity-100'
-                      : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100 origin-left'
-                    }`}
-                />
               </NavLink>
 
               {/* 2. Hoạt động (Dropdown) */}
@@ -179,29 +154,23 @@ export const Navbar: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActivitiesDropdown(!activitiesDropdown)}
-                  className={`group relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl transition-colors duration-200 cursor-pointer ${isActivitiesActive
-                      ? 'text-[#1749B5] font-bold'
-                      : 'text-slate-600 hover:text-[#1749B5]'
-                    }`}
+                  className={`group relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg transition-colors duration-200 cursor-pointer ${
+                    isActivitiesActive
+                      ? 'text-[#0284C7] bg-[#F0F8FF]'
+                      : 'text-[#334155] hover:text-[#0284C7] hover:bg-slate-50'
+                  }`}
                 >
                   <span>Hoạt động</span>
                   <ChevronDown
-                    className={`h-3.5 w-3.5 transition-transform duration-200 ${activitiesDropdown ? 'rotate-180 text-[#1749B5]' : 'text-slate-400 group-hover:text-[#1749B5]'
-                      }`}
-                  />
-                  {/* Animated Hover & Active Underline (slides out from left) */}
-                  <span
-                    className={`absolute bottom-0.5 left-3.5 right-3.5 h-[2px] rounded-full bg-[#1749B5] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isActivitiesActive
-                        ? 'scale-x-100 opacity-100'
-                        : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100 origin-left'
-                      }`}
+                    className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                      activitiesDropdown ? 'rotate-180 text-[#0284C7]' : 'text-slate-400 group-hover:text-[#0284C7]'
+                    }`}
                   />
                 </button>
 
-                {/* Activities Dropdown Menu */}
                 {activitiesDropdown && (
-                  <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2.5 w-60 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                    <div className="rounded-2xl border border-[#E2E6EE] bg-white p-2 shadow-xl shadow-slate-900/10 space-y-0.5">
+                  <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2.5 w-72 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+                    <div className="rounded-xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-900/10 space-y-0.5">
                       {activitySubItems.map((item) => {
                         const isSubActive = location.pathname === item.to;
                         return (
@@ -209,12 +178,16 @@ export const Navbar: React.FC = () => {
                             key={item.to}
                             to={item.to}
                             onClick={() => setActivitiesDropdown(false)}
-                            className={`block rounded-xl px-3.5 py-2.5 text-xs font-semibold transition ${isSubActive
-                                ? 'bg-[#1749B5] text-white'
-                                : 'text-slate-700 hover:bg-slate-50 hover:text-[#1749B5]'
-                              }`}
+                            className={`block rounded-lg px-3 py-2 transition ${
+                              isSubActive
+                                ? 'bg-[#075985] text-white'
+                                : 'text-[#0F172A] hover:bg-[#F0F8FF] hover:text-[#075985]'
+                            }`}
                           >
-                            {item.label}
+                            <div className="text-xs font-bold leading-snug">{item.label}</div>
+                            <div className={`text-[11px] font-normal mt-0.5 ${isSubActive ? 'text-sky-200' : 'text-slate-500'}`}>
+                              {item.desc}
+                            </div>
                           </Link>
                         );
                       })}
@@ -233,29 +206,23 @@ export const Navbar: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setPartnershipDropdown(!partnershipDropdown)}
-                  className={`group relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl transition-colors duration-200 cursor-pointer ${isPartnershipActive
-                      ? 'text-[#1749B5] font-bold'
-                      : 'text-slate-600 hover:text-[#1749B5]'
-                    }`}
+                  className={`group relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg transition-colors duration-200 cursor-pointer ${
+                    isPartnershipActive
+                      ? 'text-[#0284C7] bg-[#F0F8FF]'
+                      : 'text-[#334155] hover:text-[#0284C7] hover:bg-slate-50'
+                  }`}
                 >
                   <span>Hợp tác</span>
                   <ChevronDown
-                    className={`h-3.5 w-3.5 transition-transform duration-200 ${partnershipDropdown ? 'rotate-180 text-[#1749B5]' : 'text-slate-400 group-hover:text-[#1749B5]'
-                      }`}
-                  />
-                  {/* Animated Hover & Active Underline (slides out from left) */}
-                  <span
-                    className={`absolute bottom-0.5 left-3.5 right-3.5 h-[2px] rounded-full bg-[#1749B5] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isPartnershipActive
-                        ? 'scale-x-100 opacity-100'
-                        : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100 origin-left'
-                      }`}
+                    className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                      partnershipDropdown ? 'rotate-180 text-[#0284C7]' : 'text-slate-400 group-hover:text-[#0284C7]'
+                    }`}
                   />
                 </button>
 
-                {/* Partnership Dropdown Menu */}
                 {partnershipDropdown && (
-                  <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2.5 w-64 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                    <div className="rounded-2xl border border-[#E2E6EE] bg-white p-2 shadow-xl shadow-slate-900/10 space-y-0.5">
+                  <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2.5 w-72 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+                    <div className="rounded-xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-900/10 space-y-0.5">
                       {partnershipSubItems.map((item) => {
                         const isSubActive =
                           location.pathname + location.hash === item.to ||
@@ -274,12 +241,16 @@ export const Navbar: React.FC = () => {
                                 }, 50);
                               }
                             }}
-                            className={`block rounded-xl px-3.5 py-2.5 text-xs font-semibold transition ${isSubActive
-                                ? 'bg-[#1749B5] text-white'
-                                : 'text-slate-700 hover:bg-slate-50 hover:text-[#1749B5]'
-                              }`}
+                            className={`block rounded-lg px-3 py-2 transition ${
+                              isSubActive
+                                ? 'bg-[#075985] text-white'
+                                : 'text-[#0F172A] hover:bg-[#F0F8FF] hover:text-[#075985]'
+                            }`}
                           >
-                            {item.label}
+                            <div className="text-xs font-bold leading-snug">{item.label}</div>
+                            <div className={`text-[11px] font-normal mt-0.5 ${isSubActive ? 'text-sky-200' : 'text-slate-500'}`}>
+                              {item.desc}
+                            </div>
                           </Link>
                         );
                       })}
@@ -287,18 +258,30 @@ export const Navbar: React.FC = () => {
                   </div>
                 )}
               </div>
+
+              {/* 4. Tin tức */}
+              <NavLink
+                to="/news"
+                className={`group relative px-3.5 py-2 rounded-lg transition-colors duration-200 ${
+                  isNewsActive
+                    ? 'text-[#0284C7] bg-[#F0F8FF]'
+                    : 'text-[#334155] hover:text-[#0284C7] hover:bg-slate-50'
+                }`}
+              >
+                <span>Tin tức</span>
+              </NavLink>
             </nav>
 
-            {/* COLUMN 3 (RIGHT): Auth / Profile Actions placed at the right of the pill */}
+            {/* RIGHT: Auth / Portal Actions */}
             <div className="flex items-center justify-end h-full">
-              <div className="shrink-0 flex items-center gap-3">
+              <div className="shrink-0 flex items-center gap-2.5">
                 {currentUser ? (
                   <div className="flex items-center gap-2.5">
                     <div className="hidden xl:flex flex-col items-end text-right">
-                      <span className="text-xs font-bold text-[#10182D] leading-tight">
+                      <span className="text-xs font-bold text-[#0F172A] leading-tight">
                         {currentUser.fullName}
                       </span>
-                      <span className="text-[10px] text-[#1749B5] font-semibold">
+                      <span className="text-[10px] text-[#0284C7] font-semibold">
                         {currentRole === 'admin'
                           ? 'BCN (Admin)'
                           : currentRole === 'leader'
@@ -312,15 +295,15 @@ export const Navbar: React.FC = () => {
                     {currentRole === 'admin' || currentRole === 'sysadmin' ? (
                       <Link
                         to="/admin"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#1749B5] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#10182D] shadow-xs"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#075985] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#0284C7] shadow-xs"
                       >
                         <ShieldCheck className="h-4 w-4" />
-                        <span className="hidden sm:inline">Bảng Quản trị</span>
+                        <span className="hidden sm:inline">Quản trị</span>
                       </Link>
                     ) : (
                       <Link
                         to="/portal"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#1749B5] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#10182D] shadow-xs"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#075985] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#0284C7] shadow-xs"
                       >
                         <UserIcon className="h-4 w-4" />
                         <span>Member Portal</span>
@@ -329,43 +312,50 @@ export const Navbar: React.FC = () => {
 
                     <button
                       onClick={logout}
-                      className="rounded-full p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition cursor-pointer"
+                      className="rounded-xl p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition cursor-pointer"
                       title="Đăng xuất khỏi hệ thống"
                     >
                       <LogIn className="h-4 w-4 rotate-180" />
                     </button>
                   </div>
                 ) : (
-                  <Link
-                    to="/login"
-                    className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-xs font-bold transition shadow-xs ${isLoginActive
-                        ? 'bg-[#1749B5] text-white ring-2 ring-[#1749B5]/30'
-                        : 'bg-[#10182D] text-white hover:bg-[#1749B5]'
+                  <>
+                    <Link
+                      to="/partnership#request-form"
+                      className="hidden xl:inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-[#334155] hover:border-[#0284C7] hover:text-[#0284C7] transition"
+                    >
+                      <span>Gửi dự án</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <Link
+                      to="/login"
+                      className={`inline-flex items-center gap-1.5 rounded-xl px-4.5 py-2 text-xs font-bold transition shadow-xs ${
+                        isLoginActive
+                          ? 'bg-[#0284C7] text-white ring-2 ring-[#38BDF8]/40'
+                          : 'bg-[#075985] text-white hover:bg-[#0284C7]'
                       }`}
-                  >
-                    <span>Đăng nhập</span>
-                  </Link>
+                    >
+                      <span>Đăng nhập</span>
+                    </Link>
+                  </>
                 )}
               </div>
             </div>
-
           </div>
 
           {/* ========================================================================= */}
-          {/* MOBILE VIEW (< 1024px): Responsive Header                                */}
+          {/* MOBILE VIEW (< 1024px)                                                   */}
           {/* ========================================================================= */}
           <div className="flex lg:hidden w-full h-full items-center justify-between">
-            {/* Mobile Brand Logo */}
             <div className="shrink-0 flex items-center">
               <Logo showSubtitle={false} size="md" />
             </div>
 
-            {/* Mobile Actions: User status / Login + Hamburger button */}
             <div className="flex items-center gap-2">
               {currentUser ? (
                 <Link
                   to={currentRole === 'admin' || currentRole === 'sysadmin' ? '/admin' : '/portal'}
-                  className="rounded-full p-2 text-[#1749B5] bg-blue-50 hover:bg-blue-100 transition"
+                  className="rounded-xl p-2 text-[#075985] bg-[#F0F8FF] border border-[#BAE6FD] hover:bg-[#E0F2FE] transition"
                   title="Mở Portal"
                 >
                   <UserIcon className="h-4 w-4" />
@@ -373,13 +363,12 @@ export const Navbar: React.FC = () => {
               ) : (
                 <Link
                   to="/login"
-                  className="rounded-full bg-[#10182D] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#1749B5] transition shadow-xs"
+                  className="rounded-xl bg-[#075985] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#0284C7] transition shadow-xs"
                 >
                   Đăng nhập
                 </Link>
               )}
 
-              {/* Hamburger Button */}
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -394,65 +383,63 @@ export const Navbar: React.FC = () => {
       </header>
 
       {/* ========================================================================= */}
-      {/* MOBILE DRAWER NAVIGATION (Backdrop + Slide Overlay)                        */}
+      {/* MOBILE DRAWER NAVIGATION                                                  */}
       {/* ========================================================================= */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 top-16 sm:top-20 z-40 bg-slate-900/40 backdrop-blur-sm lg:hidden animate-in fade-in duration-200">
+        <div className="fixed inset-0 top-16 sm:top-20 z-40 bg-slate-900/40 backdrop-blur-xs lg:hidden animate-in fade-in duration-200">
           <div
             style={{ paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom, 0px))' }}
-            className="h-full max-w-sm ml-auto bg-white p-6 shadow-2xl flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-250"
+            className="h-full max-w-sm ml-auto bg-white p-6 shadow-2xl flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-250 border-l border-slate-200"
           >
-            <div className="space-y-6">
-              {/* Header inside drawer */}
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                  Điều hướng
+            <div className="space-y-5">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#075985]">
+                  BK-IC Navigation
                 </span>
                 <button
                   onClick={() => setMobileMenuOpen(false)}
-                  className="p-1 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer"
+                  className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              {/* Main Links (Without "Trang chủ" since Logo navigates Home) */}
               <div className="space-y-1.5">
-                {/* Về chúng tôi */}
                 <Link
                   to="/about"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`block p-3 rounded-xl text-sm font-semibold transition ${isAboutActive
-                      ? 'bg-[#1749B5]/10 text-[#1749B5] font-bold'
-                      : 'text-slate-800 hover:bg-slate-50'
-                    }`}
+                  className={`block p-3 rounded-xl text-sm font-semibold transition ${
+                    isAboutActive
+                      ? 'bg-[#F0F8FF] text-[#075985] font-bold border border-[#BAE6FD]'
+                      : 'text-[#0F172A] hover:bg-slate-50'
+                  }`}
                 >
                   Về chúng tôi
                 </Link>
 
-                {/* Hoạt động + Subcategories */}
-                <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-2 space-y-1">
+                {/* Hoạt động */}
+                <div className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-2 space-y-1">
                   <Link
                     to="/activities"
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`block p-2 rounded-lg text-sm font-semibold transition ${isActivitiesActive
-                        ? 'text-[#1749B5] font-bold'
-                        : 'text-slate-800 hover:text-[#1749B5]'
-                      }`}
+                    className={`block p-2 rounded-lg text-sm font-semibold transition ${
+                      isActivitiesActive ? 'text-[#0284C7] font-bold' : 'text-[#0F172A] hover:text-[#0284C7]'
+                    }`}
                   >
                     Hoạt động
                   </Link>
 
-                  <div className="pl-3 pt-1 space-y-0.5 border-t border-slate-200/60">
+                  <div className="pl-2 pt-1 space-y-0.5 border-t border-slate-200/70">
                     {activitySubItems.map((item) => (
                       <Link
                         key={item.to}
                         to={item.to}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`block px-2.5 py-1.5 rounded-lg text-xs transition ${location.pathname === item.to
-                            ? 'bg-[#1749B5] text-white font-bold'
-                            : 'text-slate-600 hover:text-[#1749B5] hover:bg-white'
-                          }`}
+                        className={`block px-2.5 py-2 rounded-lg text-xs transition ${
+                          location.pathname === item.to
+                            ? 'bg-[#075985] text-white font-bold'
+                            : 'text-slate-600 hover:text-[#075985] hover:bg-white'
+                        }`}
                       >
                         {item.label}
                       </Link>
@@ -460,20 +447,19 @@ export const Navbar: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Hợp tác + Subcategories */}
-                <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-2 space-y-1">
+                {/* Hợp tác */}
+                <div className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-2 space-y-1">
                   <Link
                     to="/partnership"
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`block p-2 rounded-lg text-sm font-semibold transition ${isPartnershipActive
-                        ? 'text-[#1749B5] font-bold'
-                        : 'text-slate-800 hover:text-[#1749B5]'
-                      }`}
+                    className={`block p-2 rounded-lg text-sm font-semibold transition ${
+                      isPartnershipActive ? 'text-[#0284C7] font-bold' : 'text-[#0F172A] hover:text-[#0284C7]'
+                    }`}
                   >
                     Hợp tác
                   </Link>
 
-                  <div className="pl-3 pt-1 space-y-0.5 border-t border-slate-200/60">
+                  <div className="pl-2 pt-1 space-y-0.5 border-t border-slate-200/70">
                     {partnershipSubItems.map((item) => {
                       const isSubActive =
                         location.pathname + location.hash === item.to ||
@@ -492,10 +478,11 @@ export const Navbar: React.FC = () => {
                               }, 50);
                             }
                           }}
-                          className={`block px-2.5 py-1.5 rounded-lg text-xs transition ${isSubActive
-                              ? 'bg-[#1749B5] text-white font-bold'
-                              : 'text-slate-600 hover:text-[#1749B5] hover:bg-white'
-                            }`}
+                          className={`block px-2.5 py-2 rounded-lg text-xs transition ${
+                            isSubActive
+                              ? 'bg-[#075985] text-white font-bold'
+                              : 'text-slate-600 hover:text-[#075985] hover:bg-white'
+                          }`}
                         >
                           {item.label}
                         </Link>
@@ -504,32 +491,31 @@ export const Navbar: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Đăng nhập */}
                 <Link
-                  to="/login"
+                  to="/news"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`block p-3 rounded-xl text-sm font-semibold transition ${isLoginActive
-                      ? 'bg-[#1749B5]/10 text-[#1749B5] font-bold'
-                      : 'text-slate-800 hover:bg-slate-50'
-                    }`}
+                  className={`block p-3 rounded-xl text-sm font-semibold transition ${
+                    isNewsActive
+                      ? 'bg-[#F0F8FF] text-[#075985] font-bold border border-[#BAE6FD]'
+                      : 'text-[#0F172A] hover:bg-slate-50'
+                  }`}
                 >
-                  Đăng nhập
+                  Tin tức &amp; Báo chí
                 </Link>
               </div>
             </div>
 
-            {/* Bottom Actions inside drawer */}
-            <div className="pt-6 border-t border-slate-100 space-y-3">
+            <div className="pt-5 border-t border-slate-100 space-y-3">
               {currentUser ? (
                 <div className="space-y-2">
                   <div className="text-xs text-slate-500">
-                    Đang đăng nhập: <strong className="text-slate-800">{currentUser.fullName}</strong>
+                    Đang đăng nhập: <strong className="text-[#0F172A]">{currentUser.fullName}</strong>
                   </div>
                   {currentRole === 'admin' || currentRole === 'sysadmin' ? (
                     <Link
                       to="/admin"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="block w-full py-2.5 text-center bg-[#1749B5] text-white rounded-xl text-xs font-bold"
+                      className="block w-full py-2.5 text-center bg-[#075985] text-white rounded-xl text-xs font-bold"
                     >
                       Mở Bảng Quản trị
                     </Link>
@@ -537,7 +523,7 @@ export const Navbar: React.FC = () => {
                     <Link
                       to="/portal"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="block w-full py-2.5 text-center bg-[#1749B5] text-white rounded-xl text-xs font-bold"
+                      className="block w-full py-2.5 text-center bg-[#075985] text-white rounded-xl text-xs font-bold"
                     >
                       Mở Member Portal
                     </Link>
@@ -553,13 +539,22 @@ export const Navbar: React.FC = () => {
                   </button>
                 </div>
               ) : (
-                <Link
-                  to="/login"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block w-full py-3 text-center bg-[#10182D] text-white rounded-xl text-xs font-bold hover:bg-[#1749B5] transition shadow-xs"
-                >
-                  Đăng nhập Thành viên BK-IC
-                </Link>
+                <div className="space-y-2">
+                  <Link
+                    to="/partnership#request-form"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block w-full py-2.5 text-center border border-[#0284C7] text-[#075985] bg-[#F0F8FF] rounded-xl text-xs font-bold"
+                  >
+                    Gửi đề xuất dự án / hợp tác
+                  </Link>
+                  <Link
+                    to="/login"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block w-full py-3 text-center bg-[#075985] text-white rounded-xl text-xs font-bold hover:bg-[#0284C7] transition shadow-xs"
+                  >
+                    Đăng nhập Thành viên BK-IC
+                  </Link>
+                </div>
               )}
             </div>
           </div>

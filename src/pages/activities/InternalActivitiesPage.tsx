@@ -31,7 +31,7 @@ export const InternalActivitiesPage: React.FC = () => {
         eyebrow="SINH HOẠT NỘI BỘ • BK-IC DUT"
         title="Lịch sinh hoạt &"
         titleHighlight="Tập huấn định kỳ"
-        subtitle="Không gian trao đổi chuyên môn, rèn luyện kỹ năng kỹ thuật, cập nhật tiến độ dự án và gắn kết thành viên giữa Ban Chủ nhiệm, Ban Điều hành và Ban Thành viên."
+        subtitle="Không gian trao đổi chuyên môn, tập huấn kỹ thuật và cập nhật tiến độ dự án định kỳ của các ban BK-IC."
       />
 
       {/* 2. Seamless Pure White Content Canvas with Tech Grid & Trails */}

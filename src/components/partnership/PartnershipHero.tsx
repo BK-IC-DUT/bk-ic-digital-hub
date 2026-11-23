@@ -12,104 +12,93 @@ export const PartnershipHero: React.FC<PartnershipHeroProps> = ({
   onExploreClick
 }) => {
   return (
-    <section className="relative pt-12 pb-16 md:pt-16 md:pb-24 overflow-hidden">
-      {/* Background radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-sky-100/60 rounded-full blur-3xl pointer-events-none -z-10" />
-
+    <section className="relative pt-12 pb-14 md:pt-16 md:pb-20 bg-[#F0F8FF]/60 border-b border-slate-200/80 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column: Value Proposition & CTAs */}
-          <div className="lg:col-span-7 space-y-6 text-left">
+          <div className="lg:col-span-7 space-y-5 text-left">
             {/* Eyebrow */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200/80 shadow-2xs">
-              <span className="w-2 h-2 rounded-full bg-[#0284C7] animate-pulse" />
-              <span className="text-xs font-bold tracking-widest text-[#0284C7] uppercase">
-                ƯƠM TẠO &amp; ĐỒNG HÀNH DỰ ÁN • BK-IC DUT
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white border border-[#BAE6FD]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7] animate-pulse" />
+              <span className="text-[11px] font-mono font-bold tracking-[0.14em] text-[#075985] uppercase">
+                HỢP TÁC &amp; VƯỜN ƯƠM DỰ ÁN • BK-IC DUT
               </span>
             </div>
 
             {/* Main Heading */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#10182D] tracking-tight leading-[1.15]">
-              Cổng Đồng hành &amp; Ươm mầm{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0284C7] via-[#0284C7] to-[#38BDF8]">
-                Dự án Sáng tạo Sinh viên Bách khoa
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0F172A] tracking-[-0.025em] leading-[1.12]">
+              Kết nối Hệ sinh thái &amp;{' '}
+              <span className="text-[#0284C7]">
+                Ươm mầm Dự án Sinh viên
               </span>
             </h1>
 
             {/* Subheading */}
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
-              Nơi tiếp nhận, bảo trợ và trợ lực cho các ý tưởng khởi nghiệp, đề tài nghiên cứu và dự án công nghệ của sinh viên Trường Đại học Bách khoa – ĐHĐN; cùng bạn biến ý tưởng từ giảng đường và phòng lab thành những giải pháp thực tế có giá trị ứng dụng cao.
+            <p className="text-sm sm:text-base md:text-lg text-[#334155] leading-relaxed max-w-2xl font-normal">
+              Cổng kết nối doanh nghiệp, chuyên gia và các nhóm dự án công nghệ sinh viên ĐH Bách khoa – ĐHĐN; cùng hiện thực hóa ý tưởng nghiên cứu thành giải pháp thực tế.
             </p>
 
             {/* CTAs */}
-            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+            <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button
                 type="button"
                 onClick={onRequestClick}
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#38BDF8] text-white text-sm font-bold shadow-md shadow-sky-500/20 hover:shadow-lg hover:shadow-sky-500/30 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#075985] hover:bg-[#0284C7] text-white text-sm font-bold transition-colors cursor-pointer"
               >
                 <Rocket className="h-4 w-4" />
-                <span>Nộp hồ sơ Dự án Đồng hành</span>
+                <span>Gửi hồ sơ / Đề xuất</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
 
               <button
                 type="button"
                 onClick={onExploreClick}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-slate-200 bg-white/80 hover:bg-white text-slate-700 text-sm font-semibold hover:border-sky-300 hover:text-[#0284C7] shadow-2xs hover:shadow-sm transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-slate-300 bg-white hover:border-[#0284C7] text-[#0F172A] hover:text-[#0284C7] text-sm font-semibold transition-colors cursor-pointer"
               >
-                <span>Khám phá Quyền lợi &amp; Tiêu chí</span>
+                <span>7 Hình thức &amp; Tiêu chí</span>
               </button>
             </div>
 
             {/* Trust Highlights */}
-            <div className="pt-4 border-t border-slate-200/60 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-500">
+            <div className="pt-4 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-600">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-[#0284C7] shrink-0" />
-                <span>Bảo trợ từ CLB Khởi nghiệp BK-IC</span>
+                <span>Bảo trợ từ CLB BK-IC DUT</span>
               </div>
               <div className="flex items-center gap-2">
                 <Lightbulb className="h-4 w-4 text-[#0284C7] shrink-0" />
-                <span>Cố vấn chuyên môn từ Thầy cô &amp; Mentor</span>
+                <span>Cố vấn Giảng viên &amp; Mentor</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-[#0284C7] shrink-0" />
-                <span>100% Miễn phí &amp; Vì sinh viên Bách khoa</span>
+                <span>100% Phi lợi nhuận vì SV</span>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Visual Showcase */}
+          {/* Right Column: Clean Editorial Photo Card */}
           <div className="lg:col-span-5 relative">
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              {/* Decorative Frame Glow */}
-              <div className="absolute -inset-2 bg-gradient-to-tr from-[#38BDF8]/20 to-[#0284C7]/20 rounded-3xl blur-xl -z-10" />
-
-              {/* Main Photo Card */}
-              <div className="relative rounded-2xl overflow-hidden border border-slate-200/80 bg-white shadow-xl shadow-slate-200/50">
+            <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-white p-2 shadow-sm">
+              <div className="relative rounded-xl overflow-hidden">
                 <img
                   src="/images/bkic/bkshark_ecosim_pitch.jpg"
                   alt="Nhóm sinh viên Bách khoa pitching dự án công nghệ tại Sân khấu BK Shark"
-                  className="w-full h-72 sm:h-84 object-cover object-center transform hover:scale-105 transition-transform duration-700"
+                  className="w-full h-72 sm:h-80 object-cover object-center"
                   loading="eager"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050C1F]/85 via-[#050C1F]/20 to-transparent pointer-events-none" />
 
-                {/* Gradient Overlay for Text Readability */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent pointer-events-none" />
-
-                {/* Floating Tag */}
-                <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-white/50 text-[11px] font-bold text-[#075985] shadow-sm">
-                  <Sparkles className="h-3.5 w-3.5 text-[#0284C7]" />
-                  <span>Ươm mầm Sáng kiến Công nghệ</span>
+                <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/95 text-[10px] font-mono font-bold text-[#075985] uppercase">
+                  <Sparkles className="h-3 w-3 text-[#0284C7]" />
+                  <span>Vườn ươm Dự án Công nghệ</span>
                 </div>
 
-                {/* Bottom Caption */}
-                <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
-                    Vườn ươm Dự án Sinh viên Bách khoa
+                <div className="absolute bottom-3.5 left-4 right-4 text-white">
+                  <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#38BDF8]">
+                    BK SHARK &amp; COMPANION PROJECTS
                   </p>
                   <p className="text-sm font-bold text-white leading-snug mt-0.5">
-                    Hỗ trợ hoàn thiện mẫu thử Prototype, mài giũa Pitching và bảo trợ tham gia các đấu trường khởi nghiệp lớn
+                    Đồng hành từ Prototype đến Sân khấu gọi vốn &amp; Kết nối doanh nghiệp
                   </p>
                 </div>
               </div>

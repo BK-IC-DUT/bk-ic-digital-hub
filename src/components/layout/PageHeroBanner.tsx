@@ -32,32 +32,25 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
 }) => {
   return (
     <div className="relative">
-      {/* 1. Top Cosmic Banner Header */}
+      {/* 1. Top Architectural Innovation Hub Header */}
       <section
-        className={`relative bg-gradient-to-b from-[#050814] via-[#0A1432] to-[#070D22] text-white overflow-hidden ${
-          compact ? 'pt-20 sm:pt-24 pb-5 sm:pb-6' : 'pt-24 sm:pt-28 pb-6 sm:pb-8'
+        className={`relative bg-gradient-to-b from-[#050C1F] via-[#071936] to-[#070D22] text-white overflow-hidden ${
+          compact ? 'pt-20 sm:pt-24 pb-6 sm:pb-8' : 'pt-24 sm:pt-28 pb-8 sm:pb-10'
         }`}
       >
-        {/* Masked Decorative Layer: Smoothly fades out orbs & grid before bottom edge to prevent horizontal clipping line */}
+        {/* Restrained Architectural Grid & Subtle Top Glow */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             WebkitMaskImage:
-              'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 35%, rgba(0,0,0,0.3) 72%, rgba(0,0,0,0) 100%)',
+              'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 45%, rgba(0,0,0,0.2) 80%, rgba(0,0,0,0) 100%)',
             maskImage:
-              'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 35%, rgba(0,0,0,0.3) 72%, rgba(0,0,0,0) 100%)'
+              'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 45%, rgba(0,0,0,0.2) 80%, rgba(0,0,0,0) 100%)'
           }}
         >
-          {/* Subtle Tech Grid Pattern */}
-          <TechGridParticles density="subtle" showParticles={true} />
-
-          {/* Ambient Cosmic Radial Orbs */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[500px] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#0284C7]/35 via-[#38BDF8]/15 to-transparent blur-3xl pointer-events-none" />
-          <div className="absolute -top-20 -left-20 w-96 h-96 bg-gradient-to-br from-[#0284C7]/25 to-transparent rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute top-1/2 -right-20 w-96 h-96 bg-gradient-to-bl from-[#38BDF8]/20 to-transparent rounded-full blur-3xl pointer-events-none" />
-
-          {/* Dynamic Glowing Wave Light Trails Centered in Banner */}
-          <div className="absolute top-1/2 -translate-y-1/2 inset-x-0 pointer-events-none z-10 opacity-55">
+          <TechGridParticles density="subtle" showParticles={false} />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[960px] h-[380px] bg-[radial-gradient(ellipse_at_top,rgba(2,132,199,0.28)_0%,rgba(56,189,248,0.08)_50%,transparent_75%)] pointer-events-none" />
+          <div className="absolute top-1/2 -translate-y-1/2 inset-x-0 pointer-events-none z-10 opacity-35">
             <GlowingLightTrails variant="hero-flow" />
           </div>
         </div>

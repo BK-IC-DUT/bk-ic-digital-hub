@@ -96,10 +96,8 @@ export const ActivitiesLayout: React.FC = () => {
         }
       />
 
-      {/* 2. Sticky 6-Tab Navigation (Becomes sticky right under the Navbar) */}
-      <div className="-mt-6 sm:-mt-8 mb-6 relative z-30">
-        <ActivityNavigation />
-      </div>
+      {/* 2. Sticky 6-Tab Navigation Rail (Direct child of full-height container so it stays pinned on scroll, matching AboutPage) */}
+      <ActivityNavigation />
 
       {/* 3. Seamless Pure White Content Canvas with Nested Outlet */}
       <PageContentCanvas className="max-w-7xl">

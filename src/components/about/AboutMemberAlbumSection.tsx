@@ -598,53 +598,72 @@ export const AboutMemberAlbumSection: React.FC = () => {
   return (
     <section id="album" className="relative scroll-mt-24 py-10 sm:py-14">
       {/* ===================================================================== */}
-      {/* 1. TOP HEADER & KEY INSTITUTIONAL STATS (LIGHT EDITORIAL SHOWCASE)    */}
+      {/* 1. TOP HEADER & KEY INSTITUTIONAL STATS (DARK EDITORIAL BANNER)       */}
       {/* ===================================================================== */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end pb-8 border-b border-slate-200/80">
-        <div className="lg:col-span-7">
-          <SectionHeading
-            eyebrow="06 • KHO LƯU TRỮ THÀNH VIÊN (GEN 1 ARCHIVE)"
-            title="Tập thể Thành viên BK-IC"
-            subtitle="Ghi dấu hành trình cống hiến, tài năng và ngọn lửa đam mê sáng tạo của thế hệ thành viên sáng lập (GEN 1) – những mảnh ghép tạo nên bản sắc Bách Khoa Innovation Club."
-          />
-        </div>
+      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#070D22] via-[#0A1638] to-[#07132B] border border-blue-900/30 p-6 sm:p-8 md:p-10 shadow-xl shadow-slate-950/10">
+        {/* Subtle Ambient Radial Lighting */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.12)_0%,transparent_70%)] pointer-events-none" />
 
-        {/* 4 Stat Badges in a crisp, light, elegant grid */}
-        <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3">
-          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-[#1749B5]/40 transition-colors">
-            <span className="text-2xl sm:text-3xl font-black text-[#1749B5] font-mono block">
-              {totalMembersCount}
-            </span>
-            <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide block mt-1">
-              Thành viên GEN 1
-            </span>
+        <div className="relative z-10">
+          {/* Top Row: Roster Badge + Book Icon */}
+          <div className="flex items-center justify-between gap-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-slate-200 text-[11px] sm:text-xs font-mono font-medium backdrop-blur-md">
+              <Sparkles className="h-3.5 w-3.5 text-[#38BDF8]" />
+              <span>HỒ SƠ NHÂN SỰ • GEN 1 OFFICIAL ROSTER</span>
+            </div>
+
+            <div className="h-9 w-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-slate-200">
+              <BookOpen className="h-4.5 w-4.5 text-[#38BDF8]" />
+            </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-[#1749B5]/40 transition-colors">
-            <span className="text-2xl sm:text-3xl font-black text-[#0284C7] font-mono block">
-              03
-            </span>
-            <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide block mt-1">
-              Ban Chuyên trách
-            </span>
-          </div>
+          {/* Main Title */}
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight mt-5 sm:mt-6">
+            Tập Thể Thành Viên BK-IC
+          </h2>
 
-          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-[#1749B5]/40 transition-colors">
-            <span className="text-2xl sm:text-3xl font-black text-emerald-600 font-mono block">
-              100%
-            </span>
-            <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide block mt-1">
-              Đổi mới Sáng tạo
-            </span>
-          </div>
+          {/* Subtitle */}
+          <p className="text-xs sm:text-sm md:text-base text-slate-300 font-normal leading-relaxed max-w-4xl mt-3">
+            Ghi dấu hành trình cống hiến, tài năng và ngọn lửa đam mê sáng tạo của thế hệ thành viên sáng lập (GEN 1) – những mảnh ghép tạo nên bản sắc Bách Khoa Innovation Club.
+          </p>
 
-          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-[#1749B5]/40 transition-colors">
-            <span className="text-2xl sm:text-3xl font-black text-slate-800 font-mono block">
-              2026
-            </span>
-            <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide block mt-1">
-              Khóa Sáng lập
-            </span>
+          {/* 4 Stat Badges Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-6 sm:mt-8">
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs">
+              <span className="text-2xl sm:text-3xl md:text-4xl font-black text-white font-mono block">
+                {totalMembersCount}
+              </span>
+              <span className="text-[10px] sm:text-xs font-bold text-slate-300 uppercase tracking-wider block mt-1.5">
+                THÀNH VIÊN GEN 1
+              </span>
+            </div>
+
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs">
+              <span className="text-2xl sm:text-3xl md:text-4xl font-black text-white font-mono block">
+                03
+              </span>
+              <span className="text-[10px] sm:text-xs font-bold text-slate-300 uppercase tracking-wider block mt-1.5">
+                BAN CHUYÊN TRÁCH
+              </span>
+            </div>
+
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs">
+              <span className="text-2xl sm:text-3xl md:text-4xl font-black text-white font-mono block">
+                100%
+              </span>
+              <span className="text-[10px] sm:text-xs font-bold text-slate-300 uppercase tracking-wider block mt-1.5">
+                ĐỔI MỚI SÁNG TẠO
+              </span>
+            </div>
+
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs">
+              <span className="text-2xl sm:text-3xl md:text-4xl font-black text-white font-mono block">
+                2026
+              </span>
+              <span className="text-[10px] sm:text-xs font-bold text-slate-300 uppercase tracking-wider block mt-1.5">
+                KHÓA SÁNG LẬP
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -683,18 +702,18 @@ export const AboutMemberAlbumSection: React.FC = () => {
           <button
             type="button"
             onClick={() => setSelectedDeptId('all')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-semibold transition-all duration-200 cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer ${
               selectedDeptId === 'all'
-                ? 'bg-[#0B1536] text-white shadow-md shadow-slate-900/15'
-                : 'bg-white text-slate-700 border border-slate-200/90 hover:bg-slate-50'
+                ? 'bg-[#075985] text-white shadow-xs'
+                : 'bg-white text-[#334155] border border-slate-200/90 hover:border-[#0284C7] hover:text-[#075985]'
             }`}
           >
             <span>Tất cả</span>
             <span
-              className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+              className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold ${
                 selectedDeptId === 'all'
                   ? 'bg-white/20 text-white'
-                  : 'bg-slate-100 text-slate-600'
+                  : 'bg-[#F0F8FF] text-[#075985]'
               }`}
             >
               {totalMembersCount}
@@ -709,17 +728,17 @@ export const AboutMemberAlbumSection: React.FC = () => {
                 key={dept.id}
                 type="button"
                 onClick={() => setSelectedDeptId(dept.id)}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer ${
                   isSelected
-                    ? 'bg-[#0B1536] text-white shadow-md shadow-slate-900/15'
-                    : 'bg-white text-slate-700 border border-slate-200/90 hover:bg-slate-50'
+                    ? 'bg-[#075985] text-white shadow-xs'
+                    : 'bg-white text-[#334155] border border-slate-200/90 hover:border-[#0284C7] hover:text-[#075985]'
                 }`}
               >
                 <span
-                  className={`h-4 w-4 rounded-full flex items-center justify-center font-mono text-[9px] font-bold ${
+                  className={`h-4 w-4 rounded flex items-center justify-center font-mono text-[9px] font-bold ${
                     isSelected
-                      ? 'bg-[#1749B5] text-white'
-                      : 'bg-blue-50 text-[#1749B5]'
+                      ? 'bg-[#0284C7] text-white'
+                      : 'bg-[#F0F8FF] text-[#075985]'
                   }`}
                 >
                   {dept.num}
@@ -728,7 +747,7 @@ export const AboutMemberAlbumSection: React.FC = () => {
                 <span>{dept.name}</span>
 
                 <span
-                  className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                  className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold ${
                     isSelected
                       ? 'bg-white/20 text-white'
                       : 'bg-slate-100 text-slate-600'

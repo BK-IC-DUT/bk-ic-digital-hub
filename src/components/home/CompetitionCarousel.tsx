@@ -101,10 +101,10 @@ export const CompetitionCarousel: React.FC<CompetitionCarouselProps> = ({ items 
             onClick={handlePrev}
             disabled={currentIndex === 0}
             aria-label="Cuộc thi trước"
-            className={`absolute left-0 sm:-left-3 lg:-left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-300 border shadow-md ${
+            className={`absolute left-0 sm:-left-3 lg:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center transition-all duration-200 border shadow-sm ${
               currentIndex === 0
                 ? 'opacity-0 pointer-events-none sm:opacity-40 sm:cursor-not-allowed border-slate-200 bg-white/70 text-slate-300 shadow-none'
-                : 'opacity-100 bg-white/95 backdrop-blur-md border-slate-200/90 text-slate-700 hover:bg-[#1749B5] hover:text-white hover:border-[#1749B5] shadow-blue-950/10 hover:scale-105 active:scale-95 cursor-pointer'
+                : 'opacity-100 bg-white border-slate-200 text-[#075985] hover:bg-[#075985] hover:text-white hover:border-[#075985] cursor-pointer'
             }`}
           >
             <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -151,10 +151,10 @@ export const CompetitionCarousel: React.FC<CompetitionCarouselProps> = ({ items 
             onClick={handleNext}
             disabled={currentIndex >= maxIndex}
             aria-label="Cuộc thi kế tiếp"
-            className={`absolute right-0 sm:-right-3 lg:-right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-300 border shadow-md ${
+            className={`absolute right-0 sm:-right-3 lg:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center transition-all duration-200 border shadow-sm ${
               currentIndex >= maxIndex
                 ? 'opacity-0 pointer-events-none sm:opacity-40 sm:cursor-not-allowed border-slate-200 bg-white/70 text-slate-300 shadow-none'
-                : 'opacity-100 bg-white/95 backdrop-blur-md border-slate-200/90 text-slate-700 hover:bg-[#1749B5] hover:text-white hover:border-[#1749B5] shadow-blue-950/10 hover:scale-105 active:scale-95 cursor-pointer'
+                : 'opacity-100 bg-white border-slate-200 text-[#075985] hover:bg-[#075985] hover:text-white hover:border-[#075985] cursor-pointer'
             }`}
           >
             <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -173,9 +173,9 @@ export const CompetitionCarousel: React.FC<CompetitionCarouselProps> = ({ items 
                 type="button"
                 onClick={() => setCurrentIndex(index)}
                 aria-label={`Chuyển đến nhóm cuộc thi ${index + 1}`}
-                className={`h-2 rounded-full transition-all duration-300 ${
+                className={`h-1.5 rounded-full transition-all duration-300 ${
                   isActive
-                    ? 'w-6 bg-[#1749B5]'
+                    ? 'w-6 bg-[#0284C7]'
                     : 'w-2 bg-slate-200 hover:bg-slate-300'
                 }`}
               />

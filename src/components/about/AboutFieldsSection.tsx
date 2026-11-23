@@ -1,8 +1,8 @@
-// BK-IC About Page — Section 04: 5 Key Fields of Activity
-import React from 'react';
-import { Link } from 'react-router-dom';
+// BK-IC About Page — Section 04: Minimalist 5 Fields of Activity (Title-Only + Click-to-Open Modal)
+import React, { useState } from 'react';
 import { ArrowUpRight, Lightbulb, Cpu, Rocket, Handshake, BookOpen } from 'lucide-react';
 import { SectionHeading } from '../editorial/SectionHeading';
+import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
 
 interface FieldItem {
   id: string;
@@ -21,11 +21,11 @@ const FIELDS: FieldItem[] = [
   {
     id: 'startup-innovation',
     num: '01',
-    title: 'Khởi nghiệp và đổi mới sáng tạo',
+    title: 'Khởi nghiệp & Đổi mới sáng tạo',
     points: [
       'Phát triển tư duy khởi nghiệp và tinh thần đổi mới sáng tạo.',
-      'Hỗ trợ hình thành, hoàn thiện và phát triển ý tưởng kinh doanh.',
-      'Tổ chức các cuộc thi, chương trình tìm kiếm và phát triển ý tưởng khởi nghiệp.'
+      'Hỗ trợ hình thành, hoàn thiện ý tưởng và mô hình kinh doanh.',
+      'Tổ chức sân chơi, cuộc thi tìm kiếm tài năng khởi nghiệp.'
     ],
     image: '/images/bkic/bkshark_ecosim_pitch.jpg',
     badge: 'KHỞI NGHIỆP & ĐMST',
@@ -37,11 +37,11 @@ const FIELDS: FieldItem[] = [
   {
     id: 'research-technology',
     num: '02',
-    title: 'Nghiên cứu khoa học và phát triển công nghệ',
+    title: 'Nghiên cứu & Phát triển công nghệ',
     points: [
-      'Khuyến khích nghiên cứu khoa học và sáng tạo công nghệ trong sinh viên.',
-      'Hỗ trợ phát triển sản phẩm, mô hình và giải pháp công nghệ.',
-      'Thúc đẩy chuyển hóa kết quả nghiên cứu thành sản phẩm có khả năng ứng dụng.'
+      'Thúc đẩy nghiên cứu khoa học và sáng tạo kỹ thuật sinh viên.',
+      'Hỗ trợ thiết kế sản phẩm mẫu, mô hình và giải pháp công nghệ.',
+      'Chuyển hóa kết quả nghiên cứu thành ứng dụng thực tế.'
     ],
     image: '/images/bkic/bkdn_students.jpg',
     badge: 'NGHIÊN CỨU & CÔNG NGHỆ',
@@ -53,11 +53,11 @@ const FIELDS: FieldItem[] = [
   {
     id: 'incubation-projects',
     num: '03',
-    title: 'Ươm tạo và phát triển dự án',
+    title: 'Ươm tạo & Phát triển dự án',
     points: [
-      'Hỗ trợ các dự án tiềm năng trong quá trình hình thành và phát triển.',
-      'Kết nối mentor, chuyên gia và nguồn lực hỗ trợ.',
-      'Định hướng xây dựng mô hình kinh doanh và phát triển sản phẩm.'
+      'Bảo trợ và đồng hành cùng các nhóm dự án tiềm năng.',
+      'Kết nối mentor, chuyên gia kỹ thuật và nguồn lực hỗ trợ.',
+      'Chuẩn hóa hồ sơ dự án, chiến lược phát triển sản phẩm.'
     ],
     image: '/images/bkic/bkshark_auditorium.jpg',
     badge: 'ƯƠM TẠO DỰ ÁN',
@@ -69,11 +69,11 @@ const FIELDS: FieldItem[] = [
   {
     id: 'enterprise-transfer',
     num: '04',
-    title: 'Kết nối doanh nghiệp và chuyển giao công nghệ',
+    title: 'Kết nối Doanh nghiệp & Chuyển giao',
     points: [
-      'Kết nối sinh viên với doanh nghiệp và cộng đồng khởi nghiệp.',
-      'Mở rộng cơ hội hợp tác, thực tập và việc làm.',
-      'Thúc đẩy kết nối các giải pháp công nghệ với thị trường.'
+      'Gắn kết sinh viên với doanh nghiệp và mạng lưới khởi nghiệp.',
+      'Mở rộng cơ hội hợp tác bài toán thực tế, thực tập và việc làm.',
+      'Đưa các giải pháp công nghệ sinh viên tiếp cận thị trường.'
     ],
     image: '/images/bkic/bkshark_danangbooth.jpg',
     badge: 'KẾT NỐI DOANH NGHIỆP',
@@ -85,11 +85,11 @@ const FIELDS: FieldItem[] = [
   {
     id: 'training-workforce',
     num: '05',
-    title: 'Đào tạo và phát triển nguồn nhân lực',
+    title: 'Đào tạo & Phát triển nhân lực',
     points: [
-      'Tổ chức các khóa đào tạo, workshop và buổi chia sẻ chuyên đề.',
-      'Trang bị kỹ năng mềm, kỹ năng quản lý dự án và phát triển sản phẩm.',
-      'Xây dựng đội ngũ sinh viên năng động, sáng tạo và có tư duy làm chủ.'
+      'Tổ chức khóa tập huấn, workshop chuyên đề và talkshow.',
+      'Trang bị kỹ năng quản trị dự án, pitching và phát triển sản phẩm.',
+      'Xây dựng đội ngũ sinh viên năng động, có tư duy làm chủ.'
     ],
     image: '/images/bkic/startup_training.jpg',
     badge: 'ĐÀO TẠO & PHÁT TRIỂN',
@@ -101,84 +101,65 @@ const FIELDS: FieldItem[] = [
 ];
 
 export const AboutFieldsSection: React.FC = () => {
+  const [selectedDetail, setSelectedDetail] = useState<DetailInfoData | null>(null);
+
   return (
-    <section id="fields" className="relative scroll-mt-24 py-10 sm:py-14 border-b border-slate-200/80">
+    <section id="fields" className="relative scroll-mt-32 py-12 sm:py-16 border-b border-slate-200/90">
       <SectionHeading
-        eyebrow="04 • LĨNH VỰC HOẠT ĐỘNG (OUR FIELDS)"
-        title="5 Lĩnh vực Hoạt động Trọng tâm"
-        subtitle="BK-IC tập trung vào 5 lĩnh vực trọng tâm nhằm phát triển tư duy, kết nối nguồn lực và hỗ trợ chuyển hóa ý tưởng thành dự án thực tế."
-        className="max-w-4xl"
-        titleClassName="text-2xl sm:text-4xl lg:text-5xl sm:whitespace-nowrap"
+        eyebrow="04 / LĨNH VỰC HOẠT ĐỘNG"
+        title="5 Lĩnh vực Trọng tâm"
       />
 
-      <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 sm:gap-8">
+      <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
         {FIELDS.map((field) => {
           const Icon = field.icon;
           return (
-            <div
+            <button
               key={field.id}
-              className={`group rounded-3xl border border-slate-200/90 bg-white/95 backdrop-blur-xl p-6 sm:p-7 shadow-md shadow-slate-900/5 hover:border-[#1749B5] hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden ${field.colSpanClass}`}
+              type="button"
+              onClick={() =>
+                setSelectedDetail({
+                  eyebrow: `LĨNH VỰC ${field.num} / 05`,
+                  badge: field.badge,
+                  title: field.title,
+                  image: field.image,
+                  points: field.points,
+                  primaryAction: { label: field.linkText, to: field.linkTo }
+                })
+              }
+              className={`group text-left rounded-2xl border border-slate-200/90 bg-white p-4 hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all duration-200 flex flex-col justify-between overflow-hidden cursor-pointer ${field.colSpanClass}`}
             >
-              <div className="space-y-4">
-                {/* Photo Preview with Zoom Effect */}
-                <div className="relative h-44 sm:h-48 w-full rounded-2xl overflow-hidden bg-slate-100">
-                  <img
-                    src={field.image}
-                    alt={field.title}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+              <div className="relative h-40 w-full rounded-xl overflow-hidden bg-slate-100">
+                <img
+                  src={field.image}
+                  alt={field.title}
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
 
-                  {/* Top Left Badge & Number */}
-                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                    <span className="text-[10px] font-bold font-mono tracking-wider px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-md text-[#1749B5] shadow-xs">
-                      {field.badge}
-                    </span>
-                    <span className="h-7 w-7 rounded-full bg-slate-950/60 backdrop-blur-md text-white font-mono text-xs font-bold flex items-center justify-center">
-                      {field.num}
-                    </span>
-                  </div>
-
-                  {/* Icon Floating at bottom left */}
-                  <div className="absolute bottom-3 left-3 flex items-center gap-2 text-white">
-                    <div className="p-1.5 rounded-lg bg-white/20 backdrop-blur-md">
-                      <Icon className="h-4 w-4" />
-                    </div>
-                  </div>
+                <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                  <span className="h-7 w-7 rounded-lg bg-white/95 text-[#075985] flex items-center justify-center">
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <span className="h-6 w-6 rounded-md bg-slate-950/70 text-[#38BDF8] font-mono text-[11px] font-bold flex items-center justify-center">
+                    {field.num}
+                  </span>
                 </div>
+              </div>
 
-                {/* Title */}
-                <h3 className="text-base sm:text-lg font-bold text-[#10182D] group-hover:text-[#1749B5] transition-colors leading-snug">
+              <div className="pt-4 px-1 flex items-center justify-between gap-3">
+                <h3 className="text-base font-extrabold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
                   {field.title}
                 </h3>
-
-                {/* Bullet Points */}
-                <ul className="space-y-2 pt-1">
-                  {field.points.map((pt, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#475467] leading-relaxed">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#1749B5] mt-2 shrink-0" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
+                <ArrowUpRight className="h-4 w-4 text-slate-300 group-hover:text-[#0284C7] shrink-0 transition" />
               </div>
-
-              {/* Bottom Link CTA */}
-              <div className="pt-4 mt-6 border-t border-slate-100 flex items-center justify-between">
-                <Link
-                  to={field.linkTo}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1749B5] hover:text-[#245BFA] transition-colors"
-                >
-                  <span>{field.linkText}</span>
-                  <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </Link>
-                <span className="text-[10px] font-mono text-slate-400">BK-IC • DUT</span>
-              </div>
-            </div>
+            </button>
           );
         })}
       </div>
+
+      <DetailInfoModal data={selectedDetail} onClose={() => setSelectedDetail(null)} />
     </section>
   );
 };

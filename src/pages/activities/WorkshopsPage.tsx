@@ -78,7 +78,7 @@ export const WorkshopsPage: React.FC = () => {
         eyebrow="WORKSHOP THƯỜNG NIÊN • BK-IC DUT"
         title="Chuỗi Hội thảo Công nghệ &"
         titleHighlight="Kỹ năng Khởi nghiệp"
-        subtitle="Các buổi chia sẻ chuyên sâu với sự tham gia của giảng viên hướng dẫn, chuyên gia doanh nghiệp và cựu sinh viên khởi nghiệp thành công."
+        subtitle="Các buổi chia sẻ chuyên sâu cùng giảng viên hướng dẫn, chuyên gia doanh nghiệp và cựu sinh viên khởi nghiệp."
       />
 
       {/* 2. Seamless Pure White Content Canvas with Tech Grid & Trails */}

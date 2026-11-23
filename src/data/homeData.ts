@@ -384,12 +384,12 @@ export const HOME_PARTNERS_DATA: PartnerItem[] = [
   {
     id: 'partner-01',
     name: 'Trung tâm Hỗ trợ Sinh viên và Quan hệ Doanh nghiệp',
-    logo: '/images/bkic/dut_emblem.jpg',
+    logo: '/images/bkic/trung_tam_ht_sinh_vien_dn_logo.png',
     category: 'Đơn vị bảo trợ',
-    websiteUrl: 'https://jobs.dut.udn.vn/?fbclid=IwY2xjawVr3wJleHRuA2FlbQIxMABwZG9mBWJyaWQRMWkxVDdlVjhhNUNCeHJ4SEhzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfnp3MqcA9whQPKmWdpqYERgqwTyHLsAKPmQvP4g5zohslSvprKKvOu97URF0_aem_p8mlVG9kavsT8e1rVJH5bw',
-    description: 'Trường Đại học Bách khoa – ĐHĐN (DUT Jobs)',
+    websiteUrl: 'https://www.facebook.com/SSERC.DUT',
+    description: 'Trường Đại học Bách khoa – ĐHĐN (DUT SSERC)',
     displayOrder: 1,
-    initials: 'CSSR'
+    initials: 'SSERC'
   },
 
   // Nhóm 2: Đối tác chiến lược
