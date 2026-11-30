@@ -5,11 +5,15 @@ import { Footer } from './Footer';
 import { TechGridParticles } from '../effects/TechGridParticles';
 import { GlowingLightTrails } from '../effects/GlowingLightTrails';
 import { AntigravityParticleField } from '../effects/AntigravityParticleField';
+import { CustomCursor } from '../effects/CustomCursor';
 import { PageTransition } from '../effects/PageTransition';
 
 export const PublicLayout: React.FC = () => {
   return (
     <div className="flex min-h-screen flex-col bg-white relative overflow-x-clip text-[#334155] selection:bg-[#E0F2FE] selection:text-[#075985]">
+      {/* Custom Interactive Cursor (Desktop Public Pages Only) */}
+      <CustomCursor />
+
       {/* Global Fixed Interactive Antigravity Particle Layer (Visible everywhere as you scroll) */}
       <div className="fixed inset-0 pointer-events-none z-[1] overflow-hidden select-none">
         <AntigravityParticleField />

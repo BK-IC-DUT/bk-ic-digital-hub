@@ -55,6 +55,25 @@
   }
 }
 
+/* Custom Interactive Cursor on desktop fine-pointer devices (Public pages only) */
+@media (min-width: 1024px) and (pointer: fine) and (hover: hover) {
+  html.bkic-custom-cursor,
+  html.bkic-custom-cursor body,
+  html.bkic-custom-cursor a,
+  html.bkic-custom-cursor button,
+  html.bkic-custom-cursor [role="button"],
+  html.bkic-custom-cursor .cursor-pointer,
+  html.bkic-custom-cursor .cursor-zoom-in {
+    cursor: none !important;
+  }
+
+  html.bkic-custom-cursor input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]),
+  html.bkic-custom-cursor textarea,
+  html.bkic-custom-cursor [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
 @keyframes pulseGlow {
   0%, 100% { opacity: 0.4; transform: scale(1); }
   50% { opacity: 0.8; transform: scale(1.05); }
