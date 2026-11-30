@@ -16,7 +16,7 @@ export const PageContentCanvas: React.FC<PageContentCanvasProps> = ({
   fullWidth = false
 }) => {
   return (
-    <div className="relative bg-white -mt-1 text-[#334155] selection:bg-[#E0F2FE] selection:text-[#075985]">
+    <div className="relative bg-white/30 -mt-1 text-[#334155] selection:bg-[#E0F2FE] selection:text-[#075985]">
       {/* Subtle Architectural Grid & Restrained Trails */}
       <TechGridParticles density="subtle" showGrid={true} showParticles={false} />
       <GlowingLightTrails variant="ambient-trails" opacity={0.18} />

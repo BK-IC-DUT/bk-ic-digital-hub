@@ -8,7 +8,7 @@ export const WhyPartnerSection: React.FC = () => {
   const [selectedDetail, setSelectedDetail] = useState<DetailInfoData | null>(null);
 
   return (
-    <section id="benefits" className="py-14 md:py-20 bg-white relative scroll-mt-20">
+    <section id="benefits" className="py-14 md:py-20 bg-white/35 relative scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Minimal Section Header */}
         <div className="max-w-3xl mx-auto text-center space-y-3">

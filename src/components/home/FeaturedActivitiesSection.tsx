@@ -1,11 +1,11 @@
-// BK-IC Digital Hub — Featured Activities Section Component (1Hub-Inspired Editorial Layout)
-import React from 'react';
+// BK-IC Digital Hub — Antigravity-Inspired Airy Editorial Gallery for Featured Activities
+// Large breathing photography frames, kinetic spring hover lift, title below photo, click opens Portal Modal
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, ArrowUpRight } from 'lucide-react';
-import { SectionHeading } from '../editorial/SectionHeading';
-import { ActivityCard } from './ActivityCard';
-import { ScrollReveal } from '../effects/ScrollReveal';
+import { motion } from 'motion/react';
+import { ArrowUpRight } from 'lucide-react';
 import { HOME_ACTIVITIES_DATA, type ActivityItem } from '../../data/homeData';
+import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
 
 interface FeaturedActivitiesSectionProps {
   items?: ActivityItem[];
@@ -14,69 +14,103 @@ interface FeaturedActivitiesSectionProps {
 export const FeaturedActivitiesSection: React.FC<FeaturedActivitiesSectionProps> = ({
   items = HOME_ACTIVITIES_DATA
 }) => {
-  const featuredItems = items.filter((act) => act.featured);
-  const leadItem = featuredItems[0];
-  const supportingItems = featuredItems.slice(1, 4);
+  const [selectedActivity, setSelectedActivity] = useState<ActivityItem | null>(null);
+  const featuredItems = items.filter((act) => act.featured).slice(0, 4);
+
+  const modalData: DetailInfoData | null = selectedActivity
+    ? {
+        eyebrow: selectedActivity.category,
+        badge: selectedActivity.date,
+        title: selectedActivity.title,
+        image: selectedActivity.image,
+        description: selectedActivity.description,
+        highlight: selectedActivity.outcomes,
+        meta: [
+          { label: 'Thời gian', value: selectedActivity.date },
+          ...(selectedActivity.location ? [{ label: 'Địa điểm', value: selectedActivity.location }] : []),
+          ...(selectedActivity.organizers ? [{ label: 'Vai trò & Đơn vị thực hiện', value: selectedActivity.organizers }] : [])
+        ],
+        primaryAction: {
+          label: 'Mở trang chi tiết',
+          to: selectedActivity.detailUrl
+        }
+      }
+    : null;
 
   return (
     <section
       id="activities"
-      className="relative py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24"
+      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24 border-t border-slate-200/70"
     >
-      {/* Section Header */}
-      <ScrollReveal direction="up" distance={18} duration={0.55}>
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-slate-200/90">
-          <SectionHeading
-            eyebrow="02 / CHƯƠNG TRÌNH & SỰ KIỆN"
-            title="Hoạt động Nổi bật"
-          />
-
-          <Link
-            to="/activities"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0284C7] hover:text-[#075985] transition shrink-0 pb-1 group"
-          >
-            <span>Tất cả hoạt động</span>
-            <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </Link>
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-16">
+        <div className="space-y-3 max-w-2xl">
+          <span className="text-xs sm:text-sm font-mono font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
+            Dấu ấn thực tế
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-black tracking-[-0.03em] leading-[1.08] text-[#0F172A]">
+            Hoạt động Nổi bật
+          </h2>
         </div>
-      </ScrollReveal>
 
-      {/* Asymmetric Editorial Grid */}
-      <div className="mt-8">
-        {featuredItems.length > 0 ? (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {leadItem && (
-              <div className="lg:col-span-7">
-                <ScrollReveal direction="up" distance={20} delay={0.08} duration={0.6} className="h-full">
-                  <ActivityCard item={leadItem} variant="lead" />
-                </ScrollReveal>
-              </div>
-            )}
-
-            {supportingItems.length > 0 && (
-              <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-                {supportingItems.map((item, idx) => (
-                  <ScrollReveal
-                    key={item.id}
-                    direction="up"
-                    distance={18}
-                    delay={0.12 + idx * 0.08}
-                    duration={0.55}
-                  >
-                    <ActivityCard item={item} variant="compact" />
-                  </ScrollReveal>
-                ))}
-              </div>
-            )}
-          </div>
-        ) : (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center space-y-2">
-            <Calendar className="h-7 w-7 text-[#0284C7] mx-auto" />
-            <h3 className="text-sm font-bold text-[#0F172A]">Chưa có hoạt động nổi bật</h3>
-            <p className="text-xs text-slate-500">Lịch sự kiện và workshop mới sẽ được cập nhật sớm.</p>
-          </div>
-        )}
+        <Link
+          to="/activities"
+          className="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-[#0F172A] hover:text-[#0284C7] transition group shrink-0 pb-1"
+        >
+          <span>Khám phá tất cả hoạt động</span>
+          <ArrowUpRight className="h-4.5 w-4.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+        </Link>
       </div>
+
+      {/* Airy 2-Column Editorial Photo Gallery (Apple/Antigravity Style: Image first, crisp title below) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
+        {featuredItems.map((item, idx) => (
+          <motion.article
+            key={item.id}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+            whileHover={{ y: -6 }}
+            onClick={() => setSelectedActivity(item)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setSelectedActivity(item);
+              }
+            }}
+            className="group cursor-pointer space-y-4"
+          >
+            <div className="relative aspect-[16/10] w-full rounded-[28px] overflow-hidden bg-[#F0F8FF] border border-slate-200/80 shadow-sm group-hover:shadow-xl group-hover:shadow-sky-900/10 transition-shadow duration-300">
+              <img
+                src={item.image}
+                alt={item.title}
+                loading="lazy"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+              />
+            </div>
+
+            <div className="px-1 space-y-2">
+              <div className="flex items-center gap-3 text-xs sm:text-sm font-medium text-slate-500">
+                <span className="text-[#0284C7] font-semibold">{item.category}</span>
+                <span>•</span>
+                <span className="font-mono">{item.date}</span>
+              </div>
+
+              <div className="flex items-start justify-between gap-4">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
+                  {item.title}
+                </h3>
+                <ArrowUpRight className="h-5 w-5 text-slate-300 group-hover:text-[#0284C7] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0 mt-1" />
+              </div>
+            </div>
+          </motion.article>
+        ))}
+      </div>
+
+      <DetailInfoModal data={modalData} onClose={() => setSelectedActivity(null)} />
     </section>
   );
 };

@@ -57,7 +57,10 @@ export const AboutPage: React.FC = () => {
       />
 
       {/* 2. Quick-Jump Section Rail */}
-      <div className="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/90">
+      <div
+        style={{ top: 'calc(4rem + env(safe-area-inset-top, 0px))' }}
+        className="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-[#BAE6FD]/80"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-1.5 overflow-x-auto py-2.5 no-scrollbar">
             {ABOUT_ANCHORS.map((item) => (
@@ -65,9 +68,9 @@ export const AboutPage: React.FC = () => {
                 key={item.id}
                 type="button"
                 onClick={() => scrollToSection(item.id)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#334155] hover:text-[#075985] hover:bg-[#F0F8FF] transition whitespace-nowrap cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold text-[#334155] hover:text-[#0284C7] hover:bg-[#F0F8FF] transition whitespace-nowrap cursor-pointer shrink-0"
               >
-                <span className="font-mono text-[10px] font-bold text-[#0284C7]">{item.num}</span>
+                <span className="font-mono text-xs font-bold text-[#0284C7]">{item.num}</span>
                 <span>{item.label}</span>
               </button>
             ))}

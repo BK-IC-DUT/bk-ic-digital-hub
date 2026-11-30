@@ -1,10 +1,7 @@
-// BK-IC Digital Hub — Reusable Institutional Page Hero Banner
-// Unifies all public subpages with the signature Cosmic Deep Tech + Light Wave style of the Homepage
+// BK-IC Digital Hub — Reusable Bright Sky-White Institutional Page Hero Banner
+// Luminous light gradient (#E0F2FE -> #F0F8FF -> #FFFFFF) inspired by PhuocHB × 1Hub
 import React from 'react';
-import { TechGridParticles } from '../effects/TechGridParticles';
-import { GlowingLightTrails } from '../effects/GlowingLightTrails';
 import { ScrollReveal } from '../effects/ScrollReveal';
-import { HeroToNewsTransition } from '../effects/HeroToNewsTransition';
 import { Breadcrumbs, type BreadcrumbItem } from '../editorial/Breadcrumbs';
 
 export interface PageHeroBannerProps {
@@ -32,44 +29,30 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
 }) => {
   return (
     <div className="relative">
-      {/* 1. Top Architectural Innovation Hub Header */}
       <section
-        className={`relative bg-gradient-to-b from-[#050C1F] via-[#071936] to-[#070D22] text-white overflow-hidden ${
-          compact ? 'pt-20 sm:pt-24 pb-6 sm:pb-8' : 'pt-24 sm:pt-28 pb-8 sm:pb-10'
+        className={`relative bg-gradient-to-b from-[#E0F2FE]/55 via-[#F0F8FF]/40 to-transparent text-[#0F172A] overflow-hidden border-b border-[#BAE6FD]/60 ${
+          compact ? 'pt-14 sm:pt-18 pb-10 sm:pb-12' : 'pt-18 sm:pt-24 pb-12 sm:pb-16'
         }`}
       >
-        {/* Restrained Architectural Grid & Subtle Top Glow */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            WebkitMaskImage:
-              'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 45%, rgba(0,0,0,0.2) 80%, rgba(0,0,0,0) 100%)',
-            maskImage:
-              'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 45%, rgba(0,0,0,0.2) 80%, rgba(0,0,0,0) 100%)'
-          }}
-        >
-          <TechGridParticles density="subtle" showParticles={false} />
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[960px] h-[380px] bg-[radial-gradient(ellipse_at_top,rgba(2,132,199,0.28)_0%,rgba(56,189,248,0.08)_50%,transparent_75%)] pointer-events-none" />
-          <div className="absolute top-1/2 -translate-y-1/2 inset-x-0 pointer-events-none z-10 opacity-35">
-            <GlowingLightTrails variant="hero-flow" />
-          </div>
-        </div>
+        {/* Soft Luminous Sky Ambient Halos (Global Antigravity Particles Shine Through) */}
+        <div className="absolute -top-24 left-1/4 w-[680px] h-[360px] bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.20)_0%,rgba(224,242,254,0.12)_50%,transparent_75%)] pointer-events-none" />
+        <div className="absolute top-1/3 -right-24 w-[480px] h-[320px] bg-[radial-gradient(circle_at_center,rgba(2,132,199,0.10)_0%,transparent_70%)] pointer-events-none" />
 
-        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          {/* Breadcrumbs in dark banner mode */}
+        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+          {/* Light Breadcrumbs */}
           {breadcrumbs && breadcrumbs.length > 0 && (
-            <ScrollReveal direction="down" distance={12} duration={0.5}>
-              <Breadcrumbs items={breadcrumbs} variant="dark" />
+            <ScrollReveal direction="down" distance={10} duration={0.45}>
+              <Breadcrumbs items={breadcrumbs} variant="light" />
             </ScrollReveal>
           )}
 
-          {/* Eyebrow Tag / Badge */}
+          {/* Eyebrow / Badge */}
           {(eyebrow || badge) && (
-            <ScrollReveal direction="down" distance={16} duration={0.6}>
+            <ScrollReveal direction="down" distance={12} duration={0.5}>
               <div className="flex flex-wrap items-center gap-3">
                 {eyebrow && (
-                  <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gradient-to-r from-white/15 to-white/5 border border-white/20 text-xs font-semibold text-slate-200 backdrop-blur-md shadow-xs">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8] animate-pulse" />
+                  <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-[#BAE6FD] text-xs font-semibold tracking-[0.1em] text-[#075985] uppercase shadow-2xs">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#0284C7]" />
                     <span>{eyebrow}</span>
                   </span>
                 )}
@@ -78,13 +61,13 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
             </ScrollReveal>
           )}
 
-          {/* Giant Display Headline with Radiant Sky Blue Gradient */}
+          {/* Large Confident Display Headline */}
           <div className="space-y-4 max-w-4xl">
-            <ScrollReveal direction="up" distance={22} delay={0.08} duration={0.65}>
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12] text-white">
+            <ScrollReveal direction="up" distance={18} delay={0.06} duration={0.55}>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-[-0.03em] leading-[1.08] text-[#0F172A]">
                 {title ? <>{title} </> : null}
                 {titleHighlight && (
-                  <span className="bg-gradient-to-r from-[#38BDF8] via-[#BAE6FD] to-white bg-clip-text text-transparent block sm:inline">
+                  <span className="bg-gradient-to-r from-[#075985] via-[#0284C7] to-[#38BDF8] bg-clip-text text-transparent block sm:inline">
                     {titleHighlight}
                   </span>
                 )}
@@ -92,27 +75,22 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
             </ScrollReveal>
 
             {subtitle && (
-              <ScrollReveal direction="up" distance={16} delay={0.16} duration={0.6}>
-                <p className="text-base sm:text-lg text-slate-200 font-normal leading-relaxed max-w-3xl">
+              <ScrollReveal direction="up" distance={14} delay={0.12} duration={0.55}>
+                <p className="text-base sm:text-lg lg:text-[19px] text-[#334155] font-normal leading-relaxed max-w-3xl">
                   {subtitle}
                 </p>
               </ScrollReveal>
             )}
           </div>
 
-          {/* Optional actions or custom children */}
           {actions && (
-            <ScrollReveal direction="up" distance={14} delay={0.22} duration={0.5}>
-              <div className="pt-1">{actions}</div>
+            <ScrollReveal direction="up" distance={12} delay={0.18} duration={0.5}>
+              <div className="pt-2">{actions}</div>
             </ScrollReveal>
           )}
           {children}
         </div>
       </section>
-
-      {/* 2. Oura-Inspired Seamless Vertical Gradient Transition (Cosmic Navy -> Pure White) */}
-      <HeroToNewsTransition />
     </div>
   );
 };
-

@@ -43,53 +43,53 @@ export const ActivitiesLayout: React.FC = () => {
         subtitle="Nơi kết nối, học hỏi, sáng tạo và cùng nhau phát triển những ý tưởng có giá trị."
         compact={true}
         actions={
-          /* 4 Verified Metric Badges */
+          /* 4 Verified Bright Metric Badges */
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 max-w-3xl">
-            <div className="p-3.5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-sky-500/20 text-[#38BDF8] shrink-0">
-                <Calendar className="h-4 w-4" />
+            <div className="p-3.5 rounded-2xl bg-white border border-[#BAE6FD] shadow-2xs flex items-center gap-3">
+              <div className="p-2 rounded-xl bg-[#F0F8FF] text-[#0284C7] shrink-0">
+                <Calendar className="h-4.5 w-4.5" />
               </div>
               <div className="text-left">
-                <div className="text-base sm:text-lg font-black text-white leading-none">
+                <div className="text-lg sm:text-xl font-black text-[#075985] leading-none font-mono">
                   {activeSessionsCount}
                 </div>
-                <div className="text-[11px] text-slate-300 font-medium">Buổi sinh hoạt</div>
+                <div className="text-xs text-[#334155] font-medium mt-0.5">Buổi sinh hoạt</div>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-sky-500/20 text-[#38BDF8] shrink-0">
-                <Sparkles className="h-4 w-4" />
+            <div className="p-3.5 rounded-2xl bg-white border border-[#BAE6FD] shadow-2xs flex items-center gap-3">
+              <div className="p-2 rounded-xl bg-[#F0F8FF] text-[#0284C7] shrink-0">
+                <Sparkles className="h-4.5 w-4.5" />
               </div>
               <div className="text-left">
-                <div className="text-base sm:text-lg font-black text-white leading-none">
+                <div className="text-lg sm:text-xl font-black text-[#075985] leading-none font-mono">
                   {workshopsCount}
                 </div>
-                <div className="text-[11px] text-slate-300 font-medium">Hội thảo Workshop</div>
+                <div className="text-xs text-[#334155] font-medium mt-0.5">Workshop</div>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-sky-500/20 text-[#38BDF8] shrink-0">
-                <Award className="h-4 w-4" />
+            <div className="p-3.5 rounded-2xl bg-white border border-[#BAE6FD] shadow-2xs flex items-center gap-3">
+              <div className="p-2 rounded-xl bg-[#F0F8FF] text-[#0284C7] shrink-0">
+                <Award className="h-4.5 w-4.5" />
               </div>
               <div className="text-left">
-                <div className="text-base sm:text-lg font-black text-white leading-none">
+                <div className="text-lg sm:text-xl font-black text-[#075985] leading-none font-mono">
                   {competitionsCount}
                 </div>
-                <div className="text-[11px] text-slate-300 font-medium">Cuộc thi sáng tạo</div>
+                <div className="text-xs text-[#334155] font-medium mt-0.5">Cuộc thi</div>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-sky-500/20 text-[#38BDF8] shrink-0">
-                <Rocket className="h-4 w-4" />
+            <div className="p-3.5 rounded-2xl bg-white border border-[#BAE6FD] shadow-2xs flex items-center gap-3">
+              <div className="p-2 rounded-xl bg-[#F0F8FF] text-[#0284C7] shrink-0">
+                <Rocket className="h-4.5 w-4.5" />
               </div>
               <div className="text-left">
-                <div className="text-base sm:text-lg font-black text-white leading-none">
+                <div className="text-lg sm:text-xl font-black text-[#075985] leading-none font-mono">
                   {projectsCount}
                 </div>
-                <div className="text-[11px] text-slate-300 font-medium">Dự án đồng hành</div>
+                <div className="text-xs text-[#334155] font-medium mt-0.5">Dự án</div>
               </div>
             </div>
           </div>

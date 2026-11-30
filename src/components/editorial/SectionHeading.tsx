@@ -1,4 +1,4 @@
-// Editorial Section Heading — 1Hub-Inspired Architectural Typography
+// Editorial Section Heading — Bright Sky-White Innovation Hub Typography (Large & Readable)
 import React from 'react';
 
 interface SectionHeadingProps {
@@ -22,28 +22,28 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 }) => {
   const isCenter = align === 'center';
   const hasCustomMaxWidth = className.includes('max-w-');
-  const defaultMaxWidth = isCenter ? 'max-w-3xl' : 'max-w-2xl';
+  const defaultMaxWidth = isCenter ? 'max-w-3xl' : 'max-w-3xl';
 
   return (
     <div
-      className={`space-y-3 ${isCenter ? 'text-center mx-auto' : ''} ${hasCustomMaxWidth ? '' : defaultMaxWidth} ${className}`}
+      className={`space-y-3.5 ${isCenter ? 'text-center mx-auto' : ''} ${hasCustomMaxWidth ? '' : defaultMaxWidth} ${className}`}
     >
       {eyebrow && (
         <div
-          className={`inline-flex items-center gap-2 rounded-md px-2.5 py-1 text-[11px] font-mono font-bold uppercase tracking-[0.14em] ${
+          className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] ${
             dark
-              ? 'bg-white/10 text-[#38BDF8] border border-white/15'
-              : 'bg-[#F0F8FF] text-[#075985] border border-[#BAE6FD]/80'
+              ? 'bg-white/15 text-[#E0F2FE] border border-white/20'
+              : 'bg-[#E0F2FE]/80 text-[#075985] border border-[#BAE6FD]'
           }`}
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7]"></span>
+          <span className={`w-1.5 h-1.5 rounded-full ${dark ? 'bg-[#38BDF8]' : 'bg-[#0284C7]'}`} />
           <span>{eyebrow}</span>
         </div>
       )}
 
       <h2
         className={`font-black tracking-[-0.025em] leading-[1.12] ${
-          titleClassName || 'text-2xl sm:text-4xl lg:text-[42px]'
+          titleClassName || 'text-3xl sm:text-4xl lg:text-[46px]'
         } ${dark ? 'text-white' : 'text-[#0F172A]'}`}
       >
         {title}
@@ -51,8 +51,8 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 
       {subtitle && (
         <p
-          className={`text-sm sm:text-base leading-relaxed font-normal ${
-            dark ? 'text-slate-300' : 'text-[#334155]/85'
+          className={`text-base sm:text-lg leading-relaxed font-normal ${
+            dark ? 'text-sky-100' : 'text-[#334155]'
           }`}
         >
           {subtitle}
@@ -61,4 +61,3 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
     </div>
   );
 };
-

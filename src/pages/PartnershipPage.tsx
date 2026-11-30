@@ -46,7 +46,7 @@ export const PartnershipPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#334155] selection:bg-sky-100 selection:text-[#0284C7] overflow-x-clip">
+    <div className="min-h-screen bg-transparent text-[#334155] selection:bg-[#E0F2FE] selection:text-[#075985] overflow-x-clip">
       {/* SECTION 1: HERO */}
       <PartnershipHero
         onRequestClick={scrollToForm}

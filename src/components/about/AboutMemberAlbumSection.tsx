@@ -598,69 +598,68 @@ export const AboutMemberAlbumSection: React.FC = () => {
   return (
     <section id="album" className="relative scroll-mt-24 py-10 sm:py-14">
       {/* ===================================================================== */}
-      {/* 1. TOP HEADER & KEY INSTITUTIONAL STATS (DARK EDITORIAL BANNER)       */}
+      {/* 1. TOP HEADER & KEY INSTITUTIONAL STATS (LUMINOUS SKY-BLUE BANNER)    */}
       {/* ===================================================================== */}
-      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#070D22] via-[#0A1638] to-[#07132B] border border-blue-900/30 p-6 sm:p-8 md:p-10 shadow-xl shadow-slate-950/10">
-        {/* Subtle Ambient Radial Lighting */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.12)_0%,transparent_70%)] pointer-events-none" />
+      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#0284C7] via-[#0369A1] to-[#075985] border border-[#38BDF8]/30 p-6 sm:p-8 md:p-10 shadow-lg shadow-sky-900/10">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[radial-gradient(circle_at_center,rgba(186,230,253,0.22)_0%,transparent_70%)] pointer-events-none" />
 
         <div className="relative z-10">
           {/* Top Row: Roster Badge + Book Icon */}
           <div className="flex items-center justify-between gap-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-slate-200 text-[11px] sm:text-xs font-mono font-medium backdrop-blur-md">
-              <Sparkles className="h-3.5 w-3.5 text-[#38BDF8]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-white text-xs font-mono font-semibold backdrop-blur-md">
+              <Sparkles className="h-3.5 w-3.5 text-[#BAE6FD]" />
               <span>HỒ SƠ NHÂN SỰ • GEN 1 OFFICIAL ROSTER</span>
             </div>
 
-            <div className="h-9 w-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-slate-200">
-              <BookOpen className="h-4.5 w-4.5 text-[#38BDF8]" />
+            <div className="h-10 w-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-white">
+              <BookOpen className="h-5 w-5 text-[#BAE6FD]" />
             </div>
           </div>
 
           {/* Main Title */}
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight mt-5 sm:mt-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight mt-5 sm:mt-6">
             Tập Thể Thành Viên BK-IC
           </h2>
 
           {/* Subtitle */}
-          <p className="text-xs sm:text-sm md:text-base text-slate-300 font-normal leading-relaxed max-w-4xl mt-3">
-            Ghi dấu hành trình cống hiến, tài năng và ngọn lửa đam mê sáng tạo của thế hệ thành viên sáng lập (GEN 1) – những mảnh ghép tạo nên bản sắc Bách Khoa Innovation Club.
+          <p className="text-sm sm:text-base text-sky-100 font-normal leading-relaxed max-w-3xl mt-3">
+            Thế hệ thành viên sáng lập (GEN 1) cùng kiến tạo hệ sinh thái đổi mới sáng tạo Bách Khoa Innovation Club.
           </p>
 
           {/* 4 Stat Badges Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-6 sm:mt-8">
-            <div className="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs">
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/12 border border-white/20 backdrop-blur-xs">
               <span className="text-2xl sm:text-3xl md:text-4xl font-black text-white font-mono block">
                 {totalMembersCount}
               </span>
-              <span className="text-[10px] sm:text-xs font-bold text-slate-300 uppercase tracking-wider block mt-1.5">
+              <span className="text-xs font-bold text-sky-100 uppercase tracking-wider block mt-1.5">
                 THÀNH VIÊN GEN 1
               </span>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs">
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/12 border border-white/20 backdrop-blur-xs">
               <span className="text-2xl sm:text-3xl md:text-4xl font-black text-white font-mono block">
                 03
               </span>
-              <span className="text-[10px] sm:text-xs font-bold text-slate-300 uppercase tracking-wider block mt-1.5">
+              <span className="text-xs font-bold text-sky-100 uppercase tracking-wider block mt-1.5">
                 BAN CHUYÊN TRÁCH
               </span>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs">
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/12 border border-white/20 backdrop-blur-xs">
               <span className="text-2xl sm:text-3xl md:text-4xl font-black text-white font-mono block">
                 100%
               </span>
-              <span className="text-[10px] sm:text-xs font-bold text-slate-300 uppercase tracking-wider block mt-1.5">
+              <span className="text-xs font-bold text-sky-100 uppercase tracking-wider block mt-1.5">
                 ĐỔI MỚI SÁNG TẠO
               </span>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs">
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/12 border border-white/20 backdrop-blur-xs">
               <span className="text-2xl sm:text-3xl md:text-4xl font-black text-white font-mono block">
                 2026
               </span>
-              <span className="text-[10px] sm:text-xs font-bold text-slate-300 uppercase tracking-wider block mt-1.5">
+              <span className="text-xs font-bold text-sky-100 uppercase tracking-wider block mt-1.5">
                 KHÓA SÁNG LẬP
               </span>
             </div>
