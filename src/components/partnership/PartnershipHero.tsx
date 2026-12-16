@@ -1,6 +1,5 @@
 // BK-IC Digital Hub — Companion Projects Hero Section
 import React from 'react';
-import { ArrowRight, Sparkles, Rocket, ShieldCheck, CheckCircle2, Users, Lightbulb } from 'lucide-react';
 
 interface PartnershipHeroProps {
   onRequestClick: () => void;
@@ -45,9 +44,7 @@ export const PartnershipHero: React.FC<PartnershipHeroProps> = ({
                 onClick={onRequestClick}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#075985] hover:bg-[#0284C7] text-white text-base font-bold transition-colors cursor-pointer"
               >
-                <Rocket className="h-4 w-4" />
                 <span>Gửi hồ sơ / Đề xuất</span>
-                <ArrowRight className="h-4 w-4" />
               </button>
 
               <button
@@ -62,15 +59,12 @@ export const PartnershipHero: React.FC<PartnershipHeroProps> = ({
             {/* Trust Highlights */}
             <div className="pt-4 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-slate-600">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-[#0284C7] shrink-0" />
                 <span>Bảo trợ từ CLB BK-IC DUT</span>
               </div>
               <div className="flex items-center gap-2">
-                <Lightbulb className="h-4 w-4 text-[#0284C7] shrink-0" />
                 <span>Cố vấn Giảng viên &amp; Mentor</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-[#0284C7] shrink-0" />
                 <span>100% Phi lợi nhuận vì SV</span>
               </div>
             </div>
@@ -89,7 +83,6 @@ export const PartnershipHero: React.FC<PartnershipHeroProps> = ({
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050C1F]/85 via-[#050C1F]/20 to-transparent pointer-events-none" />
 
                 <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/95 text-xs font-mono font-bold text-[#075985] uppercase">
-                  <Sparkles className="h-3 w-3 text-[#0284C7]" />
                   <span>Vườn ươm Dự án Công nghệ</span>
                 </div>
 

@@ -1,7 +1,6 @@
 // Minimalist Editorial CTA Section
 import React from 'react';
 import { Button } from './Buttons';
-import { ArrowRight, Sparkles } from 'lucide-react';
 
 interface CTASectionProps {
   eyebrow?: string;
@@ -34,7 +33,6 @@ export const CTASection: React.FC<CTASectionProps> = ({
 
       <div className="relative z-10 max-w-3xl space-y-5">
         <div className="inline-flex items-center gap-2 rounded-full bg-[#1749B5]/30 px-3.5 py-1 text-sm font-mono font-bold text-[#6B9DFF] border border-[#6B9DFF]/30">
-          <Sparkles className="h-3.5 w-3.5" />
           <span>{eyebrow}</span>
         </div>
 
@@ -52,7 +50,6 @@ export const CTASection: React.FC<CTASectionProps> = ({
               to={primaryTo}
               variant="primary"
               size="md"
-              icon={<ArrowRight className="h-4 w-4" />}
             >
               {primaryText}
             </Button>

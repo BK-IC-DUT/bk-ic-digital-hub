@@ -2,7 +2,7 @@
 // Connects to /api/competitions/register with team and individual tracks
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Award, CheckCircle2, AlertCircle, Loader2, Send, Users, User } from 'lucide-react';
+import { X, Loader2 } from 'lucide-react';
 import { api } from '../../services/api';
 
 interface CompetitionRegisterModalProps {
@@ -105,9 +105,6 @@ export const CompetitionRegisterModal: React.FC<CompetitionRegisterModalProps> =
 
         {success ? (
           <div className="text-center py-6 space-y-4">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 shadow-xs">
-              <CheckCircle2 className="h-9 w-9" />
-            </div>
             <div className="space-y-2">
               <h3 className="text-2xl font-bold text-slate-900">
                 Nộp đơn Đăng ký Cuộc thi thành công!
@@ -137,7 +134,6 @@ export const CompetitionRegisterModal: React.FC<CompetitionRegisterModalProps> =
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-1">
               <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[13px] font-bold bg-sky-50 text-[#0284C7] border border-sky-100 uppercase tracking-wide">
-                <Award className="h-3 w-3" />
                 <span>Hồ sơ Đăng ký Cuộc thi</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
@@ -157,7 +153,6 @@ export const CompetitionRegisterModal: React.FC<CompetitionRegisterModalProps> =
                   regType === 'team' ? 'bg-white text-[#075985] shadow-xs font-bold' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <Users className="h-3.5 w-3.5" />
                 <span>Theo Đội thi</span>
               </button>
               <button
@@ -167,14 +162,12 @@ export const CompetitionRegisterModal: React.FC<CompetitionRegisterModalProps> =
                   regType === 'individual' ? 'bg-white text-[#075985] shadow-xs font-bold' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <User className="h-3.5 w-3.5" />
                 <span>Cá nhân tìm đội</span>
               </button>
             </div>
 
             {errorMsg && (
               <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-sm text-rose-700 flex items-start gap-2">
-                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{errorMsg}</span>
               </div>
             )}
@@ -290,7 +283,6 @@ export const CompetitionRegisterModal: React.FC<CompetitionRegisterModalProps> =
                   </>
                 ) : (
                   <>
-                    <Send className="h-3.5 w-3.5" />
                     <span>Xác nhận Nộp hồ sơ</span>
                   </>
                 )}

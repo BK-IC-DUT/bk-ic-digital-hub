@@ -1,7 +1,6 @@
 // BK-IC Digital Hub — Competitions Section Component (1Hub-Inspired Clean Arena Showcase)
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Trophy, ArrowUpRight } from 'lucide-react';
 import { SectionHeading } from '../editorial/SectionHeading';
 import { CompetitionCarousel } from './CompetitionCarousel';
 import { ScrollReveal } from '../effects/ScrollReveal';
@@ -35,7 +34,6 @@ export const CompetitionSection: React.FC<CompetitionSectionProps> = ({
             className="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-[#0284C7] hover:text-[#075985] transition shrink-0 pb-1 group"
           >
             <span>Tất cả cuộc thi</span>
-            <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </Link>
         </div>
       </ScrollReveal>
@@ -46,7 +44,6 @@ export const CompetitionSection: React.FC<CompetitionSectionProps> = ({
           <CompetitionCarousel items={sortedItems} />
         ) : (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-[#F0F8FF]/40 p-12 text-center space-y-2">
-            <Trophy className="h-7 w-7 text-[#0284C7] mx-auto" />
             <h3 className="text-base font-bold text-[#0F172A]">Hiện chưa có cuộc thi mở đơn</h3>
             <p className="text-sm text-slate-500">Các cuộc thi mới sẽ được cập nhật sớm trên hệ thống.</p>
           </div>

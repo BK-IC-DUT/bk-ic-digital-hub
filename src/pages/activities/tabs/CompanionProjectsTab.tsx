@@ -12,19 +12,6 @@ import {
   COMPANION_FIELDS,
   PARTNERSHIP_PROCESS_STEPS
 } from '../../../data/partnershipData';
-import {
-  Rocket,
-  Handshake,
-  Users,
-  ArrowRight,
-  CheckCircle2,
-  Search,
-  Sparkles,
-  Inbox,
-  Cpu,
-  GraduationCap,
-  Lightbulb
-} from 'lucide-react';
 
 export const CompanionProjectsTab: React.FC = () => {
   const [stageFilter, setStageFilter] = useState<string>('all');
@@ -54,22 +41,17 @@ export const CompanionProjectsTab: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5">
               <span className="inline-flex items-center gap-1.5 text-sm font-bold uppercase text-[#0284C7] tracking-wider">
-                <GraduationCap className="h-4 w-4" />
                 <span>Vườn Ươm Dự Án Sinh Viên BK-IC</span>
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[#075985] tracking-tight">
                 Đồng hành cùng Sinh viên Từ Ý tưởng đến Sản phẩm Thực tiễn
               </h2>
-              <p className="text-sm sm:text-base text-slate-600 max-w-2xl font-normal leading-relaxed">
-                Không gian ươm tạo dành riêng cho các cá nhân và nhóm sinh viên Bách khoa có ý tưởng công nghệ, đề tài Nghiên cứu Khoa học hoặc dự án khởi nghiệp muốn nhận sự cố vấn từ giảng viên, ghép nhóm đa ngành và bứt phá tại các cuộc thi lớn.
-              </p>
             </div>
 
             <button
               onClick={() => openPartnerModal('expert_mentoring')}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition shadow-xs self-start sm:self-auto shrink-0 cursor-pointer"
             >
-              <Rocket className="h-4 w-4" />
               <span>Đăng ký Dự án Sinh viên</span>
             </button>
           </div>
@@ -125,13 +107,12 @@ export const CompanionProjectsTab: React.FC = () => {
                 </div>
 
                 <div className="relative max-w-xs w-full">
-                  <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
                   <input
                     type="text"
                     placeholder="Tìm dự án, công nghệ..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0284C7]"
+                    className="w-full pl-4 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0284C7]"
                   />
                 </div>
               </div>
@@ -202,7 +183,6 @@ export const CompanionProjectsTab: React.FC = () => {
                         className="inline-flex items-center gap-1 text-sm font-semibold text-[#0284C7] hover:underline shrink-0"
                       >
                         <span>Hồ sơ dự án</span>
-                        <ArrowRight className="h-3 w-3" />
                       </Link>
                     </div>
                   </div>
@@ -210,7 +190,6 @@ export const CompanionProjectsTab: React.FC = () => {
               </div>
             ) : (
               <div className="rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-12 text-center space-y-3">
-                <Inbox className="h-8 w-8 text-slate-400 mx-auto" />
                 <h4 className="text-base font-bold text-slate-700">Chưa có dự án nào trong phân loại này</h4>
                 <p className="text-sm text-slate-500">
                   Hãy chọn lại bộ lọc hoặc gửi hồ sơ dự án sinh viên của bạn để BK-IC đồng hành ươm tạo.
@@ -224,50 +203,46 @@ export const CompanionProjectsTab: React.FC = () => {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-8 space-y-3.5">
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-sky-200 text-sm font-bold text-[#0284C7] shadow-2xs">
-                    <Sparkles className="h-3.5 w-3.5 text-[#0284C7]" />
                     <span>ĐỢT TIẾP NHẬN DỰ ÁN ĐỒNG HÀNH NĂM HỌC 2026 – 2027</span>
                   </div>
 
                   <h3 className="text-2xl sm:text-3xl font-extrabold text-[#10182D] leading-snug">
-                    Bạn là Sinh viên đang ấp ủ Ý tưởng Công nghệ, Đề tài NCKH hay Dự án Khởi nghiệp?
+                    Bạn đang ấp ủ Ý tưởng Công nghệ hay Dự án Khởi nghiệp?
                   </h3>
 
                   <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                    Hiện tại CLB BK-IC đang mở đợt tiếp nhận mới cho toàn bộ sinh viên các Khoa trong Trường ĐH Bách khoa – ĐHĐN. Dù dự án của bạn mới ở giai đoạn <strong className="text-slate-800">ý tưởng sơ khởi</strong>, <strong className="text-slate-800">đồ án môn học / NCKH</strong> hay đã có <strong className="text-slate-800">sản phẩm mẫu (Prototype/MVP)</strong>, BK-IC luôn sẵn sàng đồng hành cùng nhóm bạn để hoàn thiện công nghệ và bước ra các sân chơi lớn.
+                    BK-IC đang nhận dự án từ sinh viên mọi Khoa của Trường ĐH Bách khoa – ĐHĐN, từ ý tưởng sơ khởi, đồ án, NCKH đến sản phẩm mẫu.
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                     <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 space-y-1">
                       <span className="text-sm font-bold text-[#075985] block">01 • Kết nối Mentor &amp; Giảng viên</span>
                       <span className="text-[13px] text-slate-500 block leading-snug">
-                        Định hướng chuyên môn kỹ thuật và thẩm định mô hình khả thi.
+                        Định hướng chuyên môn và thẩm định tính khả thi.
                       </span>
                     </div>
                     <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 space-y-1">
                       <span className="text-sm font-bold text-[#075985] block">02 • Ghép nhóm Liên ngành</span>
                       <span className="text-[13px] text-slate-500 block leading-snug">
-                        Kết nối thành viên từ các khoa CNTT, Điện, Cơ khí, Quản lý dự án.
+                        Kết nối thành viên từ nhiều khoa.
                       </span>
                     </div>
                     <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 space-y-1">
                       <span className="text-sm font-bold text-[#075985] block">03 • Bệ phóng Đi thi Lớn</span>
                       <span className="text-[13px] text-slate-500 block leading-snug">
-                        Huấn luyện Pitch Deck chinh phục BK Shark, SV_STARTUP &amp; Quốc tế.
+                        Luyện Pitch Deck cho BK Shark và SV_STARTUP.
                       </span>
                     </div>
                   </div>
                 </div>
 
                 <div className="lg:col-span-4 flex flex-col justify-center items-center text-center p-6 rounded-2xl bg-white border border-sky-100 shadow-xs space-y-4">
-                  <div className="p-3.5 bg-sky-50 text-[#0284C7] rounded-2xl border border-sky-100">
-                    <Rocket className="h-8 w-8 text-[#0284C7]" />
-                  </div>
                   <div className="space-y-1">
                     <h4 className="text-base sm:text-lg font-bold text-[#10182D]">
                       Đăng ký Ươm tạo Dự án Sinh viên
                     </h4>
                     <p className="text-sm text-slate-500">
-                      Dành cho cá nhân hoặc nhóm sinh viên (1 – 5 thành viên) muốn nhận hỗ trợ từ BK-IC.
+                      Dành cho cá nhân hoặc nhóm 1 – 5 sinh viên.
                     </p>
                   </div>
                   <div className="w-full space-y-2">
@@ -275,7 +250,6 @@ export const CompanionProjectsTab: React.FC = () => {
                       onClick={() => openPartnerModal('expert_mentoring')}
                       className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition shadow-xs cursor-pointer"
                     >
-                      <Handshake className="h-4 w-4" />
                       <span>Nộp Đề xuất Dự án ngay</span>
                     </button>
                     <Link
@@ -283,7 +257,6 @@ export const CompanionProjectsTab: React.FC = () => {
                       className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:border-[#0284C7] hover:text-[#0284C7] font-semibold text-sm transition"
                     >
                       <span>Xem chi tiết Chương trình Đồng hành</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
                 </div>
@@ -303,9 +276,6 @@ export const CompanionProjectsTab: React.FC = () => {
             <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
               3 Gói Đồng hành &amp; Hỗ trợ Dự án Sinh viên Cùng BK-IC
             </h3>
-            <p className="text-sm text-slate-500">
-              Thiết kế sát với nhu cầu thực tế của sinh viên kỹ thuật Bách khoa trên hành trình phát triển sản phẩm và khởi nghiệp.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -329,7 +299,6 @@ export const CompanionProjectsTab: React.FC = () => {
                     <span className="font-semibold text-slate-700 block">Hỗ trợ trực tiếp cho nhóm sinh viên:</span>
                     {model.benefits.map((b, bi) => (
                       <div key={bi} className="flex items-start gap-1.5 text-[13px]">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
                         <span>{b}</span>
                       </div>
                     ))}
@@ -356,16 +325,12 @@ export const CompanionProjectsTab: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
             <div>
               <span className="text-sm font-bold uppercase text-[#0284C7] tracking-wider flex items-center gap-1.5">
-                <Cpu className="h-3.5 w-3.5" />
                 <span>Định Hướng Đề Tài Sinh Viên</span>
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
                 5 Lĩnh vực Công nghệ Trọng tâm Khuyến khích Sinh viên Đăng ký
               </h3>
             </div>
-            <p className="text-sm text-slate-500">
-              Phù hợp với thế mạnh đào tạo của các Khoa tại Trường ĐH Bách khoa – ĐHĐN.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -377,9 +342,6 @@ export const CompanionProjectsTab: React.FC = () => {
                   className="p-5 rounded-2xl border border-slate-100 bg-slate-50/70 hover:bg-white hover:border-[#38BDF8] hover:shadow-sm transition space-y-2.5"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="h-9 w-9 rounded-xl bg-sky-50 text-[#0284C7] border border-sky-100 flex items-center justify-center shrink-0">
-                      <Icon className="h-4 w-4" />
-                    </div>
                     <h4 className="text-base font-bold text-[#10182D] leading-snug">
                       {field.name}
                     </h4>
@@ -392,10 +354,9 @@ export const CompanionProjectsTab: React.FC = () => {
             })}
 
             <div className="p-5 rounded-2xl border border-dashed border-sky-300 bg-sky-50/30 flex flex-col justify-center items-center text-center space-y-2">
-              <Lightbulb className="h-6 w-6 text-[#0284C7]" />
               <h4 className="text-base font-bold text-[#075985]">Ý tưởng Sáng tạo Liên ngành Khác</h4>
               <p className="text-sm text-slate-500">
-                Mọi giải pháp công nghệ mới xuất phát từ bài toán học tập, đời sống sinh viên và cộng đồng.
+                Mọi giải pháp công nghệ từ bài toán học tập, đời sống và cộng đồng.
               </p>
             </div>
           </div>
@@ -412,9 +373,6 @@ export const CompanionProjectsTab: React.FC = () => {
             <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
               Lộ trình 4 Bước Đồng hành Cùng Nhóm Dự án Sinh viên
             </h3>
-            <p className="text-sm text-slate-500">
-              Từ lúc gửi ý tưởng đến khi hoàn thiện sản phẩm mẫu và bước lên sân khấu Pitching.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -428,9 +386,6 @@ export const CompanionProjectsTab: React.FC = () => {
                     <span className="text-sm font-mono font-bold px-2.5 py-1 rounded-lg bg-sky-50 text-[#0284C7] border border-sky-100">
                       BƯỚC 0{step.step}
                     </span>
-                    <div className="h-8 w-8 rounded-xl bg-slate-50 text-[#0284C7] flex items-center justify-center">
-                      <Rocket className="h-4 w-4" />
-                    </div>
                   </div>
                   <h4 className="text-base sm:text-lg font-bold text-[#10182D]">
                     {step.title}

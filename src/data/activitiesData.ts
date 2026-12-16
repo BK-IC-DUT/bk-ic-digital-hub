@@ -296,6 +296,8 @@ export interface ClubMilestoneActivity {
   order: number;
   timeframe: string;
   title: string;
+  /** One-sentence summary shown on the milestone card */
+  summary: string;
   category: 'Thành lập & Pháp lý' | 'Mạng lưới & Đối ngoại' | 'Cuộc thi & Tập huấn' | 'Nhân sự & Tổ chức' | 'Chuyển đổi số Cộng đồng';
   organizersAndPartners: string[];
   actionsTaken: string[];
@@ -310,6 +312,7 @@ export const CLUB_MILESTONE_ACTIVITIES: ClubMilestoneActivity[] = [
     order: 6,
     timeframe: 'Cuối tháng 09 – Tháng 10/2026',
     title: 'Cuộc thi "Ý tưởng Sáng tạo Chuyển đổi số gắn với Cải cách hành chính trong Thanh niên trên địa bàn Phường Liên Chiểu năm 2026"',
+    summary: 'Hỗ trợ chuyên môn và vận hành cuộc thi ý tưởng chuyển đổi số của thanh niên phường Liên Chiểu.',
     category: 'Chuyển đổi số Cộng đồng',
     organizersAndPartners: [
       'Đoàn phường Liên Chiểu',
@@ -335,6 +338,7 @@ export const CLUB_MILESTONE_ACTIVITIES: ClubMilestoneActivity[] = [
     order: 5,
     timeframe: '21/08/2026 – 07/09/2026',
     title: 'Tuyển thành viên CLB BK-IC (Năm học 2026 – 2027)',
+    summary: 'Tuyển thành viên mới qua vòng hồ sơ và phỏng vấn, bổ sung nhân sự cho các ban.',
     category: 'Nhân sự & Tổ chức',
     organizersAndPartners: [
       'Ban Chủ nhiệm CLB BK-IC tự tổ chức'
@@ -356,6 +360,7 @@ export const CLUB_MILESTONE_ACTIVITIES: ClubMilestoneActivity[] = [
     order: 4,
     timeframe: 'Năm 2026',
     title: 'Ký kết MOU, gia nhập Mạng lưới Khởi nghiệp Đổi mới sáng tạo HUB Network Đà Nẵng',
+    summary: 'Ký MOU và gia nhập mạng lưới khởi nghiệp đổi mới sáng tạo HUB Network Đà Nẵng.',
     category: 'Mạng lưới & Đối ngoại',
     organizersAndPartners: [
       'HUB Network Đà Nẵng phối hợp với CLB Khởi nghiệp và Đổi mới sáng tạo Bách Khoa (BK-IC)'
@@ -374,6 +379,7 @@ export const CLUB_MILESTONE_ACTIVITIES: ClubMilestoneActivity[] = [
     order: 3,
     timeframe: 'Tháng 05/2026',
     title: 'Cuộc thi Khởi nghiệp Sinh viên "BK SHARK 2026" (kèm Chuỗi 4 buổi tập huấn chuyên sâu)',
+    summary: '35 đội thi, 138 sinh viên từ 10 khoa, kèm 4 buổi tập huấn cùng chuyên gia.',
     category: 'Cuộc thi & Tập huấn',
     organizersAndPartners: [
       'Đơn vị tổ chức: Trường ĐH Bách khoa, Đoàn Thanh niên - Hội Sinh viên, CLB Khởi nghiệp và Đổi mới sáng tạo (BK-IC)',
@@ -400,6 +406,7 @@ export const CLUB_MILESTONE_ACTIVITIES: ClubMilestoneActivity[] = [
     order: 2,
     timeframe: '09/01/2026',
     title: 'Ra mắt Mạng lưới Câu lạc bộ Khởi nghiệp, Đổi mới sáng tạo Đại học Đà Nẵng',
+    summary: 'Tham gia ra mắt và ký kết hợp tác với mạng lưới CLB khởi nghiệp Đại học Đà Nẵng.',
     category: 'Mạng lưới & Đối ngoại',
     organizersAndPartners: [
       'Hội Sinh viên Đại học Đà Nẵng',
@@ -419,6 +426,7 @@ export const CLUB_MILESTONE_ACTIVITIES: ClubMilestoneActivity[] = [
     order: 1,
     timeframe: '08/01/2026',
     title: 'Chính thức thành lập Câu lạc bộ Khởi nghiệp và Đổi mới sáng tạo BK-IC',
+    summary: 'Nhà trường ký quyết định thành lập CLB và kiện toàn Ban Chủ nhiệm lâm thời.',
     category: 'Thành lập & Pháp lý',
     organizersAndPartners: [
       'Nhà trường Trường ĐH Bách khoa – ĐHĐN',
@@ -935,33 +943,33 @@ export const PARTNERSHIP_MODELS: PartnershipModelItem[] = [
     id: 'expert_mentoring',
     title: 'Đồng hành Kỹ thuật & Cố vấn Giảng viên',
     badge: 'CỐ VẤN R&D',
-    desc: 'Các nhóm dự án sinh viên được kết nối trực tiếp với giảng viên hướng dẫn chuyên môn từ các Khoa của Trường ĐH Bách khoa và mentor kỹ thuật giàu kinh nghiệm.',
+    desc: 'Kết nối nhóm với giảng viên hướng dẫn và mentor kỹ thuật.',
     benefits: [
-      'Cố vấn 1-1 về kiến trúc giải pháp, AI, IoT và thiết kế phần cứng/phần mềm',
-      'Hỗ trợ định hướng đề tài Nghiên cứu Khoa học Sinh viên (NCKH) cấp Khoa & Trường',
-      'Tối ưu hóa sản phẩm mẫu (Prototype / MVP) để kiểm chứng thực tế'
+      'Cố vấn 1-1 về AI, IoT, phần cứng và phần mềm',
+      'Định hướng đề tài NCKH sinh viên',
+      'Hoàn thiện sản phẩm mẫu (Prototype / MVP)'
     ]
   },
   {
     id: 'program_sponsor',
     title: 'Ươm tạo Đi thi Khởi nghiệp & Đấu trường Công nghệ',
     badge: 'ĐẤU TRƯỜNG',
-    desc: 'Đồng hành toàn diện cùng các đội thi sinh viên tham gia BK Shark, SV_STARTUP, Đà Nẵng Innovation Startup và các cuộc thi học thuật quốc gia, quốc tế.',
+    desc: 'Đồng hành cùng đội thi tại BK Shark, SV_STARTUP và các cuộc thi quốc gia, quốc tế.',
     benefits: [
-      'Huấn luyện kỹ năng xây dựng Pitch Deck, Business Model Canvas và thuyết trình gọi vốn',
-      'Tổ chức các phiên Mock Pitching phản biện trực tiếp cùng Hội đồng Chuyên gia',
-      'Bảo trợ truyền thông và giới thiệu dự án trên các kênh chính thức của BK-IC'
+      'Huấn luyện Pitch Deck và thuyết trình gọi vốn',
+      'Mock Pitching cùng Hội đồng Chuyên gia',
+      'Truyền thông dự án trên kênh BK-IC'
     ]
   },
   {
     id: 'real_world_problem',
     title: 'Kết nối Đội ngũ Đa ngành & Hạ tầng Thử nghiệm',
     badge: 'ĐỘI NGŨ & LAB',
-    desc: 'Hỗ trợ sinh viên ghép nhóm liên ngành (CNTT, Điện – Điện tử, Cơ khí, Kinh tế – Quản lý dự án) và tiếp cận nguồn lực thử nghiệm giải pháp thực tế.',
+    desc: 'Ghép nhóm liên ngành và hỗ trợ nguồn lực thử nghiệm giải pháp.',
     benefits: [
-      'Tìm kiếm đồng đội (Co-founder) bổ sung mảnh ghép kỹ thuật và phát triển kinh doanh',
-      'Hỗ trợ không gian sinh hoạt nhóm, tài liệu học thuật và kết nối vườn ươm đối tác',
-      'Cơ hội triển khai thử nghiệm (Pilot) giải pháp ngay tại khuôn viên trường và địa phương'
+      'Tìm đồng đội (Co-founder) phù hợp',
+      'Không gian sinh hoạt nhóm và tài liệu học thuật',
+      'Thử nghiệm (Pilot) tại trường và địa phương'
     ]
   }
 ];

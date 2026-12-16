@@ -1,7 +1,6 @@
 // BK-IC Activity Countdown Timer Component
 // Live countdown for competition deadlines and registration closing times
 import React, { useState, useEffect } from 'react';
-import { Clock } from 'lucide-react';
 
 interface ActivityCountdownProps {
   deadlineIso: string;
@@ -59,7 +58,6 @@ export const ActivityCountdown: React.FC<ActivityCountdownProps> = ({
   if (time.isExpired) {
     return (
       <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-500 border border-slate-200">
-        <Clock className="h-3.5 w-3.5" />
         <span>Đã hết hạn đăng ký</span>
       </div>
     );
@@ -68,7 +66,6 @@ export const ActivityCountdown: React.FC<ActivityCountdownProps> = ({
   if (compact) {
     return (
       <div className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 shadow-2xs">
-        <Clock className="h-3.5 w-3.5 animate-pulse text-emerald-600" />
         <span>Còn {time.days} ngày {time.hours}h {time.minutes}p</span>
       </div>
     );
@@ -77,7 +74,6 @@ export const ActivityCountdown: React.FC<ActivityCountdownProps> = ({
   return (
     <div className="rounded-2xl border border-sky-100 bg-sky-50/60 p-4 space-y-2">
       <div className="flex items-center gap-1.5 text-sm font-semibold text-[#0284C7]">
-        <Clock className="h-4 w-4 animate-pulse text-[#0284C7]" />
         <span>{label}</span>
       </div>
       <div className="grid grid-cols-4 gap-2 text-center">

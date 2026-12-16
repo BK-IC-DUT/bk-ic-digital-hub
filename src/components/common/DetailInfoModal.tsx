@@ -3,7 +3,7 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { X, ArrowRight, ExternalLink, CheckCircle2 } from 'lucide-react';
+import { X } from 'lucide-react';
 
 export interface DetailInfoMeta {
   label: string;
@@ -72,7 +72,6 @@ export const DetailInfoModal: React.FC<DetailInfoModalProps> = ({ data, onClose 
           className={className}
         >
           <span>{action.label}</span>
-          <ArrowRight className="h-4 w-4" />
         </button>
       );
     }
@@ -88,7 +87,6 @@ export const DetailInfoModal: React.FC<DetailInfoModalProps> = ({ data, onClose 
           className={className}
         >
           <span>{action.label}</span>
-          {isExternal ? <ExternalLink className="h-3.5 w-3.5" /> : <ArrowRight className="h-4 w-4" />}
         </a>
       );
     }
@@ -97,7 +95,6 @@ export const DetailInfoModal: React.FC<DetailInfoModalProps> = ({ data, onClose 
       return (
         <Link to={action.to} onClick={onClose} className={className}>
           <span>{action.label}</span>
-          <ArrowRight className="h-4 w-4" />
         </Link>
       );
     }
@@ -223,7 +220,6 @@ export const DetailInfoModal: React.FC<DetailInfoModalProps> = ({ data, onClose 
               <ul className="space-y-2">
                 {data.points.map((pt, idx) => (
                   <li key={idx} className="flex items-start gap-2.5 text-base text-[#334155] leading-relaxed">
-                    <CheckCircle2 className="h-4 w-4 text-[#0284C7] shrink-0 mt-0.5" />
                     <span>{pt}</span>
                   </li>
                 ))}

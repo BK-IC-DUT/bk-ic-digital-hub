@@ -6,7 +6,6 @@ import { useApp } from '../../../context/AppContext';
 import { ScrollReveal } from '../../../components/effects/ScrollReveal';
 import { ImageLightboxModal } from '../../../components/common/ImageLightboxModal';
 import { 
-  RECURRING_TUESDAY_SCHEDULE, 
   SESSION_TIMELINE_STEPS, 
   WEEKLY_INTERNAL_SESSIONS,
   CLUB_MILESTONE_ACTIVITIES,
@@ -14,22 +13,6 @@ import {
   type WeeklySessionRecap,
   type ClubMilestoneActivity
 } from '../../../data/activitiesData';
-import { 
-  Calendar, 
-  Clock, 
-  MapPin, 
-  Users, 
-  QrCode, 
-  AlertTriangle, 
-  CheckCircle2, 
-  Sparkles, 
-  Info, 
-  ZoomIn, 
-  ChevronRight, 
-  BookOpen,
-  Building2,
-  Award
-} from 'lucide-react';
 
 export const InternalActivitiesTab: React.FC = () => {
   const { sessions } = useApp();
@@ -62,90 +45,29 @@ export const InternalActivitiesTab: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-7 space-y-4">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold bg-sky-50 text-[#0284C7] border border-sky-100 uppercase tracking-wide">
-              <Users className="h-3.5 w-3.5" />
               <span>Văn hóa & Đời sống Nội bộ</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#075985] tracking-tight leading-tight">
               Cùng nhau học hỏi, gắn kết và phát triển
             </h2>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              Các buổi sinh hoạt nội bộ là nhịp đập của BK-IC – nơi các thành viên từ Ban Chủ nhiệm, Ban Điều hành đến Ban Thành viên cùng ngồi lại, tổng kết hoạt động đã qua, chia sẻ kiến thức thực tiễn và triển khai những định hướng bứt phá tiếp theo.
+              Buổi sinh hoạt nội bộ là nơi thành viên các ban cùng tổng kết, chia sẻ kiến thức và triển khai định hướng tiếp theo.
             </p>
           </div>
 
           <div className="lg:col-span-5">
             <div className="p-6 rounded-3xl border border-sky-200/80 bg-gradient-to-br from-sky-50/70 via-white to-blue-50/50 shadow-xs space-y-4">
               <div className="flex items-center gap-2 text-sm font-bold text-[#0284C7] uppercase tracking-wider">
-                <QrCode className="h-4 w-4" />
                 <span>Số hóa Điểm danh</span>
               </div>
               <h4 className="text-lg font-bold text-[#10182D]">Điểm danh QR Code Thời gian thực</h4>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Mỗi buổi sinh hoạt áp dụng mã QR động tự đổi mới định kỳ, tích hợp hệ thống điểm danh số hóa Version 1 do chính các thành viên BK-IC nghiên cứu và phát triển.
+                Mỗi buổi sinh hoạt dùng mã QR động trên hệ thống điểm danh do thành viên BK-IC tự phát triển.
               </p>
               <div className="pt-1 flex items-center gap-2 text-[13px] font-semibold text-slate-500">
                 <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>Bảo mật dữ liệu nhân sự tuyệt đối</span>
               </div>
-            </div>
-          </div>
-        </div>
-      </ScrollReveal>
-
-      {/* SECTION 2: LỊCH SINH HOẠT ĐỊNH KỲ THỨ BA */}
-      <ScrollReveal direction="up" distance={20} delay={0.08} duration={0.6}>
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-xs hover:border-[#38BDF8] transition space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
-            <div className="space-y-1">
-              <span className="text-sm font-bold uppercase text-[#0284C7] tracking-wider">
-                Lịch trình Cố định
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
-                Sinh hoạt Định kỳ Chiều thứ Ba Hàng tuần
-              </h3>
-            </div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-auto">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-              <span>Định kỳ hàng tuần</span>
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1.5">
-              <div className="flex items-center gap-2 text-sm font-semibold text-slate-400 uppercase">
-                <Calendar className="h-4 w-4 text-[#0284C7]" />
-                <span>Thời gian định kỳ</span>
-              </div>
-              <div className="text-base font-bold text-[#075985]">{RECURRING_TUESDAY_SCHEDULE.dayOfWeek}</div>
-              <div className="text-sm text-slate-500">Khung giờ: {RECURRING_TUESDAY_SCHEDULE.timeRange}</div>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1.5">
-              <div className="flex items-center gap-2 text-sm font-semibold text-slate-400 uppercase">
-                <MapPin className="h-4 w-4 text-[#0284C7]" />
-                <span>Địa điểm sinh hoạt</span>
-              </div>
-              <div className="text-base font-bold text-[#075985]">Phòng A136</div>
-              <div className="text-sm text-slate-500 truncate" title={RECURRING_TUESDAY_SCHEDULE.location}>
-                Trường Đại học Bách khoa (DUT)
-              </div>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1.5">
-              <div className="flex items-center gap-2 text-sm font-semibold text-slate-400 uppercase">
-                <Users className="h-4 w-4 text-[#0284C7]" />
-                <span>Đối tượng tham dự</span>
-              </div>
-              <div className="text-base font-bold text-[#075985]">Toàn thể Thành viên</div>
-              <div className="text-sm text-slate-500">Ban Chủ nhiệm, BĐH, BTV</div>
-            </div>
-          </div>
-
-          {/* Cancellation Notice Policy */}
-          <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 flex items-start gap-3">
-            <Info className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-            <div className="text-sm text-amber-900 leading-relaxed">
-              <span className="font-bold">Lưu ý điều chỉnh lịch:</span> {RECURRING_TUESDAY_SCHEDULE.description}
             </div>
           </div>
         </div>
@@ -161,9 +83,6 @@ export const InternalActivitiesTab: React.FC = () => {
             <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
               Quy trình Một Buổi Sinh hoạt Chuẩn mực
             </h3>
-            <p className="text-sm text-slate-500">
-              Quy trình chuẩn gồm 4 bước liền mạch giúp tối ưu hóa thời gian và nâng cao hiệu quả làm việc nhóm.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -177,14 +96,10 @@ export const InternalActivitiesTab: React.FC = () => {
                     <span className="h-8 w-8 rounded-xl bg-sky-50 text-[#0284C7] flex items-center justify-center font-bold text-sm border border-sky-100">
                       {step.step}
                     </span>
-                    <span className="text-[13px] font-semibold text-slate-400">{step.time}</span>
                   </div>
                   <h4 className="text-base font-bold text-[#10182D] leading-snug">
                     {step.title}
                   </h4>
-                  <p className="text-sm text-[#5E6573] leading-relaxed">
-                    {step.desc}
-                  </p>
                 </div>
               </div>
             ))}
@@ -198,16 +113,12 @@ export const InternalActivitiesTab: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div className="space-y-1">
               <span className="text-sm font-bold uppercase text-[#0284C7] tracking-wider flex items-center gap-1.5">
-                <Award className="h-3.5 w-3.5" />
-                <span>Hành trình Phát triển &amp; Sự kiện Lớn 2026</span>
+                <span>Hành trình Phát triển &amp; Sự kiện Lớn</span>
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
                 6 Cột mốc Hoạt động &amp; Sự kiện Trọng tâm của CLB BK-IC
               </h3>
             </div>
-            <p className="text-sm text-slate-500">
-              Bấm vào từng sự kiện để xem đơn vị phối hợp, nội dung triển khai và kết quả đạt được.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -220,7 +131,6 @@ export const InternalActivitiesTab: React.FC = () => {
                 <div className="space-y-3.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold bg-sky-50 text-[#0284C7] border border-sky-200">
-                      <Calendar className="h-3.5 w-3.5" />
                       <span>{milestone.timeframe}</span>
                     </span>
                     <span className="px-2.5 py-0.5 rounded-full text-[13px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
@@ -232,35 +142,14 @@ export const InternalActivitiesTab: React.FC = () => {
                     {milestone.title}
                   </h4>
 
-                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2 text-sm text-slate-600">
-                    <div className="flex items-start gap-2">
-                      <Building2 className="h-3.5 w-3.5 text-[#0284C7] shrink-0 mt-0.5" />
-                      <div>
-                        <span className="font-bold text-slate-700">Đơn vị chủ trì &amp; Phối hợp: </span>
-                        <span className="line-clamp-2">{milestone.organizersAndPartners.join(' • ')}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5 text-sm text-slate-600">
-                    <div className="font-bold text-[#075985] flex items-center gap-1.5">
-                      <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-                      <span>Kết quả &amp; Giá trị thu về:</span>
-                    </div>
-                    <ul className="space-y-1 pl-1">
-                      {milestone.outcomesAndValue.slice(0, 2).map((out, idx) => (
-                        <li key={idx} className="flex items-start gap-2 text-slate-600">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                          <span className="line-clamp-2 leading-relaxed">{out}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    {milestone.summary}
+                  </p>
                 </div>
 
+
                 <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-[#0284C7]">
-                  <span>Xem chi tiết công tác tổ chức &amp; kết quả</span>
-                  <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                  <span>Xem chi tiết</span>
                 </div>
               </div>
             ))}
@@ -280,9 +169,6 @@ export const InternalActivitiesTab: React.FC = () => {
                 Nhật ký Sinh hoạt Từng tuần
               </h3>
             </div>
-            <p className="text-sm text-slate-500">
-              Bấm vào từng tuần để xem chi tiết nội dung, hình ảnh và kết quả đạt được.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -324,21 +210,16 @@ export const InternalActivitiesTab: React.FC = () => {
                         )}
                       </div>
 
-                      <div className="absolute bottom-3 right-3 p-2 rounded-full bg-slate-900/40 text-white backdrop-blur-md opacity-0 group-hover:opacity-100 transition duration-200">
-                        <BookOpen className="h-4 w-4" />
-                      </div>
                     </div>
 
                     {/* Card Content */}
                     <div className="p-5 space-y-2.5">
                       <div className="flex items-center gap-3 text-sm text-slate-400">
                         <div className="flex items-center gap-1">
-                          <Calendar className="h-3.5 w-3.5 text-[#0284C7]" />
                           <span>{week.date}</span>
                         </div>
                         <span>•</span>
                         <div className="flex items-center gap-1 truncate">
-                          <MapPin className="h-3.5 w-3.5 text-[#0284C7]" />
                           <span className="truncate">{week.location}</span>
                         </div>
                       </div>
@@ -356,7 +237,6 @@ export const InternalActivitiesTab: React.FC = () => {
                   {/* Card Action Link */}
                   <div className="px-5 pb-5 pt-1 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-[#0284C7]">
                     <span>Xem nội dung chi tiết</span>
-                    <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
               );
@@ -422,15 +302,12 @@ export const InternalActivitiesTab: React.FC = () => {
                 {/* Meta Badge Bar */}
                 <div className="flex flex-wrap items-center gap-3 pt-2 text-sm text-slate-600">
                   <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-100">
-                    <Calendar className="h-3.5 w-3.5 text-[#0284C7]" />
                     <span className="font-semibold">{selectedWeek.date}</span>
                   </div>
                   <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-100">
-                    <Clock className="h-3.5 w-3.5 text-[#0284C7]" />
                     <span>17:30 – 19:00</span>
                   </div>
                   <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-100">
-                    <MapPin className="h-3.5 w-3.5 text-[#0284C7]" />
                     <span>{selectedWeek.location}</span>
                   </div>
                 </div>
@@ -456,7 +333,6 @@ export const InternalActivitiesTab: React.FC = () => {
                   })}
                   className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-900/80 text-white text-sm font-semibold backdrop-blur-md hover:bg-[#0284C7] transition cursor-pointer shadow-md"
                 >
-                  <ZoomIn className="h-4 w-4" />
                   <span>Phóng to ảnh</span>
                 </button>
               </div>
@@ -465,7 +341,6 @@ export const InternalActivitiesTab: React.FC = () => {
               {selectedWeek.status === 'cancelled' && selectedWeek.cancellationReason && (
                 <div className="p-5 rounded-2xl bg-rose-50/80 border border-rose-200 text-rose-900 space-y-1.5">
                   <div className="font-bold text-base flex items-center gap-2">
-                    <AlertTriangle className="h-4 w-4 text-rose-600 shrink-0" />
                     <span>Thông báo tạm hoãn từ Ban Chủ nhiệm</span>
                   </div>
                   <p className="text-sm sm:text-base text-rose-800 leading-relaxed pl-6">
@@ -478,13 +353,11 @@ export const InternalActivitiesTab: React.FC = () => {
               {selectedWeek.highlights.length > 0 && (
                 <div className="p-6 rounded-2xl bg-gradient-to-br from-sky-50/80 via-white to-blue-50/50 border border-sky-100 shadow-xs space-y-3.5">
                   <div className="flex items-center gap-2 text-sm font-bold text-[#0284C7] uppercase tracking-wider">
-                    <Sparkles className="h-4 w-4 text-amber-500" />
                     <span>Nội dung Trọng tâm &amp; Điểm nhấn Buổi sinh hoạt</span>
                   </div>
                   <div className="grid grid-cols-1 gap-2.5">
                     {selectedWeek.highlights.map((hl, i) => (
                       <div key={i} className="flex items-start gap-3 text-sm sm:text-base text-slate-700">
-                        <CheckCircle2 className="h-4 w-4 text-[#0284C7] shrink-0 mt-0.5" />
                         <span className="font-medium leading-relaxed">{hl}</span>
                       </div>
                     ))}
@@ -495,7 +368,6 @@ export const InternalActivitiesTab: React.FC = () => {
               {/* Full Recap Content Frame */}
               <div className="p-6 sm:p-8 rounded-2xl bg-slate-50/70 border border-slate-200/70 space-y-4">
                 <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-slate-500">
-                  <BookOpen className="h-4 w-4 text-[#0284C7]" />
                   <span>Nội dung Chi tiết &amp; Bài viết Recap</span>
                 </div>
                 <div className="space-y-4 text-sm sm:text-[17px] text-slate-700 leading-relaxed font-normal border-l-2 border-[#38BDF8] pl-4 sm:pl-5">
@@ -549,7 +421,7 @@ export const InternalActivitiesTab: React.FC = () => {
                 </span>
               </div>
               <div className="text-[13px] font-mono text-slate-400 hidden sm:block">
-                BK-IC Milestone 2026
+                BK-IC Milestone
               </div>
             </div>
 
@@ -562,13 +434,11 @@ export const InternalActivitiesTab: React.FC = () => {
               {/* Đơn vị chủ trì & Phối hợp */}
               <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
                 <div className="flex items-center gap-2 text-sm font-bold text-[#0284C7] uppercase tracking-wider">
-                  <Building2 className="h-4 w-4" />
                   <span>Đơn vị chủ trì &amp; Phối hợp</span>
                 </div>
                 <ul className="space-y-1.5">
                   {selectedMilestone.organizersAndPartners.map((org, idx) => (
                     <li key={idx} className="flex items-start gap-2.5 text-sm sm:text-base text-slate-700">
-                      <CheckCircle2 className="h-4 w-4 text-[#0284C7] shrink-0 mt-0.5" />
                       <span className="font-medium leading-relaxed">{org}</span>
                     </li>
                   ))}
@@ -578,7 +448,6 @@ export const InternalActivitiesTab: React.FC = () => {
               {/* Hoạt động đã làm & Tổ chức gì */}
               <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-sky-50/70 via-white to-blue-50/40 border border-sky-100 space-y-3">
                 <div className="flex items-center gap-2 text-sm font-bold text-[#0284C7] uppercase tracking-wider">
-                  <BookOpen className="h-4 w-4" />
                   <span>Hoạt động đã làm &amp; Nội dung tổ chức</span>
                 </div>
                 <ul className="space-y-2.5">
@@ -596,13 +465,11 @@ export const InternalActivitiesTab: React.FC = () => {
               {/* Kết quả & Giá trị thu về được */}
               <div className="p-5 sm:p-6 rounded-2xl bg-emerald-50/50 border border-emerald-200/80 space-y-3">
                 <div className="flex items-center gap-2 text-sm font-bold text-emerald-700 uppercase tracking-wider">
-                  <Sparkles className="h-4 w-4 text-emerald-600" />
                   <span>Kết quả &amp; Giá trị thu về được</span>
                 </div>
                 <ul className="space-y-2">
                   {selectedMilestone.outcomesAndValue.map((out, idx) => (
                     <li key={idx} className="flex items-start gap-2.5 text-sm sm:text-base text-slate-800">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
                       <span className="font-medium leading-relaxed">{out}</span>
                     </li>
                   ))}

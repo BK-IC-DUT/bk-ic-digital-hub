@@ -1,7 +1,7 @@
 // BK-IC Image Lightbox Modal — High Resolution Visual Inspector
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X, ZoomIn, ZoomOut, Download, ExternalLink, Sparkles } from 'lucide-react';
+import { X, ExternalLink, ZoomIn, ZoomOut } from 'lucide-react';
 
 export interface ImageLightboxModalProps {
   isOpen: boolean;
@@ -64,7 +64,6 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-sm font-mono">
-          <Sparkles className="h-3.5 w-3.5 text-[#93C5FD]" />
           <span className="text-blue-100 font-semibold">{meta || 'BK-IC ARCHIVE'}</span>
         </div>
 

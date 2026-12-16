@@ -2,7 +2,6 @@
 // Clean airy links + iconic colossal subtle watermark wordmark at bottom
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
@@ -39,17 +38,14 @@ export const Footer: React.FC = () => {
 
             <div className="space-y-2 text-base text-[#334155]">
               <div className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-[#0284C7] shrink-0 mt-1" />
                 <span>54 Nguyễn Lương Bằng, Liên Chiểu, Đà Nẵng</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 text-[#0284C7] shrink-0" />
                 <a href="mailto:bkic.dut@gmail.com" className="hover:text-[#0284C7] font-medium transition">
                   bkic.dut@gmail.com
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 text-[#0284C7] shrink-0" />
                 <span className="font-mono font-medium">0913.423.377</span>
               </div>
             </div>
@@ -83,7 +79,6 @@ export const Footer: React.FC = () => {
                   className="inline-flex items-center gap-1.5 hover:text-[#0284C7] transition group"
                 >
                   <span>Facebook Fanpage</span>
-                  <ArrowUpRight className="h-4 w-4 text-slate-400 group-hover:text-[#0284C7] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
                 </a>
               </li>
               <li>
@@ -94,7 +89,6 @@ export const Footer: React.FC = () => {
                   className="inline-flex items-center gap-1.5 hover:text-[#0284C7] transition group"
                 >
                   <span>TikTok @clb.bkic</span>
-                  <ArrowUpRight className="h-4 w-4 text-slate-400 group-hover:text-[#0284C7] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
                 </a>
               </li>
               <li>
@@ -105,7 +99,6 @@ export const Footer: React.FC = () => {
                   className="inline-flex items-center gap-1.5 hover:text-[#0284C7] transition group"
                 >
                   <span>ĐH Bách khoa – ĐHĐN</span>
-                  <ArrowUpRight className="h-4 w-4 text-slate-400 group-hover:text-[#0284C7] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
                 </a>
               </li>
               <li>
@@ -114,7 +107,6 @@ export const Footer: React.FC = () => {
                   className="inline-flex items-center gap-1.5 text-[#0284C7] hover:text-[#075985] transition"
                 >
                   <span>Cổng Thành viên</span>
-                  <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </li>
             </ul>

@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
 import { HOME_ACTIVITIES_DATA, type ActivityItem } from '../../data/homeData';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
 
@@ -58,7 +57,6 @@ export const FeaturedActivitiesSection: React.FC<FeaturedActivitiesSectionProps>
           className="inline-flex items-center gap-1.5 text-base sm:text-lg font-semibold text-[#0F172A] hover:text-[#0284C7] transition group shrink-0 pb-1"
         >
           <span>Khám phá tất cả hoạt động</span>
-          <ArrowUpRight className="h-4.5 w-4.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
         </Link>
       </div>
 
@@ -103,7 +101,6 @@ export const FeaturedActivitiesSection: React.FC<FeaturedActivitiesSectionProps>
                 <h3 className="text-2xl sm:text-3xl font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
                   {item.title}
                 </h3>
-                <ArrowUpRight className="h-5 w-5 text-slate-300 group-hover:text-[#0284C7] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0 mt-1" />
               </div>
             </div>
           </motion.article>

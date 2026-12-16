@@ -75,7 +75,6 @@ const expectedPaths = [
 ACTIVITY_TABS.forEach((tab, i) => {
   assert.strictEqual(tab.to, expectedPaths[i], `Tab ${i} path must be ${expectedPaths[i]}`);
   assert.ok(tab.label, `Tab ${tab.id} must have a non-empty label`);
-  assert.ok(tab.icon, `Tab ${tab.id} must have an icon component`);
 });
 
 const navFile = path.resolve('src/components/activities/ActivityNavigation.tsx');

@@ -1,6 +1,5 @@
 // BK-IC Digital Hub — Minimalist 4-Step Incubation Roadmap (Title-Only + Click-to-Open Modal)
 import React, { useState } from 'react';
-import { GitCommit, ArrowUpRight } from 'lucide-react';
 import { COMPANION_PROCESS_STEPS } from '../../data/partnershipData';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
 
@@ -13,7 +12,6 @@ export const PartnershipProcess: React.FC = () => {
         {/* Minimal Section Header */}
         <div className="max-w-3xl mx-auto text-center space-y-3">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F0F8FF] border border-[#BAE6FD] text-[13px] font-mono font-bold uppercase tracking-[0.14em] text-[#075985]">
-            <GitCommit className="h-3.5 w-3.5 text-[#0284C7]" />
             <span>LỘ TRÌNH ƯƠM TẠO</span>
           </div>
 
@@ -42,7 +40,6 @@ export const PartnershipProcess: React.FC = () => {
                 <div className="h-9 w-9 rounded-xl bg-[#075985] group-hover:bg-[#0284C7] text-white font-black flex items-center justify-center text-sm shrink-0 font-mono transition-colors">
                   0{step.step}
                 </div>
-                <ArrowUpRight className="h-4 w-4 text-slate-300 group-hover:text-[#0284C7] transition" />
               </div>
 
               <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">

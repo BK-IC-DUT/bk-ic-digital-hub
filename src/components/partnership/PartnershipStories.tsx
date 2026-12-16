@@ -1,7 +1,6 @@
 // BK-IC Digital Hub — Verified Companion Project Track Record
 // Real historical record: BK Shark 2026 Incubation & Top 7 Finalist Projects
 import React from 'react';
-import { Award, CheckCircle2, Trophy, Users, Presentation, Sparkles, ExternalLink } from 'lucide-react';
 import { COMPANION_TRACK_RECORD } from '../../data/partnershipData';
 
 export const PartnershipStories: React.FC = () => {
@@ -20,7 +19,6 @@ export const PartnershipStories: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center space-y-4">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sm font-semibold text-[#0284C7]">
-            <Award className="h-3.5 w-3.5" />
             <span>KẾT QUẢ ĐÃ XÁC NHẬN</span>
           </div>
 
@@ -52,14 +50,12 @@ export const PartnershipStories: React.FC = () => {
 
           <div className="space-y-4">
             <h3 className="text-lg sm:text-xl font-bold text-[#10182D] flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[#0284C7]" />
               <span>Dấu ấn bồi dưỡng &amp; hỗ trợ chuyên môn thực tế</span>
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {COMPANION_TRACK_RECORD.highlights.map((item, idx) => (
                 <div key={idx} className="flex items-start gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-100 text-sm sm:text-base text-slate-700">
-                  <CheckCircle2 className="h-4 w-4 text-[#0284C7] shrink-0 mt-0.5" />
                   <span className="leading-relaxed">{item}</span>
                 </div>
               ))}
@@ -70,7 +66,6 @@ export const PartnershipStories: React.FC = () => {
           <div className="space-y-4 pt-4 border-t border-slate-100">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <h4 className="text-base font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
-                <Trophy className="h-4 w-4 text-amber-500" />
                 <span>Tiêu biểu các dự án công nghệ trưởng thành từ vườn ươm</span>
               </h4>
               <span className="text-sm text-slate-400 font-mono">BK Shark 2026 Cohort</span>

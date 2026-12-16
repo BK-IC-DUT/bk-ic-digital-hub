@@ -3,7 +3,6 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowUpRight, Newspaper } from 'lucide-react';
 import { GlowingLightTrails } from '../effects/GlowingLightTrails';
 import { HOME_NEWS_DATA, type NewsItem } from '../../data/homeData';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
@@ -82,7 +81,6 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ items = HOME_NEWS_DATA
           className="inline-flex items-center gap-1.5 text-base sm:text-lg font-semibold text-[#0F172A] hover:text-[#0284C7] transition group shrink-0 pb-1"
         >
           <span>Xem tất cả bài viết</span>
-          <ArrowUpRight className="w-4.5 h-4.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
         </Link>
       </div>
 
@@ -127,15 +125,8 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ items = HOME_NEWS_DATA
                     onError={() => handleImageError(story.id)}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-[#0284C7]/40">
-                    <Newspaper className="w-5 h-5" />
-                  </div>
-                )}
+                ) : null}
               </div>
-              <span className="h-9 w-9 rounded-full border border-slate-200 group-hover:border-[#0284C7] group-hover:bg-[#0284C7] group-hover:text-white text-slate-400 flex items-center justify-center transition shrink-0">
-                <ArrowUpRight className="w-4 h-4" />
-              </span>
             </div>
           </motion.button>
         ))}

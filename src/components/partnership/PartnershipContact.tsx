@@ -1,6 +1,5 @@
 // BK-IC Digital Hub — Official Companion Project Contact Information
 import React from 'react';
-import { Mail, MapPin, Globe, Facebook, ArrowRight, MessageSquare } from 'lucide-react';
 import { COMPANION_CONTACT_INFO } from '../../data/partnershipData';
 
 interface PartnershipContactProps {
@@ -14,7 +13,6 @@ export const PartnershipContact: React.FC<PartnershipContactProps> = ({ onReques
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center space-y-4">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sm font-semibold text-[#0284C7]">
-            <MessageSquare className="h-3.5 w-3.5" />
             <span>KÊNH LIÊN HỆ BAN CHUYÊN MÔN</span>
           </div>
 
@@ -31,9 +29,6 @@ export const PartnershipContact: React.FC<PartnershipContactProps> = ({ onReques
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Email */}
           <div className="flex flex-col p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-[#38BDF8] hover:shadow-md transition-all">
-            <div className="h-10 w-10 rounded-xl bg-sky-50 text-[#0284C7] flex items-center justify-center mb-4">
-              <Mail className="h-5 w-5" />
-            </div>
             <h3 className="text-base font-bold text-[#10182D]">Thư điện tử (Email)</h3>
             <p className="mt-1 text-sm text-slate-500">Tiếp nhận pitch deck &amp; tài liệu dự án</p>
             <a
@@ -46,9 +41,6 @@ export const PartnershipContact: React.FC<PartnershipContactProps> = ({ onReques
 
           {/* Address */}
           <div className="flex flex-col p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-[#38BDF8] hover:shadow-md transition-all">
-            <div className="h-10 w-10 rounded-xl bg-sky-50 text-[#0284C7] flex items-center justify-center mb-4">
-              <MapPin className="h-5 w-5" />
-            </div>
             <h3 className="text-base font-bold text-[#10182D]">Không gian Sinh hoạt</h3>
             <p className="mt-1 text-sm text-slate-500">Khuôn viên Bách khoa Đà Nẵng</p>
             <p className="mt-3 text-sm sm:text-base text-slate-700 leading-snug">
@@ -58,9 +50,6 @@ export const PartnershipContact: React.FC<PartnershipContactProps> = ({ onReques
 
           {/* Fanpage */}
           <div className="flex flex-col p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-[#38BDF8] hover:shadow-md transition-all">
-            <div className="h-10 w-10 rounded-xl bg-sky-50 text-[#0284C7] flex items-center justify-center mb-4">
-              <Facebook className="h-5 w-5" />
-            </div>
             <h3 className="text-base font-bold text-[#10182D]">Kênh Fanpage</h3>
             <p className="mt-1 text-sm text-slate-500">Nhắn tin trực tiếp cho Admin</p>
             <a
@@ -75,9 +64,6 @@ export const PartnershipContact: React.FC<PartnershipContactProps> = ({ onReques
 
           {/* Website */}
           <div className="flex flex-col p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-[#38BDF8] hover:shadow-md transition-all">
-            <div className="h-10 w-10 rounded-xl bg-sky-50 text-[#0284C7] flex items-center justify-center mb-4">
-              <Globe className="h-5 w-5" />
-            </div>
             <h3 className="text-base font-bold text-[#10182D]">Cổng Thông tin Số</h3>
             <p className="mt-1 text-sm text-slate-500">Hệ sinh thái số hóa BK-IC Hub</p>
             <a
@@ -108,7 +94,6 @@ export const PartnershipContact: React.FC<PartnershipContactProps> = ({ onReques
             className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#075985] hover:bg-sky-50 text-sm sm:text-base font-bold shadow-md hover:shadow-lg transition-all cursor-pointer"
           >
             <span>Điền đơn đăng ký dự án</span>
-            <ArrowRight className="h-4 w-4" />
           </button>
         </div>
       </div>

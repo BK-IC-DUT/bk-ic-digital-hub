@@ -1,22 +1,13 @@
 // BK-IC Sticky Activity Navigation Component
-// 6-Tab sticky navigation with smooth motion indicator, icons & mobile horizontal scroll
+// 6-Tab sticky navigation with smooth motion indicator & mobile horizontal scroll
 import React, { useRef, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { 
-  Calendar, 
-  Sparkles, 
-  Award, 
-  Rocket, 
-  Flame, 
-  Users 
-} from 'lucide-react';
 
 export interface ActivityTabItem {
   id: string;
   label: string;
   to: string;
-  icon: React.ComponentType<{ className?: string }>;
   aliases?: string[];
 }
 
@@ -25,42 +16,36 @@ export const ACTIVITY_TABS: ActivityTabItem[] = [
     id: 'sinh-hoat',
     label: 'Sinh hoạt nội bộ',
     to: '/activities/sinh-hoat',
-    icon: Calendar,
     aliases: ['/activities/internal']
   },
   {
     id: 'workshop',
     label: 'Workshop',
     to: '/activities/workshop',
-    icon: Sparkles,
     aliases: ['/activities/workshops']
   },
   {
     id: 'cuoc-thi',
     label: 'Cuộc thi sáng tạo',
     to: '/activities/cuoc-thi',
-    icon: Award,
     aliases: ['/activities/competitions']
   },
   {
     id: 'du-an',
     label: 'Dự án đồng hành',
     to: '/activities/du-an',
-    icon: Rocket,
     aliases: ['/activities/companion-projects']
   },
   {
     id: 'bk-shark',
     label: 'BK Shark',
     to: '/activities/bk-shark',
-    icon: Flame,
     aliases: []
   },
   {
     id: 'tuyen-thanh-vien',
     label: 'Tuyển thành viên',
     to: '/activities/tuyen-thanh-vien',
-    icon: Users,
     aliases: ['/activities/recruitment']
   }
 ];
@@ -103,7 +88,6 @@ export const ActivityNavigation: React.FC = () => {
           className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar scroll-smooth py-2.5"
         >
           {ACTIVITY_TABS.map((tab) => {
-            const Icon = tab.icon;
             const active = isTabActive(tab);
 
             return (
@@ -127,11 +111,6 @@ export const ActivityNavigation: React.FC = () => {
                   />
                 )}
 
-                <Icon
-                  className={`h-4 w-4 shrink-0 transition-transform ${
-                    active ? 'scale-105 text-[#0284C7]' : 'text-slate-400'
-                  }`}
-                />
                 <span>{tab.label}</span>
               </NavLink>
             );

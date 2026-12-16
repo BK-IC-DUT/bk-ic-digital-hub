@@ -5,18 +5,6 @@ import { PageHeroBanner } from '../../components/layout/PageHeroBanner';
 import { PageContentCanvas } from '../../components/layout/PageContentCanvas';
 import { ScrollReveal } from '../../components/effects/ScrollReveal';
 import { COMPETITIONS_DATA } from '../../data/activitiesData';
-import {
-  Trophy,
-  Calendar,
-  Users,
-  CheckCircle2,
-  ArrowLeft,
-  BookmarkCheck,
-  FileText,
-  ShieldCheck,
-  ExternalLink,
-  Globe
-} from 'lucide-react';
 
 export const CompetitionDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -43,7 +31,6 @@ export const CompetitionDetailPage: React.FC = () => {
               to="/activities/cuoc-thi"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/20 transition backdrop-blur-md"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
               <span>Quay lại danh sách Cuộc thi</span>
             </Link>
 
@@ -54,7 +41,6 @@ export const CompetitionDetailPage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-sm font-bold text-white transition shadow-sm"
               >
-                <FileText className="h-3.5 w-3.5" />
                 <span>Link thông tin cụ thể</span>
               </a>
             )}
@@ -66,7 +52,6 @@ export const CompetitionDetailPage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#075985] hover:bg-sky-50 text-sm font-bold transition shadow-sm"
               >
-                <ExternalLink className="h-3.5 w-3.5" />
                 <span>Link đăng ký / Mẫu hồ sơ</span>
               </a>
             )}
@@ -88,7 +73,6 @@ export const CompetitionDetailPage: React.FC = () => {
               />
               <div className="absolute top-4 left-4 flex flex-wrap gap-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-bold bg-[#0284C7] text-white shadow-sm backdrop-blur-md">
-                  <Globe className="h-3.5 w-3.5" />
                   <span>{competition.level}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-bold bg-slate-900/80 text-white shadow-sm backdrop-blur-md">
@@ -97,7 +81,6 @@ export const CompetitionDetailPage: React.FC = () => {
               </div>
               <div className="absolute bottom-4 right-4">
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-bold bg-white/95 text-[#075985] shadow-sm backdrop-blur-md">
-                  <Trophy className="h-3.5 w-3.5 text-[#0284C7]" />
                   <span>{competition.prizePool}</span>
                 </span>
               </div>
@@ -106,9 +89,6 @@ export const CompetitionDetailPage: React.FC = () => {
             {/* Highlights Bar */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-6 rounded-3xl border border-slate-200/80 bg-white shadow-xs">
               <div className="flex items-start gap-3">
-                <div className="p-2.5 rounded-2xl bg-sky-50 text-[#0284C7] shrink-0 border border-sky-100">
-                  <Trophy className="h-5 w-5" />
-                </div>
                 <div className="text-sm space-y-0.5">
                   <div className="text-slate-400 font-medium">Lĩnh vực &amp; Cấp hoạt động</div>
                   <div className="font-bold text-[#075985] text-base">{competition.level}</div>
@@ -117,9 +97,6 @@ export const CompetitionDetailPage: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="p-2.5 rounded-2xl bg-sky-50 text-[#0284C7] shrink-0 border border-sky-100">
-                  <Calendar className="h-5 w-5" />
-                </div>
                 <div className="text-sm space-y-0.5">
                   <div className="text-slate-400 font-medium">Thông tin thời hạn</div>
                   <div className="font-bold text-[#10182D] text-base">{competition.deadline}</div>
@@ -128,9 +105,6 @@ export const CompetitionDetailPage: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="p-2.5 rounded-2xl bg-sky-50 text-[#0284C7] shrink-0 border border-sky-100">
-                  <Users className="h-5 w-5" />
-                </div>
                 <div className="text-sm space-y-0.5">
                   <div className="text-slate-400 font-medium">Số lượng / Quy mô</div>
                   <div className="font-bold text-[#10182D] text-base">{competition.teamsCount}</div>
@@ -147,7 +121,6 @@ export const CompetitionDetailPage: React.FC = () => {
           <ScrollReveal direction="up" distance={20} delay={0.1} duration={0.6}>
             <div className="space-y-4">
               <h2 className="text-2xl sm:text-3xl font-bold text-[#10182D] flex items-center gap-2">
-                <FileText className="h-5 w-5 text-[#0284C7]" />
                 <span>Thể lệ &amp; Lộ trình Chương trình / Cuộc thi</span>
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
@@ -170,7 +143,6 @@ export const CompetitionDetailPage: React.FC = () => {
           <ScrollReveal direction="up" distance={20} delay={0.15} duration={0.6}>
             <div className="space-y-4">
               <h2 className="text-2xl sm:text-3xl font-bold text-[#10182D] flex items-center gap-2">
-                <Trophy className="h-5 w-5 text-[#0284C7]" />
                 <span>Giải thưởng &amp; Giá trị Tham dự</span>
               </h2>
               <div className="space-y-3">
@@ -198,14 +170,12 @@ export const CompetitionDetailPage: React.FC = () => {
           <ScrollReveal direction="up" distance={20} delay={0.18} duration={0.6}>
             <div className="space-y-4">
               <h2 className="text-2xl sm:text-3xl font-bold text-[#10182D] flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-[#0284C7]" />
                 <span>Đối tượng &amp; Lĩnh vực Tham gia</span>
               </h2>
               <div className="p-6 rounded-3xl border border-slate-200/80 bg-white shadow-xs space-y-3">
                 <ul className="space-y-2.5">
                   {competition.eligibility.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2.5 text-sm sm:text-base text-slate-700">
-                      <CheckCircle2 className="h-4 w-4 text-[#0284C7] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -218,7 +188,6 @@ export const CompetitionDetailPage: React.FC = () => {
           <ScrollReveal direction="up" distance={20} delay={0.2} duration={0.6}>
             <div className="rounded-3xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-sky-50/30 p-6 sm:p-8 space-y-4 shadow-xs">
               <div className="flex items-center gap-2 text-lg font-bold text-[#075985]">
-                <BookmarkCheck className="h-5 w-5 text-[#0284C7]" />
                 <span>Liên kết Tài liệu &amp; Kênh Thông tin Chính thức</span>
               </div>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -232,7 +201,6 @@ export const CompetitionDetailPage: React.FC = () => {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-sm font-bold transition shadow-xs"
                   >
-                    <FileText className="h-4 w-4" />
                     <span>Mở Link thông tin cụ thể</span>
                   </a>
                 )}
@@ -244,7 +212,6 @@ export const CompetitionDetailPage: React.FC = () => {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#0284C7] bg-white hover:bg-sky-50 text-[#0284C7] text-sm font-bold transition"
                   >
-                    <ExternalLink className="h-4 w-4" />
                     <span>Mở Link đăng ký / Mẫu hồ sơ</span>
                   </a>
                 )}
@@ -259,7 +226,6 @@ export const CompetitionDetailPage: React.FC = () => {
             to="/activities/cuoc-thi"
             className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-[#0284C7] transition"
           >
-            <ArrowLeft className="h-4 w-4" />
             <span>Tất cả Cuộc thi</span>
           </Link>
           <Link

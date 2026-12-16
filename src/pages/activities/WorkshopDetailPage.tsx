@@ -6,20 +6,6 @@ import { PageContentCanvas } from '../../components/layout/PageContentCanvas';
 import { ScrollReveal } from '../../components/effects/ScrollReveal';
 import { CTASection } from '../../components/editorial/CTASection';
 import { WORKSHOPS_DATA, type WorkshopItem } from '../../data/activitiesData';
-import { 
-  Calendar, 
-  Clock, 
-  MapPin, 
-  User, 
-  ArrowLeft, 
-  Share2, 
-  Sparkles, 
-  CheckCircle2, 
-  FileText,
-  Building2,
-  BookmarkCheck,
-  AlertCircle
-} from 'lucide-react';
 
 export const WorkshopDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -46,7 +32,6 @@ export const WorkshopDetailPage: React.FC = () => {
             to="/activities/workshop"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/20 transition backdrop-blur-md"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
             <span>Quay lại danh sách Workshop</span>
           </Link>
         }
@@ -58,9 +43,6 @@ export const WorkshopDetailPage: React.FC = () => {
         <ScrollReveal direction="up" distance={20} duration={0.6}>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-6 rounded-3xl border border-slate-200/80 bg-white shadow-xs">
             <div className="flex items-start gap-3">
-              <div className="p-2.5 rounded-2xl bg-sky-50 text-[#0284C7] shrink-0 border border-sky-100">
-                <Calendar className="h-5 w-5" />
-              </div>
               <div className="text-sm space-y-0.5">
                 <div className="text-slate-400 font-medium">Thời gian tổ chức</div>
                 <div className="font-bold text-[#10182D]">{workshop.date}</div>
@@ -69,9 +51,6 @@ export const WorkshopDetailPage: React.FC = () => {
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="p-2.5 rounded-2xl bg-sky-50 text-[#0284C7] shrink-0 border border-sky-100">
-                <MapPin className="h-5 w-5" />
-              </div>
               <div className="text-sm space-y-0.5">
                 <div className="text-slate-400 font-medium">Địa điểm</div>
                 <div className="font-bold text-[#10182D]">{workshop.location}</div>
@@ -80,9 +59,6 @@ export const WorkshopDetailPage: React.FC = () => {
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="p-2.5 rounded-2xl bg-sky-50 text-[#0284C7] shrink-0 border border-sky-100">
-                <User className="h-5 w-5" />
-              </div>
               <div className="text-sm space-y-0.5">
                 <div className="text-slate-400 font-medium">Diễn giả / Chủ trì</div>
                 <div className="font-bold text-[#10182D]">{workshop.speaker}</div>
@@ -132,7 +108,6 @@ export const WorkshopDetailPage: React.FC = () => {
                   'Cơ hội tham gia vào các nhóm dự án đồng hành do BK-IC bảo trợ.'
                 ]).map((takeaway, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="h-4 w-4 text-[#0284C7] shrink-0 mt-1" />
                     <span className="text-slate-700">{takeaway}</span>
                   </li>
                 ))}
@@ -144,7 +119,6 @@ export const WorkshopDetailPage: React.FC = () => {
           <ScrollReveal direction="up" distance={20} delay={0.2} duration={0.6}>
             <div className="rounded-3xl border border-[#0284C7]/20 bg-gradient-to-br from-sky-50/70 via-white to-blue-50/50 p-6 sm:p-8 space-y-2 shadow-xs">
               <div className="flex items-center gap-2 text-lg font-bold text-[#0284C7]">
-                <BookmarkCheck className="h-5 w-5" />
                 <span>Trạng thái Chương trình</span>
               </div>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -162,7 +136,6 @@ export const WorkshopDetailPage: React.FC = () => {
             to="/activities/workshop"
             className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-[#0284C7] transition"
           >
-            <ArrowLeft className="h-4 w-4" />
             <span>Tất cả Workshop</span>
           </Link>
           <Link

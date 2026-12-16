@@ -5,17 +5,7 @@ import { useApp } from '../context/AppContext';
 import { PageHeroBanner } from '../components/layout/PageHeroBanner';
 import { PageContentCanvas } from '../components/layout/PageContentCanvas';
 import { ScrollReveal } from '../components/effects/ScrollReveal';
-import { 
-  Calendar, 
-  MapPin, 
-  Clock, 
-  User, 
-  ArrowRight, 
-  CheckCircle2, 
-  Sparkles,
-  Search,
-  Filter
-} from 'lucide-react';
+import { Search, Filter } from 'lucide-react';
 
 export const EventsPage: React.FC = () => {
   const { events } = useApp();
@@ -83,13 +73,12 @@ export const EventsPage: React.FC = () => {
 
             {/* Search Bar */}
             <div className="relative min-w-[260px]">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
               <input
                 type="text"
                 placeholder="Tìm kiếm sự kiện, địa điểm..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#0284C7] focus:outline-none"
+                className="w-full pl-4 pr-3 py-2 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#0284C7] focus:outline-none"
               />
             </div>
           </div>
@@ -126,7 +115,6 @@ export const EventsPage: React.FC = () => {
                       </div>
 
                       <div className="text-sm text-slate-500 font-medium flex items-center gap-1.5">
-                        <Clock className="h-3.5 w-3.5 text-slate-400" />
                         <span>Thời lượng: {evt.duration || '120 phút'}</span>
                       </div>
                     </div>
@@ -143,16 +131,13 @@ export const EventsPage: React.FC = () => {
                     {/* Metadata items */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-sm text-slate-600">
                       <div className="flex items-center gap-2">
-                        <Calendar className="h-4 w-4 text-[#0284C7]" />
                         <span>Thời gian: <strong>{evt.date} ({evt.time})</strong></span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <MapPin className="h-4 w-4 text-[#0284C7]" />
                         <span>Địa điểm: <strong>{evt.location}</strong></span>
                       </div>
                       {evt.speaker && (
                         <div className="flex items-center gap-2 sm:col-span-2">
-                          <User className="h-4 w-4 text-[#0284C7]" />
                           <span>Diễn giả / Chủ trì: <strong>{evt.speaker}</strong></span>
                         </div>
                       )}
@@ -182,13 +167,11 @@ export const EventsPage: React.FC = () => {
                         >
                           {isRegistered ? (
                             <>
-                              <CheckCircle2 className="h-3.5 w-3.5" />
                               <span>Đã ghi danh</span>
                             </>
                           ) : (
                             <>
                               <span>Đăng ký tham gia</span>
-                              <ArrowRight className="h-3.5 w-3.5" />
                             </>
                           )}
                         </button>

@@ -2,7 +2,6 @@
 // Centered Monumental Hero + Interactive Particle Field + Scroll-Driven Expanding Visual Stage
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'motion/react';
 import { HubOverviewSection } from '../components/home/HubOverviewSection';
 import { NewsSection } from '../components/home/NewsSection';
@@ -112,7 +111,6 @@ export const HomePage: React.FC = () => {
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0F172A] hover:bg-[#0284C7] text-white text-base sm:text-lg font-semibold shadow-lg shadow-slate-900/10 transition-all duration-250 group"
             >
               <span>Tìm hiểu BK-IC</span>
-              <ArrowRight className="h-4.5 w-4.5 group-hover:translate-x-1 transition-transform" />
             </Link>
 
             <Link
@@ -120,7 +118,6 @@ export const HomePage: React.FC = () => {
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 hover:border-[#0284C7] text-[#0F172A] hover:text-[#0284C7] text-base sm:text-lg font-semibold transition-all duration-250 group"
             >
               <span>Tham gia cùng chúng tôi</span>
-              <ArrowUpRight className="h-4.5 w-4.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </Link>
           </motion.div>
         </div>

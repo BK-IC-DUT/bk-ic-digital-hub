@@ -11,19 +11,7 @@ import {
   RECRUITMENT_FAQS, 
   type ClubUnitDetail 
 } from '../../../data/activitiesData';
-import { 
-  Users, 
-  Sparkles, 
-  Clock, 
-  CheckCircle2, 
-  ArrowRight, 
-  ChevronDown, 
-  ExternalLink, 
-  GraduationCap, 
-  ShieldCheck, 
-  AlertCircle,
-  Layers
-} from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 
 export const RecruitmentTab: React.FC = () => {
   const { siteSettings } = useApp();
@@ -43,7 +31,6 @@ export const RecruitmentTab: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold bg-[#0284C7] text-white shadow-xs">
-                <Sparkles className="h-3.5 w-3.5" />
                 <span>CỔNG TUYỂN QUÂN CHÍNH THỨC • BK-IC DUT</span>
               </div>
 
@@ -79,7 +66,6 @@ export const RecruitmentTab: React.FC = () => {
                 ) : (
                   <div className="p-4 rounded-2xl bg-slate-100 border border-slate-200 text-sm text-slate-700 space-y-1.5">
                     <div className="flex items-center gap-2 font-bold text-slate-900">
-                      <Clock className="h-4 w-4 text-slate-500" />
                       <span>Đợt tuyển thành viên hiện đang đóng</span>
                     </div>
                     <p className="text-slate-500">
@@ -97,7 +83,6 @@ export const RecruitmentTab: React.FC = () => {
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition shadow-xs"
                   >
                     <span>Nộp đơn Ứng tuyển Ngay</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 ) : (
                   <a
@@ -107,7 +92,6 @@ export const RecruitmentTab: React.FC = () => {
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition shadow-xs"
                   >
                     <span>Theo dõi Fanpage BK-IC</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 )}
 
@@ -125,19 +109,15 @@ export const RecruitmentTab: React.FC = () => {
               <h4 className="text-base font-bold text-[#10182D]">Quyền lợi Thành viên BK-IC</h4>
               <div className="space-y-3 text-sm text-slate-600">
                 <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
                   <span>Quyền làm việc tại Không gian Sáng tạo và phòng lab chế tạo Khu A</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
                   <span>Hỗ trợ kinh phí mua sắm linh kiện và vật tư chế tạo mẫu thử (prototype)</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
                   <span>Được đào tạo 1-1 cùng giảng viên cố vấn và chuyên gia doanh nghiệp</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
                   <span>Cộng điểm rèn luyện và cơ hội thực tập tại các doanh nghiệp đối tác</span>
                 </div>
               </div>
@@ -156,9 +136,6 @@ export const RecruitmentTab: React.FC = () => {
             <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
               Khám phá 3 Ban Chuyên Trách tại BK-IC
             </h3>
-            <p className="text-sm text-slate-500">
-              Mỗi ban có vai trò, nhiệm vụ và môi trường rèn luyện kỹ năng chuyên biệt phù hợp với thế mạnh của bạn.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -202,7 +179,6 @@ export const RecruitmentTab: React.FC = () => {
                     className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-sky-50 text-[#0284C7] font-bold text-sm border border-slate-200 hover:border-sky-200 transition"
                   >
                     <span>Ứng tuyển ban này</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
@@ -221,9 +197,6 @@ export const RecruitmentTab: React.FC = () => {
             <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
               Quy trình Tuyển quân 4 Vòng Chuẩn mực
             </h3>
-            <p className="text-sm text-slate-500">
-              Công tâm, minh bạch và tạo điều kiện tối đa để ứng viên thể hiện năng lực bản thân.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -306,7 +279,6 @@ export const RecruitmentTab: React.FC = () => {
               className="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition shadow-xs"
             >
               <span>Truy cập Cổng nộp đơn ứng tuyển</span>
-              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

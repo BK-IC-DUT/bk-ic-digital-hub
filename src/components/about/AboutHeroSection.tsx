@@ -1,6 +1,5 @@
 // BK-IC About Page — Section 01: Minimalist Hero Introduction (Headline + Click-to-Open Full Dossier Modal)
 import React, { useState } from 'react';
-import { Building2, ZoomIn, ArrowUpRight } from 'lucide-react';
 import { ImageLightboxModal } from '../common/ImageLightboxModal';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
 
@@ -15,7 +14,6 @@ export const AboutHeroSection: React.FC = () => {
         <div className="lg:col-span-7 space-y-5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#F0F8FF] border border-[#BAE6FD] text-xs font-mono font-bold text-[#075985]">
-              <Building2 className="h-3.5 w-3.5 text-[#0284C7]" />
               <span>ĐOÀN TN – HỘI SV TRƯỜNG ĐH BÁCH KHOA (DUT)</span>
             </span>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-mono text-slate-500">
@@ -68,7 +66,6 @@ export const AboutHeroSection: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#075985] hover:bg-[#0284C7] text-white text-sm sm:text-base font-bold transition cursor-pointer"
             >
               <span>Xem giới thiệu chi tiết</span>
-              <ArrowUpRight className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -89,7 +86,6 @@ export const AboutHeroSection: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-[#050C1F]/80 via-transparent to-transparent" />
 
               <div className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-900/70 backdrop-blur-md text-white text-xs font-semibold opacity-0 group-hover/heroimg:opacity-100 transition-opacity border border-white/15">
-                <ZoomIn className="h-3 w-3" />
                 <span>Phóng to</span>
               </div>
 

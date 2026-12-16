@@ -2,7 +2,6 @@
 // Outlines Hard Skills and Soft Skills orientation supported by BK-IC
 import React from 'react';
 import { STUDENT_CAPABILITY_GROUPS } from '../../data/partnershipData';
-import { CheckCircle2, Cpu, Mic, Sparkles, BookOpen } from 'lucide-react';
 
 export const PartnershipCapabilities: React.FC = () => {
   return (
@@ -11,7 +10,6 @@ export const PartnershipCapabilities: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-4xl mx-auto text-center space-y-4">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sm font-semibold text-[#0284C7]">
-            <BookOpen className="h-3.5 w-3.5" />
             <span>NỀN TẢNG BỒI DƯỠNG</span>
           </div>
 
@@ -41,9 +39,6 @@ export const PartnershipCapabilities: React.FC = () => {
                       {group.category}
                     </span>
 
-                    <div className="h-11 w-11 rounded-2xl bg-sky-50 text-[#0284C7] flex items-center justify-center shadow-2xs">
-                      <Icon className="h-5 w-5" />
-                    </div>
                   </div>
 
                   <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
@@ -62,7 +57,6 @@ export const PartnershipCapabilities: React.FC = () => {
                     <ul className="space-y-2.5">
                       {group.skills.map((skill, idx) => (
                         <li key={idx} className="flex items-start gap-3 text-sm sm:text-base text-slate-700">
-                          <CheckCircle2 className="h-4 w-4 text-[#0284C7] shrink-0 mt-0.5" />
                           <span className="leading-snug font-medium">{skill}</span>
                         </li>
                       ))}

@@ -1,6 +1,6 @@
 // BK-IC About Page — Section 04: Minimalist 5 Fields of Activity (Title-Only + Click-to-Open Modal)
 import React, { useState } from 'react';
-import { ArrowUpRight, Lightbulb, Cpu, Rocket, Handshake, BookOpen } from 'lucide-react';
+import { Lightbulb, Cpu, Rocket, Handshake, BookOpen } from 'lucide-react';
 import { SectionHeading } from '../editorial/SectionHeading';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
 
@@ -139,9 +139,6 @@ export const AboutFieldsSection: React.FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
 
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                  <span className="h-7 w-7 rounded-lg bg-white/95 text-[#075985] flex items-center justify-center">
-                    <Icon className="h-4 w-4" />
-                  </span>
                   <span className="h-6 w-6 rounded-md bg-slate-950/70 text-[#38BDF8] font-mono text-xs font-bold flex items-center justify-center">
                     {field.num}
                   </span>
@@ -152,7 +149,6 @@ export const AboutFieldsSection: React.FC = () => {
                 <h3 className="text-lg font-extrabold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
                   {field.title}
                 </h3>
-                <ArrowUpRight className="h-4 w-4 text-slate-300 group-hover:text-[#0284C7] shrink-0 transition" />
               </div>
             </button>
           );

@@ -1,6 +1,5 @@
 // BK-IC Digital Hub — Partner Logo Card Component (1Hub-Inspired Clean Logo Tile)
 import React, { useState } from 'react';
-import { ExternalLink } from 'lucide-react';
 import type { PartnerItem } from '../../data/homeData';
 
 interface PartnerLogoCardProps {
@@ -12,14 +11,6 @@ export const PartnerLogoCard: React.FC<PartnerLogoCardProps> = ({ partner }) => 
 
   const CardContent = (
     <div className="h-full w-full rounded-2xl border border-slate-200/90 bg-white p-5 flex flex-col items-center justify-center text-center hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all duration-200 group relative">
-      {partner.websiteUrl && (
-        <span
-          className="absolute top-3 right-3 text-slate-300 group-hover:text-[#0284C7] transition-colors"
-          aria-hidden="true"
-        >
-          <ExternalLink className="w-3.5 h-3.5" />
-        </span>
-      )}
 
       <div className="h-14 w-full flex items-center justify-center overflow-hidden">
         {!imageError ? (

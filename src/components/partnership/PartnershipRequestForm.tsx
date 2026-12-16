@@ -1,25 +1,7 @@
 // BK-IC Digital Hub — Dedicated Companion Project Application Form
 // 3-Step Guided Stepper for Student Innovation Projects & Research Teams
 import React, { useState } from 'react';
-import { 
-  Rocket, 
-  User, 
-  Mail, 
-  Phone, 
-  GraduationCap, 
-  FileText, 
-  Link as LinkIcon, 
-  ArrowRight, 
-  ArrowLeft, 
-  CheckCircle2, 
-  AlertCircle, 
-  Loader2,
-  RefreshCw,
-  Cpu,
-  Layers,
-  Sparkles,
-  HelpCircle
-} from 'lucide-react';
+import { Phone, Loader2 } from 'lucide-react';
 import { COMPANION_FIELDS } from '../../data/partnershipData';
 import { api } from '../../services/api';
 
@@ -199,7 +181,6 @@ export const PartnershipRequestForm: React.FC = () => {
         {/* Section Header */}
         <div className="text-center space-y-4">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sm font-semibold text-[#0284C7]">
-            <Rocket className="h-3.5 w-3.5" />
             <span>ĐƠN ĐĂNG KÝ ONLINE</span>
           </div>
 
@@ -215,9 +196,6 @@ export const PartnershipRequestForm: React.FC = () => {
         {/* Success Card */}
         {submitted ? (
           <div className="p-8 sm:p-12 rounded-3xl bg-white border border-emerald-200 shadow-xl text-center space-y-6 animate-in fade-in zoom-in-95 duration-300">
-            <div className="h-16 w-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto shadow-inner">
-              <CheckCircle2 className="h-8 w-8" />
-            </div>
 
             <div className="space-y-2 max-w-lg mx-auto">
               <h3 className="text-2xl sm:text-3xl font-black text-[#075985]">
@@ -240,7 +218,6 @@ export const PartnershipRequestForm: React.FC = () => {
               onClick={handleReset}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-sm sm:text-base font-bold shadow-md transition cursor-pointer"
             >
-              <RefreshCw className="h-4 w-4" />
               <span>Gửi thêm một dự án khác</span>
             </button>
           </div>
@@ -262,7 +239,7 @@ export const PartnershipRequestForm: React.FC = () => {
                       ? 'bg-emerald-500 text-white'
                       : 'bg-slate-200 text-slate-500'
                   }`}>
-                    {step > s.num ? <CheckCircle2 className="h-4 w-4" /> : s.num}
+                    {s.num}
                   </div>
                   <span className={`text-sm font-bold hidden sm:inline ${
                     step === s.num ? 'text-[#0284C7]' : 'text-slate-500'
@@ -292,7 +269,6 @@ export const PartnershipRequestForm: React.FC = () => {
               {/* Error Alert */}
               {submissionError && (
                 <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm sm:text-base flex items-start gap-2.5">
-                  <AlertCircle className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
                   <div>
                     <span className="font-bold">Không thể nộp hồ sơ: </span>
                     <span>{submissionError}</span>
@@ -305,7 +281,6 @@ export const PartnershipRequestForm: React.FC = () => {
                 <div className="space-y-5 animate-in fade-in duration-200">
                   <div className="border-b border-slate-100 pb-3">
                     <h3 className="text-lg font-bold text-[#075985] flex items-center gap-2">
-                      <User className="h-4 w-4 text-[#0284C7]" />
                       <span>Bước 1: Thông tin Dự án &amp; Người đại diện</span>
                     </h3>
                     <p className="text-sm text-slate-500 mt-1">
@@ -426,7 +401,6 @@ export const PartnershipRequestForm: React.FC = () => {
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-sm sm:text-base font-bold shadow-md transition cursor-pointer"
                     >
                       <span>Tiếp tục Bước 2</span>
-                      <ArrowRight className="h-4 w-4" />
                     </button>
                   </div>
                 </div>
@@ -437,7 +411,6 @@ export const PartnershipRequestForm: React.FC = () => {
                 <div className="space-y-5 animate-in fade-in duration-200">
                   <div className="border-b border-slate-100 pb-3">
                     <h3 className="text-lg font-bold text-[#075985] flex items-center gap-2">
-                      <Cpu className="h-4 w-4 text-[#0284C7]" />
                       <span>Bước 2: Chi tiết Ý tưởng &amp; Nhu cầu Hỗ trợ</span>
                     </h3>
                     <p className="text-sm text-slate-500 mt-1">
@@ -537,9 +510,6 @@ export const PartnershipRequestForm: React.FC = () => {
                         Liên kết Slide Deck / Tài liệu / Video Demo (Không bắt buộc)
                       </label>
                       <div className="relative">
-                        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                          <LinkIcon className="h-4 w-4" />
-                        </div>
                         <input
                           type="url"
                           name="attachmentUrl"
@@ -563,7 +533,6 @@ export const PartnershipRequestForm: React.FC = () => {
                       onClick={handleBack}
                       className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm sm:text-base font-bold transition cursor-pointer"
                     >
-                      <ArrowLeft className="h-4 w-4" />
                       <span>Quay lại</span>
                     </button>
 
@@ -573,7 +542,6 @@ export const PartnershipRequestForm: React.FC = () => {
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-sm sm:text-base font-bold shadow-md transition cursor-pointer"
                     >
                       <span>Xem lại &amp; Xác nhận</span>
-                      <ArrowRight className="h-4 w-4" />
                     </button>
                   </div>
                 </div>
@@ -584,7 +552,6 @@ export const PartnershipRequestForm: React.FC = () => {
                 <div className="space-y-5 animate-in fade-in duration-200">
                   <div className="border-b border-slate-100 pb-3">
                     <h3 className="text-lg font-bold text-[#075985] flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                       <span>Bước 3: Xem lại Hồ sơ &amp; Xác nhận Nộp</span>
                     </h3>
                     <p className="text-sm text-slate-500 mt-1">
@@ -652,7 +619,6 @@ export const PartnershipRequestForm: React.FC = () => {
                   </div>
 
                   <div className="p-4 rounded-xl bg-sky-50 border border-sky-100 text-sm text-slate-600 flex items-start gap-2.5">
-                    <HelpCircle className="h-4 w-4 text-[#0284C7] shrink-0 mt-0.5" />
                     <span>
                       Hồ sơ đăng ký của bạn là 100% miễn phí. Toàn bộ bản quyền ý tưởng thuộc về bạn và nhóm tác giả.
                     </span>
@@ -665,7 +631,6 @@ export const PartnershipRequestForm: React.FC = () => {
                       disabled={submitting}
                       className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm sm:text-base font-bold transition cursor-pointer disabled:opacity-50"
                     >
-                      <ArrowLeft className="h-4 w-4" />
                       <span>Quay lại sửa</span>
                     </button>
 
@@ -681,7 +646,6 @@ export const PartnershipRequestForm: React.FC = () => {
                         </>
                       ) : (
                         <>
-                          <Rocket className="h-4 w-4" />
                           <span>Nộp Hồ Sơ Dự Án Ngay</span>
                         </>
                       )}

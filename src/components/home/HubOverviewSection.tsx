@@ -2,7 +2,6 @@
 // Left: 4 monumental typographic chapters with scroll/click activation | Right: Sticky morphing visual stage
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
 
 const NARRATIVE_DOMAINS = [
@@ -158,7 +157,6 @@ export const HubOverviewSection: React.FC = () => {
                         className="pt-1.5 inline-flex items-center gap-1.5 text-base font-semibold text-[#0284C7]"
                       >
                         <span>Xem chi tiết</span>
-                        <ArrowUpRight className="h-4 w-4" />
                       </motion.div>
                     )}
                   </div>
@@ -206,9 +204,6 @@ export const HubOverviewSection: React.FC = () => {
                   {activeDomain.title}
                 </div>
               </div>
-              <span className="h-11 w-11 rounded-full bg-white text-[#075985] flex items-center justify-center shadow-md group-hover:scale-110 transition shrink-0">
-                <ArrowUpRight className="h-5 w-5" />
-              </span>
             </div>
           </div>
         </div>

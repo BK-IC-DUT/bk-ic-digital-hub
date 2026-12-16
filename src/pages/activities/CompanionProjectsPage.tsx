@@ -5,7 +5,7 @@ import { PageHeroBanner } from '../../components/layout/PageHeroBanner';
 import { PageContentCanvas } from '../../components/layout/PageContentCanvas';
 import { ScrollReveal } from '../../components/effects/ScrollReveal';
 import { CTASection } from '../../components/editorial/CTASection';
-import { Rocket, Layers, Users, ArrowRight, Inbox, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 
 export interface ProjectItem {
   slug: string;
@@ -113,13 +113,12 @@ export const CompanionProjectsPage: React.FC = () => {
             </div>
 
             <div className="relative max-w-xs w-full">
-              <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
               <input
                 type="text"
                 placeholder="Tìm dự án theo tên, lĩnh vực..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0284C7]"
+                className="w-full pl-4 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0284C7]"
               />
             </div>
           </div>
@@ -176,7 +175,6 @@ export const CompanionProjectsPage: React.FC = () => {
                       className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0284C7] hover:text-[#075985] transition group-hover:translate-x-1"
                     >
                       <span>Xem thông tin dự án</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
                 </div>
@@ -186,9 +184,6 @@ export const CompanionProjectsPage: React.FC = () => {
         ) : (
           /* Empty State */
           <div className="rounded-3xl border border-dashed border-slate-300 bg-[#F8FAFC] p-12 text-center space-y-4">
-            <div className="h-12 w-12 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center">
-              <Inbox className="h-6 w-6" />
-            </div>
             <div className="space-y-1">
               <h4 className="text-lg font-bold text-[#10182D]">Chưa có dự án nào trong mục này</h4>
               <p className="text-sm sm:text-base text-[#5E6573] max-w-md mx-auto">

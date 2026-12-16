@@ -1,6 +1,5 @@
 // BK-IC About Page — Section 02: Minimalist Milestone Timeline (Title-Only + Click-to-Open Modal)
 import React, { useState } from 'react';
-import { Sparkles, Users, ZoomIn, ArrowUpRight } from 'lucide-react';
 import { SectionHeading } from '../editorial/SectionHeading';
 import { ImageLightboxModal } from '../common/ImageLightboxModal';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
@@ -61,7 +60,6 @@ export const AboutStorySection: React.FC = () => {
                       {item.title}
                     </h3>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-slate-300 group-hover:text-[#0284C7] shrink-0 transition" />
                 </button>
               </div>
             ))}
@@ -84,12 +82,10 @@ export const AboutStorySection: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-[#050C1F]/80 via-transparent to-transparent pointer-events-none" />
 
               <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#050C1F]/75 backdrop-blur-md text-white text-xs font-mono font-bold border border-white/15">
-                <Sparkles className="h-3 w-3 text-[#38BDF8]" />
                 <span>BK-IC DUT • GEN 1</span>
               </div>
 
               <div className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-900/70 backdrop-blur-md text-white text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity border border-white/15">
-                <ZoomIn className="h-3 w-3" />
                 <span>Phóng to</span>
               </div>
 
@@ -102,7 +98,6 @@ export const AboutStorySection: React.FC = () => {
 
             <div className="px-2 pt-2.5 pb-1 flex items-center justify-between text-sm text-slate-500">
               <div className="flex items-center gap-1.5 font-medium">
-                <Users className="h-3.5 w-3.5 text-[#0284C7]" />
                 <span>Nhiệm kỳ 2025 – 2026</span>
               </div>
               <span className="text-xs font-mono text-slate-400">DUT • ĐHĐN</span>

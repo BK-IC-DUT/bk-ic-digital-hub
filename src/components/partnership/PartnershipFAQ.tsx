@@ -1,6 +1,6 @@
 // BK-IC Digital Hub — Companion Project FAQs (Accessible Accordion)
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { COMPANION_FAQS } from '../../data/partnershipData';
 
 export const PartnershipFAQ: React.FC = () => {
@@ -16,7 +16,6 @@ export const PartnershipFAQ: React.FC = () => {
         {/* Section Header */}
         <div className="text-center space-y-4">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sm font-semibold text-[#0284C7]">
-            <HelpCircle className="h-3.5 w-3.5" />
             <span>GIẢI ĐÁP CHO SINH VIÊN</span>
           </div>
 

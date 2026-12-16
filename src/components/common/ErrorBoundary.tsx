@@ -1,5 +1,4 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
-import { AlertTriangle, RefreshCw, Home, ShieldAlert } from 'lucide-react';
 
 interface Props {
   children: ReactNode;
@@ -41,15 +40,9 @@ export class ErrorBoundary extends Component<Props, State> {
         <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-4 text-white">
           <div className="max-w-lg w-full bg-slate-900 border border-red-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 text-center">
             
-            <div className="flex justify-center">
-              <div className="h-14 w-14 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400">
-                <AlertTriangle className="h-7 w-7" />
-              </div>
-            </div>
 
             <div className="space-y-2">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-sm font-semibold">
-                <ShieldAlert className="h-3.5 w-3.5" />
                 <span>BK-IC Digital Hub Recovery</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
@@ -72,7 +65,6 @@ export class ErrorBoundary extends Component<Props, State> {
                 onClick={this.handleReload}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition shadow-lg shadow-blue-500/20"
               >
-                <RefreshCw className="h-3.5 w-3.5" />
                 <span>Tải lại trang</span>
               </button>
 
@@ -81,7 +73,6 @@ export class ErrorBoundary extends Component<Props, State> {
                 onClick={this.handleGoHome}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition"
               >
-                <Home className="h-3.5 w-3.5" />
                 <span>Về trang chủ</span>
               </button>
             </div>

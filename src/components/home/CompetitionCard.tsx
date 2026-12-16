@@ -1,6 +1,5 @@
 // BK-IC Digital Hub — Minimalist Competition Card (Title-Only Surface + Click-to-Open Detail Modal)
 import React, { useState } from 'react';
-import { Trophy, ArrowUpRight, Clock } from 'lucide-react';
 import type { CompetitionItem } from '../../data/homeData';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
 
@@ -88,7 +87,6 @@ export const CompetitionCard: React.FC<CompetitionCardProps> = ({ item }) => {
             />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center bg-[#F0F8FF] text-slate-400 p-4">
-              <Trophy className="w-8 h-8 text-[#0284C7]/40 mb-1.5" />
               <span className="text-sm font-mono text-slate-500">BK-IC Competition</span>
             </div>
           )}
@@ -118,12 +116,10 @@ export const CompetitionCard: React.FC<CompetitionCardProps> = ({ item }) => {
 
           <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-sm">
             <span className="inline-flex items-center gap-1 font-mono text-[13px] text-slate-400 truncate">
-              <Clock className="w-3.5 h-3.5 shrink-0" />
               <span>{item.startDate}</span>
             </span>
             <span className="inline-flex items-center gap-1 font-bold text-[#0284C7] shrink-0">
               <span>Chi tiết</span>
-              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </span>
           </div>
         </div>

@@ -12,19 +12,6 @@ import {
   SHARK_MENTORS, 
   type SharkSeasonItem 
 } from '../../../data/activitiesData';
-import { 
-  Flame, 
-  Trophy, 
-  TrendingUp, 
-  Users, 
-  ArrowRight, 
-  Sparkles, 
-  Calendar, 
-  ShieldCheck, 
-  Building2, 
-  CheckCircle2, 
-  ExternalLink 
-} from 'lucide-react';
 
 export const BKSharkTab: React.FC = () => {
   const [isInvestorModalOpen, setIsInvestorModalOpen] = useState(false);
@@ -45,7 +32,6 @@ export const BKSharkTab: React.FC = () => {
 
           <div className="relative z-10 max-w-4xl space-y-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-sm font-bold text-sky-200 backdrop-blur-md shadow-xs">
-              <Flame className="h-4 w-4 text-[#38BDF8] animate-pulse" />
               <span>SÂN KHẤU PITCHING & GỌI VỐN ĐỈNH CAO • BK-IC</span>
             </div>
 
@@ -67,7 +53,6 @@ export const BKSharkTab: React.FC = () => {
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#38BDF8] text-white font-bold text-sm hover:opacity-95 transition shadow-lg shadow-sky-500/20"
               >
                 <span>Khám phá Mùa giải 2026</span>
-                <ArrowRight className="h-4 w-4" />
               </Link>
               <button
                 onClick={() => setIsInvestorModalOpen(true)}
@@ -90,9 +75,6 @@ export const BKSharkTab: React.FC = () => {
             <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
               Hành trình Từ Giảng đường đến Vòng Pitching
             </h3>
-            <p className="text-sm text-slate-500">
-              Quy trình 5 bước tuyển chọn và thẩm định chặt chẽ nhằm đảm bảo tính khả thi công nghệ và năng lực đội ngũ.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -168,9 +150,6 @@ export const BKSharkTab: React.FC = () => {
             <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
               Danh mục Các Mùa Sân Khấu BK Shark
             </h3>
-            <p className="text-sm text-slate-500">
-              Khám phá danh sách các đội thi, tổng mức cam kết vốn và dấu ấn của từng mùa giải.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -218,7 +197,6 @@ export const BKSharkTab: React.FC = () => {
                     className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0284C7] hover:underline"
                   >
                     <span>Xem kết quả &amp; Top 7 dự án</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
@@ -259,7 +237,6 @@ export const BKSharkTab: React.FC = () => {
                   className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0284C7] hover:underline"
                 >
                   <span>Đăng ký Đồng hành</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>

@@ -6,20 +6,6 @@ import { extractAcademicYear } from '../utils/academicYear';
 import { PageHeroBanner } from '../components/layout/PageHeroBanner';
 import { PageContentCanvas } from '../components/layout/PageContentCanvas';
 import { ScrollReveal } from '../components/effects/ScrollReveal';
-import { 
-  Sparkles, 
-  Send, 
-  CheckCircle2, 
-  Search, 
-  Clock, 
-  ShieldCheck, 
-  FileText, 
-  User, 
-  GraduationCap, 
-  Layers,
-  ArrowRight,
-  AlertCircle
-} from 'lucide-react';
 
 export const JoinPage: React.FC = () => {
   const { submitApplication, applications, siteSettings } = useApp();
@@ -172,9 +158,6 @@ export const JoinPage: React.FC = () => {
             <div className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-10 shadow-xs hover:border-[#38BDF8]/60 hover:shadow-xl hover:shadow-sky-500/5 transition-all duration-300">
             {!isOpen ? (
               <div className="text-center py-10 space-y-6">
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 text-[#245BFA]">
-                  <Clock className="h-8 w-8" />
-                </div>
                 <div className="space-y-3 max-w-lg mx-auto">
                   <h2 className="text-3xl font-bold text-slate-900">
                     Chưa mở đợt tuyển thành viên mới
@@ -197,16 +180,12 @@ export const JoinPage: React.FC = () => {
                     onClick={() => setActiveTab('track')}
                     className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition"
                   >
-                    <Search className="h-4 w-4" />
                     <span>Tra cứu hồ sơ đã nộp</span>
                   </button>
                 </div>
               </div>
             ) : submittedAppId ? (
               <div className="text-center py-8 space-y-5">
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
-                  <CheckCircle2 className="h-10 w-10" />
-                </div>
                 <div className="space-y-2">
                   <h2 className="text-3xl font-bold text-slate-900">
                     Nộp đơn ứng tuyển thành công!
@@ -259,7 +238,6 @@ export const JoinPage: React.FC = () => {
               <form onSubmit={handleSubmit} className="space-y-8">
                 {/* Notice */}
                 <div className="rounded-xl bg-blue-50 border border-blue-200 p-4 text-sm text-blue-900 leading-relaxed flex items-start gap-2.5">
-                  <ShieldCheck className="h-4 w-4 text-blue-600 shrink-0 mt-0.5" />
                   <div>
                     <strong>Quy trình tuyển dụng minh bạch:</strong> Tất cả sinh viên đang theo học tại Trường ĐH Bách khoa - ĐHĐN đều có cơ hội bình đẳng. Đơn ứng tuyển sẽ được xem xét kỹ lưỡng bởi Ban Chủ nhiệm (BCN) và Ban Thành viên (BTV) trước khi xếp lịch phỏng vấn.
                   </div>
@@ -268,7 +246,6 @@ export const JoinPage: React.FC = () => {
                 {/* Section 1: Personal Info */}
                 <div className="space-y-4">
                   <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
-                    <User className="h-4 w-4 text-blue-600" />
                     <span>1. Thông tin Cá nhân & Học tập</span>
                   </h3>
 
@@ -387,7 +364,6 @@ export const JoinPage: React.FC = () => {
                 {/* Section 2: Track Selection */}
                 <div className="space-y-4">
                   <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
-                    <Layers className="h-4 w-4 text-blue-600" />
                     <span>2. Chọn Ban / Mảng Chuyên môn quan tâm *</span>
                   </h3>
 
@@ -423,7 +399,6 @@ export const JoinPage: React.FC = () => {
                 {/* Section 3: Motivation & Skills */}
                 <div className="space-y-4">
                   <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
-                    <FileText className="h-4 w-4 text-blue-600" />
                     <span>3. Động lực & Năng lực Bản thân</span>
                   </h3>
 
@@ -479,7 +454,6 @@ export const JoinPage: React.FC = () => {
                     className="inline-flex items-center gap-2 rounded-xl bg-[#245BFA] px-7 py-3 text-sm font-semibold text-white shadow-md shadow-blue-500/20 hover:bg-blue-700 transition"
                   >
                     <span>Gửi đơn Ứng tuyển</span>
-                    <Send className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </form>
@@ -514,7 +488,6 @@ export const JoinPage: React.FC = () => {
                 type="submit"
                 className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-5 py-2 text-sm font-semibold text-white hover:bg-slate-800 transition"
               >
-                <Search className="h-3.5 w-3.5" />
                 <span>Tra cứu</span>
               </button>
             </form>

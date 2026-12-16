@@ -2,7 +2,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowRight } from 'lucide-react';
 import { PartnerLogoCard } from './PartnerLogoCard';
 import { HOME_PARTNERS_DATA, type PartnerItem } from '../../data/homeData';
 
@@ -83,7 +82,6 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0F172A] hover:bg-[#0284C7] text-white text-base sm:text-lg font-semibold transition group"
             >
               <span>Tham gia ngay</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
               to="/partnership#request-form"
@@ -115,7 +113,6 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-[#E0F2FE] text-[#075985] text-base sm:text-lg font-semibold transition group"
             >
               <span>Kết nối hợp tác</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
             <a
               href="mailto:bkic.dut@gmail.com"

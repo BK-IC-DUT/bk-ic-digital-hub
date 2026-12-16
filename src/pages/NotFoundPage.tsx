@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import { PageHeroBanner } from '../components/layout/PageHeroBanner';
 import { PageContentCanvas } from '../components/layout/PageContentCanvas';
 import { ScrollReveal } from '../components/effects/ScrollReveal';
-import { ArrowLeft, Home, Compass, ArrowRight } from 'lucide-react';
 import { PrimaryButton, SecondaryButton } from '../components/editorial/Buttons';
 
 export const NotFoundPage: React.FC = () => {
@@ -32,10 +31,10 @@ export const NotFoundPage: React.FC = () => {
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-              <PrimaryButton to="/" icon={<Home className="h-4 w-4" />}>
+              <PrimaryButton to="/">
                 Về Trang chủ
               </PrimaryButton>
-              <SecondaryButton to="/activities" icon={<Compass className="h-4 w-4" />}>
+              <SecondaryButton to="/activities">
                 Khám phá Hoạt động
               </SecondaryButton>
             </div>

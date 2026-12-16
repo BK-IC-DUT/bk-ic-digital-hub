@@ -5,20 +5,6 @@ import { PageHeroBanner } from '../../components/layout/PageHeroBanner';
 import { PageContentCanvas } from '../../components/layout/PageContentCanvas';
 import { ScrollReveal } from '../../components/effects/ScrollReveal';
 import { sampleProjects } from './CompanionProjectsPage';
-import { 
-  Rocket, 
-  Layers, 
-  Users, 
-  MapPin, 
-  CheckCircle2, 
-  ArrowLeft, 
-  FileText,
-  Target,
-  Cpu,
-  GraduationCap,
-  Building2,
-  ExternalLink
-} from 'lucide-react';
 
 export const CompanionProjectDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -55,7 +41,6 @@ export const CompanionProjectDetailPage: React.FC = () => {
             to="/activities/companion-projects"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/20 transition backdrop-blur-md"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
             <span>Quay lại danh mục Dự án</span>
           </Link>
         }
@@ -67,9 +52,6 @@ export const CompanionProjectDetailPage: React.FC = () => {
         <ScrollReveal direction="up" distance={20} duration={0.6}>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-6 rounded-3xl border border-slate-200/80 bg-white shadow-xs">
             <div className="flex items-start gap-3">
-              <div className="p-2.5 rounded-2xl bg-sky-50 text-[#0284C7] shrink-0 border border-sky-100">
-                <Rocket className="h-5 w-5" />
-              </div>
               <div className="text-sm space-y-0.5">
                 <div className="text-slate-400 font-medium">Giai đoạn phát triển</div>
                 <div className="font-bold text-[#075985] text-base">{project.stage}</div>
@@ -78,9 +60,6 @@ export const CompanionProjectDetailPage: React.FC = () => {
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="p-2.5 rounded-2xl bg-sky-50 text-[#0284C7] shrink-0 border border-sky-100">
-                <Users className="h-5 w-5" />
-              </div>
               <div className="text-sm space-y-0.5">
                 <div className="text-slate-400 font-medium">Đội ngũ thực hiện</div>
                 <div className="font-bold text-[#10182D] text-base">{project.leadName}</div>
@@ -89,9 +68,6 @@ export const CompanionProjectDetailPage: React.FC = () => {
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="p-2.5 rounded-2xl bg-sky-50 text-[#0284C7] shrink-0 border border-sky-100">
-                <Target className="h-5 w-5" />
-              </div>
               <div className="text-sm space-y-0.5">
                 <div className="text-slate-400 font-medium">Trạng thái bảo trợ</div>
                 <div className="font-bold text-emerald-600 text-base">Ươm tạo chính thức</div>
@@ -114,14 +90,12 @@ export const CompanionProjectDetailPage: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                 <div className="p-5 rounded-3xl border border-slate-200/80 bg-white shadow-xs space-y-1.5">
                   <div className="font-bold text-[#10182D] flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#0284C7]" />
                     <span>Xử lý thời gian thực</span>
                   </div>
                   <p className="text-sm text-slate-500 leading-relaxed">Thu thập và phân tích dữ liệu với độ trễ thấp dưới 100ms.</p>
                 </div>
                 <div className="p-5 rounded-3xl border border-slate-200/80 bg-white shadow-xs space-y-1.5">
                   <div className="font-bold text-[#10182D] flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-[#0284C7]" />
                     <span>Kiến trúc mở rộng</span>
                   </div>
                   <p className="text-sm text-slate-500 leading-relaxed">Dễ dàng tích hợp với các hệ thống quản trị hiện hữu tại khuôn viên trường.</p>
@@ -162,7 +136,6 @@ export const CompanionProjectDetailPage: React.FC = () => {
             to="/activities/companion-projects"
             className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-[#0284C7] transition"
           >
-            <ArrowLeft className="h-4 w-4" />
             <span>Tất cả Dự án đồng hành</span>
           </Link>
           <Link

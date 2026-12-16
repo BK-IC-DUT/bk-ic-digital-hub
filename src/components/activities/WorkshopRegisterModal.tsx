@@ -2,7 +2,7 @@
 // Connects to /api/workshops/register with full client validation & error handling
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Sparkles, CheckCircle2, AlertCircle, Loader2, Send } from 'lucide-react';
+import { X, Loader2 } from 'lucide-react';
 import { api } from '../../services/api';
 
 interface WorkshopRegisterModalProps {
@@ -95,9 +95,6 @@ export const WorkshopRegisterModal: React.FC<WorkshopRegisterModalProps> = ({
 
         {success ? (
           <div className="text-center py-6 space-y-4">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 shadow-xs">
-              <CheckCircle2 className="h-9 w-9" />
-            </div>
             <div className="space-y-2">
               <h3 className="text-2xl font-bold text-slate-900">
                 Đăng ký Workshop thành công!
@@ -127,7 +124,6 @@ export const WorkshopRegisterModal: React.FC<WorkshopRegisterModalProps> = ({
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-1">
               <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[13px] font-bold bg-sky-50 text-[#0284C7] border border-sky-100 uppercase tracking-wide">
-                <Sparkles className="h-3 w-3" />
                 <span>Đăng ký tham gia Workshop</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
@@ -140,7 +136,6 @@ export const WorkshopRegisterModal: React.FC<WorkshopRegisterModalProps> = ({
 
             {errorMsg && (
               <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-sm text-rose-700 flex items-start gap-2">
-                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{errorMsg}</span>
               </div>
             )}
@@ -236,7 +231,6 @@ export const WorkshopRegisterModal: React.FC<WorkshopRegisterModalProps> = ({
                   </>
                 ) : (
                   <>
-                    <Send className="h-3.5 w-3.5" />
                     <span>Xác nhận Đăng ký</span>
                   </>
                 )}

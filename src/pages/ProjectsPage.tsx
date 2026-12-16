@@ -4,18 +4,7 @@ import { useApp } from '../context/AppContext';
 import { PageHeroBanner } from '../components/layout/PageHeroBanner';
 import { PageContentCanvas } from '../components/layout/PageContentCanvas';
 import { ScrollReveal } from '../components/effects/ScrollReveal';
-import { 
-  Rocket, 
-  ExternalLink, 
-  Github, 
-  Layers, 
-  Code2, 
-  Users, 
-  ShieldCheck, 
-  Filter,
-  Search,
-  Sparkles
-} from 'lucide-react';
+import { Filter, Search } from 'lucide-react';
 
 export const ProjectsPage: React.FC = () => {
   const { projects } = useApp();
@@ -67,13 +56,12 @@ export const ProjectsPage: React.FC = () => {
 
             {/* Search */}
             <div className="relative min-w-[240px]">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
               <input
                 type="text"
                 placeholder="Tìm theo công nghệ, tên đề tài..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#0284C7] focus:outline-none"
+                className="w-full pl-4 pr-3 py-2 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#0284C7] focus:outline-none"
               />
             </div>
           </div>
@@ -145,7 +133,6 @@ export const ProjectsPage: React.FC = () => {
 
                     <div className="pt-2 flex items-center justify-between text-sm text-slate-400">
                       <span className="flex items-center gap-1 text-emerald-600 font-medium">
-                        <ShieldCheck className="h-3.5 w-3.5" />
                         <span>Dự án được cố vấn bởi DUT</span>
                       </span>
                     </div>
@@ -171,7 +158,6 @@ export const ProjectsPage: React.FC = () => {
               href="/join"
               className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-white via-slate-100 to-sky-50 text-[#075985] text-sm sm:text-base font-bold hover:from-[#38BDF8] hover:to-[#0284C7] hover:text-white transition-all duration-300 shadow-xl shadow-sky-500/10 group"
             >
-              <Sparkles className="h-4 w-4 text-[#38BDF8] group-hover:text-white transition-colors" />
               <span>Nộp đơn gia nhập BK-IC</span>
             </a>
           </div>

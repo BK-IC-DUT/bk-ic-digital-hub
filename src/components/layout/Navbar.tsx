@@ -5,15 +5,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import { Logo } from '../brand/Logo';
 import { getUnitShortName } from '../../utils/unitDisplay';
-import {
-  Menu,
-  X,
-  User as UserIcon,
-  ShieldCheck,
-  LogIn,
-  ChevronDown,
-  ArrowRight
-} from 'lucide-react';
+import { Menu, X, User as UserIcon, LogIn, ChevronDown } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -280,7 +272,6 @@ export const Navbar: React.FC = () => {
                         to="/admin"
                         className="inline-flex items-center gap-1.5 rounded-xl bg-[#0284C7] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#075985]"
                       >
-                        <ShieldCheck className="h-4 w-4" />
                         <span>Quản trị</span>
                       </Link>
                     ) : (
@@ -288,7 +279,6 @@ export const Navbar: React.FC = () => {
                         to="/portal"
                         className="inline-flex items-center gap-1.5 rounded-xl bg-[#0284C7] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#075985]"
                       >
-                        <UserIcon className="h-4 w-4" />
                         <span>Portal</span>
                       </Link>
                     )}
@@ -314,7 +304,6 @@ export const Navbar: React.FC = () => {
                       className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#38BDF8] hover:from-[#075985] hover:to-[#0284C7] px-5 py-2.5 text-base font-bold text-white shadow-sm shadow-sky-500/20 transition-all group"
                     >
                       <span>Tham gia</span>
-                      <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
                     </Link>
                   </>
                 )}

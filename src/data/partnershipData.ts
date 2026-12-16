@@ -251,31 +251,31 @@ export const COMPANION_FIELDS: CompanionFieldItem[] = [
   {
     id: 'field-ai-software',
     name: 'Trí tuệ Nhân tạo & Phần mềm Số',
-    description: 'Các giải pháp ứng dụng AI, Computer Vision, xử lý ngôn ngữ tự nhiên, ứng dụng Web/App thông minh phục vụ người dùng.',
+    description: 'AI, Computer Vision, xử lý ngôn ngữ tự nhiên, ứng dụng Web/App thông minh.',
     icon: BrainCircuit
   },
   {
     id: 'field-iot-robotics',
     name: 'IoT & Tự động hóa – Robotics',
-    description: 'Hệ thống nhúng, thiết bị phần cứng thông minh, giải pháp Smart Home/Smart Agriculture, robot và hệ thống giám sát tự động.',
+    description: 'Hệ thống nhúng, thiết bị thông minh, Smart Home, Smart Agriculture, robot.',
     icon: Bot
   },
   {
     id: 'field-greentech',
     name: 'Công nghệ Xanh & Năng lượng',
-    description: 'Các sáng kiến tiết kiệm năng lượng, pin/nguồn sạch, xử lý môi trường, vật liệu thân thiện và kinh tế tuần hoàn.',
+    description: 'Tiết kiệm năng lượng, nguồn sạch, xử lý môi trường, kinh tế tuần hoàn.',
     icon: Leaf
   },
   {
     id: 'field-digital-transform',
     name: 'Chuyển đổi số & Cải cách Hành chính',
-    description: 'Các nền tảng số hóa quy trình, tiện ích công dân số, giải pháp cho thanh niên và chính quyền số tại địa phương.',
+    description: 'Số hóa quy trình, tiện ích công dân số, chính quyền số tại địa phương.',
     icon: Zap
   },
   {
     id: 'field-steam-edtech',
     name: 'Giáo dục STEAM & Đời sống Xã hội',
-    description: 'Bộ học cụ STEAM, phần mềm hỗ trợ học tập, giải pháp y tế cộng đồng và các sáng kiến có tác động xã hội tích cực.',
+    description: 'Học cụ STEAM, phần mềm học tập, y tế cộng đồng, sáng kiến xã hội.',
     icon: Boxes
   }
 ];
@@ -287,25 +287,25 @@ export const COMPANION_PROCESS_STEPS: CompanionStepItem[] = [
   {
     step: 1,
     title: 'Nộp Hồ sơ Đề xuất Trực tuyến',
-    description: 'Đại diện nhóm dự án điền thông tin và đính kèm mô tả ý tưởng hoặc slide giới thiệu qua biểu mẫu trên website.',
+    description: 'Điền biểu mẫu trên website, kèm mô tả ý tưởng hoặc slide giới thiệu.',
     detail: 'Hệ thống tự động ghi nhận, cấp mã tham chiếu hồ sơ và gửi email xác nhận ngay lập tức đến trưởng nhóm.'
   },
   {
     step: 2,
     title: 'Ban Chuyên môn Thẩm định Sơ bộ',
-    description: 'Ban Chủ nhiệm và Ban Chuyên môn BK-IC xem xét tính khả thi, bài toán giải quyết và tiềm năng phát triển của đề tài.',
+    description: 'BK-IC xem xét tính khả thi và tiềm năng của đề tài.',
     detail: 'Liên hệ phản hồi nhóm dự án trong vòng vài ngày làm việc để hẹn lịch trao đổi trực tiếp.'
   },
   {
     step: 3,
     title: 'Gặp mặt Trao đổi & Phân công Mentor (Pitch & Match)',
-    description: 'Nhóm dự án trình bày trực tiếp (hoặc online) trước Ban Chuyên môn để làm rõ nhu cầu hỗ trợ và mục tiêu giai đoạn.',
+    description: 'Nhóm trình bày trước Ban Chuyên môn và được phân công mentor.',
     detail: 'Thống nhất kế hoạch đồng hành, phân công mentor hướng dẫn và cấp quyền tiếp cận các tài nguyên hỗ trợ.'
   },
   {
     step: 4,
     title: 'Chính thức Đồng hành & Chinh phục Mục tiêu',
-    description: 'Bắt tay vào quá trình ươm tạo: hoàn thiện mẫu thử, rèn luyện kỹ năng pitching và sẵn sàng tham gia các cuộc thi lớn.',
+    description: 'Hoàn thiện mẫu thử, luyện pitching và tham gia các cuộc thi lớn.',
     detail: 'BK-IC luôn theo sát tiến độ, hỗ trợ tháo gỡ khó khăn và đồng hành cùng nhóm đến khi gặt hái kết quả.'
   }
 ];

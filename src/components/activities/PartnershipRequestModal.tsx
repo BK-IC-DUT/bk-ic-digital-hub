@@ -2,7 +2,7 @@
 // Connects to /api/partnerships/request for student project incubation, mentorship and team building
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Rocket, CheckCircle2, AlertCircle, Loader2, Send } from 'lucide-react';
+import { X, Loader2 } from 'lucide-react';
 import { api } from '../../services/api';
 
 interface PartnershipRequestModalProps {
@@ -140,9 +140,6 @@ export const PartnershipRequestModal: React.FC<PartnershipRequestModalProps> = (
 
         {success ? (
           <div className="text-center py-6 space-y-4">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 shadow-xs">
-              <CheckCircle2 className="h-9 w-9" />
-            </div>
             <div className="space-y-2">
               <h3 className="text-2xl font-bold text-slate-900">
                 Gửi Hồ sơ Dự án Sinh viên thành công!
@@ -172,7 +169,6 @@ export const PartnershipRequestModal: React.FC<PartnershipRequestModalProps> = (
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-1">
               <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[13px] font-bold bg-sky-50 text-[#0284C7] border border-sky-100 uppercase tracking-wide">
-                <Rocket className="h-3 w-3" />
                 <span>{headerInfo.badge}</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
@@ -185,7 +181,6 @@ export const PartnershipRequestModal: React.FC<PartnershipRequestModalProps> = (
 
             {errorMsg && (
               <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-sm text-rose-700 flex items-start gap-2">
-                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{errorMsg}</span>
               </div>
             )}
@@ -313,7 +308,6 @@ export const PartnershipRequestModal: React.FC<PartnershipRequestModalProps> = (
                   </>
                 ) : (
                   <>
-                    <Send className="h-3.5 w-3.5" />
                     <span>Gửi Đăng ký Dự án</span>
                   </>
                 )}

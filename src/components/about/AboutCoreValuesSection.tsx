@@ -1,7 +1,7 @@
 // BK-IC About Page — Section 05: Minimalist Core Values (Title-Only + Click-to-Open Modal)
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, GraduationCap, Rocket, Users, TrendingUp, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { Sparkles, GraduationCap, Rocket, Users, TrendingUp } from 'lucide-react';
 import { SectionHeading } from '../editorial/SectionHeading';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
 
@@ -93,9 +93,6 @@ export const AboutCoreValuesSection: React.FC = () => {
               className={`group text-left rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all duration-200 flex flex-col justify-between space-y-5 cursor-pointer ${item.colSpanClass}`}
             >
               <div className="flex items-center justify-between">
-                <div className="h-10 w-10 rounded-xl bg-[#F0F8FF] border border-[#BAE6FD] text-[#075985] flex items-center justify-center group-hover:bg-[#0284C7] group-hover:text-white group-hover:border-[#0284C7] transition-colors">
-                  <Icon className="h-5 w-5" />
-                </div>
                 <span className="text-sm font-mono font-bold text-[#0284C7]">{item.num}</span>
               </div>
 
@@ -103,7 +100,6 @@ export const AboutCoreValuesSection: React.FC = () => {
                 <h3 className="text-lg sm:text-xl font-extrabold tracking-tight text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
                   {item.title}
                 </h3>
-                <ArrowUpRight className="h-4 w-4 text-slate-300 group-hover:text-[#0284C7] shrink-0 transition" />
               </div>
             </button>
           );
@@ -125,7 +121,6 @@ export const AboutCoreValuesSection: React.FC = () => {
           className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#075985] hover:bg-[#0284C7] text-white text-sm sm:text-base font-bold transition"
         >
           <span>Cổng tuyển thành viên</span>
-          <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
 

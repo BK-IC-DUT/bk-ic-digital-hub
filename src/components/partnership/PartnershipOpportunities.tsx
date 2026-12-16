@@ -1,19 +1,6 @@
 // BK-IC Digital Hub — Minimalist 7 Partnership Models, 4 Criteria & 5 Tech Fields (Title-Only + Modal)
 import React, { useState } from 'react';
-import {
-  Target,
-  Cpu,
-  Sparkles,
-  Handshake,
-  Banknote,
-  Package,
-  UserCheck,
-  Briefcase,
-  Rocket,
-  Megaphone,
-  GraduationCap,
-  ArrowUpRight
-} from 'lucide-react';
+import { Banknote, Package, UserCheck, Briefcase, Rocket, Megaphone, GraduationCap } from 'lucide-react';
 import { COMPANION_CRITERIA, COMPANION_FIELDS } from '../../data/partnershipData';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
 
@@ -88,7 +75,6 @@ export const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> =
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200/90">
             <div className="space-y-2">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#BAE6FD] text-[13px] font-mono font-bold uppercase tracking-[0.14em] text-[#075985]">
-                <Handshake className="h-3.5 w-3.5 text-[#0284C7]" />
                 <span>HÌNH THỨC HỢP TÁC</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-black text-[#0F172A] tracking-tight">
@@ -103,7 +89,6 @@ export const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> =
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#075985] hover:bg-[#0284C7] text-white text-sm font-bold transition shrink-0 cursor-pointer"
               >
                 <span>Gửi đề xuất</span>
-                <ArrowUpRight className="h-4 w-4" />
               </button>
             )}
           </div>
@@ -128,9 +113,6 @@ export const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> =
                   className="group text-left rounded-2xl bg-white border border-slate-200/90 p-5 hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all flex flex-col justify-between space-y-4 cursor-pointer"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="h-9 w-9 rounded-xl bg-[#F0F8FF] border border-[#BAE6FD] text-[#075985] flex items-center justify-center group-hover:bg-[#0284C7] group-hover:text-white group-hover:border-[#0284C7] transition-colors">
-                      <Icon className="h-4 w-4" />
-                    </div>
                     <span className="text-[13px] font-mono font-bold text-[#0284C7]">{model.num}</span>
                   </div>
 
@@ -138,7 +120,6 @@ export const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> =
                     <h3 className="text-base sm:text-lg font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
                       {model.title}
                     </h3>
-                    <ArrowUpRight className="h-4 w-4 text-slate-300 group-hover:text-[#0284C7] shrink-0 transition" />
                   </div>
                 </button>
               );
@@ -156,7 +137,6 @@ export const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> =
                 <h3 className="text-base sm:text-lg font-black leading-snug">
                   Kết nối theo nhu cầu đơn vị
                 </h3>
-                <ArrowUpRight className="h-4 w-4 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </div>
             </button>
           </div>
@@ -166,7 +146,6 @@ export const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> =
         <div className="space-y-6">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#BAE6FD] text-[13px] font-mono font-bold uppercase tracking-[0.14em] text-[#075985]">
-              <Target className="h-3.5 w-3.5 text-[#0284C7]" />
               <span>TIÊU CHÍ TIẾP NHẬN</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-black text-[#0F172A] tracking-tight">
@@ -198,16 +177,12 @@ export const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> =
                     <span className="text-xs font-mono font-bold tracking-wider text-[#075985] bg-[#F0F8FF] border border-[#BAE6FD] px-2 py-0.5 rounded uppercase">
                       {criterion.tag}
                     </span>
-                    <div className="h-8 w-8 rounded-lg bg-[#F0F8FF] text-[#0284C7] flex items-center justify-center">
-                      <Icon className="h-4 w-4" />
-                    </div>
                   </div>
 
                   <div className="flex items-end justify-between gap-2">
                     <h3 className="text-base sm:text-lg font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
                       {criterion.title}
                     </h3>
-                    <ArrowUpRight className="h-4 w-4 text-slate-300 group-hover:text-[#0284C7] shrink-0 transition" />
                   </div>
                 </button>
               );
@@ -219,7 +194,6 @@ export const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> =
         <div className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200/90 space-y-5">
           <div className="flex items-center justify-between gap-2">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F0F8FF] text-[13px] font-mono font-bold uppercase tracking-[0.14em] text-[#075985] border border-[#BAE6FD]">
-              <Cpu className="h-3.5 w-3.5 text-[#0284C7]" />
               <span>5 LĨNH VỰC CÔNG NGHỆ ƯU TIÊN</span>
             </div>
           </div>
@@ -244,14 +218,10 @@ export const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> =
                   className="group text-left p-4 rounded-xl bg-[#F0F8FF]/40 border border-slate-200/80 hover:border-[#0284C7] hover:bg-white transition flex items-center justify-between gap-3 cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="h-8 w-8 rounded-lg bg-[#E0F2FE] text-[#075985] flex items-center justify-center shrink-0">
-                      <Icon className="h-4 w-4" />
-                    </div>
                     <h4 className="text-base font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors truncate">
                       {field.name}
                     </h4>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-slate-300 group-hover:text-[#0284C7] shrink-0 transition" />
                 </button>
               );
             })}
@@ -271,10 +241,8 @@ export const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> =
               className="group text-left p-4 rounded-xl bg-[#F0F8FF]/60 border border-dashed border-[#7DD3FC] hover:border-[#0284C7] transition flex items-center justify-between gap-3 cursor-pointer"
             >
               <div className="flex items-center gap-2.5">
-                <Sparkles className="h-4.5 w-4.5 text-[#0284C7] shrink-0" />
                 <h4 className="text-base font-bold text-[#075985]">Lĩnh vực Đột phá Khác</h4>
               </div>
-              <ArrowUpRight className="h-4 w-4 text-[#0284C7] shrink-0" />
             </button>
           </div>
         </div>
