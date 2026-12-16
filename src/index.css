@@ -21,6 +21,15 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Desktop: scale the whole UI with the window so every screen shows the same layout as the
+     1536px-wide reference (1920×1080 at 125% Windows scale), where 1rem = 16px.
+     Phones and tablets keep the normal 16px base. */
+  @media (min-width: 1024px) {
+    html {
+      font-size: clamp(14px, calc(100vw / 96), 28px);
+    }
+  }
+
   body {
     min-height: 100vh;
     overflow-x: clip;
