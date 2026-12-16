@@ -11,3 +11,6 @@ data/backups/
 *service-account*.json
 *serviceAccount*.json
 firebase-adminsdk*.json
+
+# Local backups of original (un-optimized) avatars — keep out of git and Docker images
+.originals_imageAVT/

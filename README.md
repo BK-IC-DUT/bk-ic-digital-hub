@@ -29,7 +29,9 @@ src/
 │   │   ├── Footer.tsx             # Chân trang với minh chứng đại học DUT
 │   │   └── PublicLayout.tsx       # Bố cục trang công khai
 │   ├── home/
-│   │   └── HeroCanvas.tsx         # Canvas tương tác mạng lưới kết nối các ý tưởng
+│   │   └── *Section.tsx           # Các khối nội dung của trang chủ (News, Competition, Partners…)
+│   ├── effects/
+│   │   └── *.tsx                  # Hiệu ứng nền: canvas hạt, lưới kỹ thuật, dải sáng, con trỏ
 │   ├── qr/
 │   │   ├── DynamicQRProjector.tsx # Màn hình trình chiếu máy chiếu xoay vòng mã QR
 │   │   └── QRScannerModal.tsx     # Hộp thoại quét QR & xác thực thời gian thực
@@ -44,12 +46,10 @@ src/
 ├── pages/
 │   ├── HomePage.tsx               # Trang chủ 11 khối nội dung chuẩn Master Prompt
 │   ├── AboutPage.tsx              # Giới thiệu sứ mệnh, tầm nhìn, 5 ban chuyên trách
-│   ├── ActivitiesPage.tsx         # 4 track trải nghiệm & đào tạo
 │   ├── EventsPage.tsx             # Danh mục sự kiện & đăng ký tham dự
 │   ├── ProjectsPage.tsx           # Vườn ươm dự án DeepTech, IoT, AI sinh viên
 │   ├── NewsPage.tsx               # Báo chí & văn bản quy chế xác thực
 │   ├── JoinPage.tsx               # Đơn ứng tuyển trực tuyến & Tra cứu trạng thái hồ sơ
-│   ├── ContactPage.tsx            # Liên hệ trụ sở DUT & đề xuất hợp tác
 │   ├── auth/
 │   │   ├── LoginPage.tsx          # Đăng nhập & nút chọn nhanh vai trò thử nghiệm
 │   │   └── PendingApprovalPage.tsx# Màn hình chờ duyệt dành cho ứng viên mới

@@ -110,8 +110,8 @@ export const Navbar: React.FC = () => {
         <div
           className={`mx-auto pointer-events-auto flex h-16 items-center transition-[width,border-radius,padding,transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none will-change-[width,border-radius,padding] ${
             scrolled
-              ? 'w-[100%] translate-y-0 rounded-[0px] border border-b-[#BAE6FD]/80 border-t-transparent border-x-transparent bg-white/95 backdrop-blur-xl shadow-xs px-5 sm:px-8 lg:px-12'
-              : 'w-[94%] sm:w-[88%] lg:w-[82%] translate-y-2 rounded-2xl border border-[#BAE6FD]/80 bg-white/90 backdrop-blur-xl shadow-md shadow-sky-900/5 px-5 sm:px-7 lg:px-8'
+              ? 'w-[100%] translate-y-0 rounded-[0px] border border-b-[#BAE6FD]/80 border-t-transparent border-x-transparent bg-white/95 lg:backdrop-blur-xl shadow-xs px-5 sm:px-8 lg:px-12'
+              : 'w-[94%] sm:w-[88%] lg:w-[82%] translate-y-2 rounded-2xl border border-[#BAE6FD]/80 bg-white/90 lg:backdrop-blur-xl shadow-md shadow-sky-900/5 px-5 sm:px-7 lg:px-8'
           }`}
         >
           {/* DESKTOP VIEW (>= 1024px) */}

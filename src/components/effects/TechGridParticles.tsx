@@ -34,6 +34,18 @@ const NODES = [
   { top: '82%', left: '16%' }
 ];
 
+// 48px coordinate grid that dissolves toward the edges. Plain CSS gradients instead of an
+// SVG <pattern> + <mask>, which browsers rasterize far more slowly on large surfaces.
+const GRID_LINE = 'rgba(2, 132, 199, 0.4)';
+const GRID_VIGNETTE =
+  'radial-gradient(ellipse 60% 60% at 50% 50%, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 60%, transparent 100%)';
+const GRID_STYLE: React.CSSProperties = {
+  backgroundImage: `linear-gradient(to right, ${GRID_LINE} 0.8px, transparent 0.8px), linear-gradient(to bottom, ${GRID_LINE} 0.8px, transparent 0.8px)`,
+  backgroundSize: '48px 48px',
+  maskImage: GRID_VIGNETTE,
+  WebkitMaskImage: GRID_VIGNETTE
+};
+
 export const TechGridParticles: React.FC<TechGridParticlesProps> = React.memo(({
   className = '',
   showGrid = true,
@@ -51,45 +63,7 @@ export const TechGridParticles: React.FC<TechGridParticlesProps> = React.memo(({
       {/* 1. ULTRA-SUBTLE ENGINEERING TECH GRID PATTERN                         */}
       {/* ===================================================================== */}
       {showGrid && (
-        <div className={`absolute inset-0 w-full h-full ${gridOpacity} transition-opacity`}>
-          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              {/* 48px Coordinate Grid Pattern */}
-              <pattern
-                id="techGridPattern"
-                width="48"
-                height="48"
-                patternUnits="userSpaceOnUse"
-              >
-                <path
-                  d="M 48 0 L 0 0 0 48"
-                  fill="none"
-                  stroke="#0284C7"
-                  strokeWidth="0.8"
-                  strokeOpacity="0.4"
-                />
-              </pattern>
-
-              {/* Radial Vignette Mask so grid gently dissolves at edges */}
-              <radialGradient id="gridMaskGrad" cx="50%" cy="50%" r="60%">
-                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.9" />
-                <stop offset="60%" stopColor="#FFFFFF" stopOpacity="0.4" />
-                <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
-              </radialGradient>
-
-              <mask id="gridVignetteMask">
-                <rect width="100%" height="100%" fill="url(#gridMaskGrad)" />
-              </mask>
-            </defs>
-
-            <rect
-              width="100%"
-              height="100%"
-              fill="url(#techGridPattern)"
-              mask="url(#gridVignetteMask)"
-            />
-          </svg>
-        </div>
+        <div className={`absolute inset-0 w-full h-full ${gridOpacity}`} style={GRID_STYLE} />
       )}
 
       {/* ===================================================================== */}

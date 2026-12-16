@@ -6,7 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
-import { createServer as createViteServer } from 'vite';
+import compression from 'compression';
 
 // Route imports
 import { authRouter } from './server/routes/auth.ts';
@@ -73,6 +73,9 @@ async function startServer() {
     },
     credentials: true
   }));
+
+  // Gzip/Brotli text responses (JS, CSS, HTML, JSON): cuts transfer size ~70% on slow networks
+  app.use(compression());
 
   app.use(express.json({ limit: '10mb' }));
   app.use(express.urlencoded({ extended: true, limit: '10mb' }));
@@ -146,7 +149,6 @@ async function startServer() {
   // Member avatar static serving (zero cache in development so new uploads/replacements show immediately)
   const avtMaxAge = process.env.NODE_ENV === 'production' ? '7d' : 0;
   app.use('/imageAVT', express.static(path.resolve(__dirname, 'public/imageAVT'), { maxAge: avtMaxAge, etag: true, lastModified: true }));
-  app.use('/imageAVT', express.static(path.resolve(__dirname, 'imageAVT'), { maxAge: avtMaxAge, etag: true, lastModified: true }));
   app.use('/images', express.static(path.resolve(__dirname, 'public/images'), { maxAge: '7d', etag: true, lastModified: true }));
   app.use('/icons', express.static(path.resolve(__dirname, 'public/icons'), { maxAge: '30d', etag: true, lastModified: true }));
 
@@ -163,6 +165,8 @@ async function startServer() {
 
   // Frontend Serving: Vite middleware in Dev, Static pre-built files in Prod
   if (!isProduction) {
+    // Loaded only in development so production never pays Vite's startup time and memory
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: {
         middlewareMode: true,

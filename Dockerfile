@@ -7,6 +7,9 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
 
+# ImageMagick powers scripts/optimizeImages.ts during `npm run build`
+RUN apk add --no-cache imagemagick
+
 # Install dependencies
 COPY package*.json ./
 RUN npm install

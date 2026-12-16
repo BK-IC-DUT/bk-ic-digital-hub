@@ -303,6 +303,7 @@
 
 .animate-float-subtle-1 {
   animation: floatSubtle1 15s ease-in-out infinite;
+  will-change: transform;
 }
 
 .animate-float-subtle-2 {

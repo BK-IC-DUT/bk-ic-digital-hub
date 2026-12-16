@@ -9,8 +9,6 @@ import { NewsSection } from '../components/home/NewsSection';
 import { CompetitionSection } from '../components/home/CompetitionSection';
 import { FeaturedActivitiesSection } from '../components/home/FeaturedActivitiesSection';
 import { PartnersSection } from '../components/home/PartnersSection';
-import { GlowingLightTrails } from '../components/effects/GlowingLightTrails';
-import { TechGridParticles } from '../components/effects/TechGridParticles';
 import { HeroToNewsTransition } from '../components/effects/HeroToNewsTransition';
 
 const HERO_SCENES = [
@@ -210,8 +208,6 @@ export const HomePage: React.FC = () => {
         className="relative bg-white -mt-1"
         style={{ backgroundColor: 'rgba(255, 255, 255, 0.25)' }}
       >
-        <TechGridParticles density="subtle" showGrid={true} showParticles={false} />
-        <GlowingLightTrails variant="ambient-trails" opacity={0.1} />
 
         <div className="relative z-10">
           {/* 1. STICKY-SCROLL NARRATIVE SHOWCASE: 4 FOCUS DOMAINS */}

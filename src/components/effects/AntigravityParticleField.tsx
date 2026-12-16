@@ -10,7 +10,7 @@ interface Particle {
   vx: number;
   vy: number;
   size: number;
-  length: number;
+  halfLength: number;
   angle: number;
   spin: number;
   driftPhase: number;
@@ -32,24 +32,38 @@ export const AntigravityParticleField: React.FC<{ className?: string }> = ({ cla
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasFinePointer = window.matchMedia('(pointer: fine) and (hover: hover)').matches;
+    // Phones and weak laptops: render at 1x, 30fps, with fewer particles so scrolling stays smooth
+    const nav = navigator as Navigator & { deviceMemory?: number };
+    const lowPower =
+      !hasFinePointer || (nav.hardwareConcurrency || 8) <= 4 || (nav.deviceMemory || 8) <= 4;
+
     let animationFrameId = 0;
+    let resizeTimer = 0;
     let width = 0;
     let height = 0;
     let lastScrollY = window.scrollY;
+    let pendingScrollDelta = 0;
+    let skipFrame = false;
     const pointer = { x: -9999, y: -9999, active: false };
     let particles: Particle[] = [];
 
-    const initParticles = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const sizeCanvas = () => {
+      const dpr = lowPower ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = 'round';
+    };
+
+    const initParticles = () => {
+      sizeCanvas();
 
       // Moderate, balanced particle density evenly distributed via jittered grid
-      const cols = width < 640 ? 9 : width < 1024 ? 13 : 16;
-      const rows = width < 640 ? 10 : width < 1024 ? 11 : 12;
+      const cols = width < 640 ? 7 : width < 1024 ? 11 : lowPower ? 13 : 16;
+      const rows = width < 640 ? 8 : width < 1024 ? 10 : lowPower ? 10 : 12;
       const cellW = width / cols;
       const cellH = height / rows;
 
@@ -59,7 +73,8 @@ export const AntigravityParticleField: React.FC<{ className?: string }> = ({ cla
         for (let c = 0; c < cols; c++) {
           const ox = (c + 0.15 + Math.random() * 0.7) * cellW;
           const oy = (r + 0.15 + Math.random() * 0.7) * cellH;
-          const depth = 0.4 + Math.random() * 0.8;
+          const size = 1.7 + Math.random() * 2.1;
+          const length = 4 + Math.random() * 7.5;
           particles.push({
             x: ox,
             y: oy,
@@ -67,13 +82,14 @@ export const AntigravityParticleField: React.FC<{ className?: string }> = ({ cla
             originY: oy,
             vx: 0,
             vy: 0,
-            size: 1.7 + Math.random() * 2.1,
-            length: 4 + Math.random() * 7.5,
+            size,
+            // Round line caps add size/2 at each end, so the visible capsule is `length` long
+            halfLength: Math.max(0.01, (length - size) / 2),
             angle: Math.random() * Math.PI * 2,
             spin: (Math.random() - 0.5) * 0.011,
             driftPhase: Math.random() * Math.PI * 2,
             driftSpeed: 0.005 + Math.random() * 0.009,
-            depth,
+            depth: 0.4 + Math.random() * 0.8,
             color: PALETTE[index % PALETTE.length],
             alpha: 0.28 + Math.random() * 0.34
           });
@@ -82,30 +98,33 @@ export const AntigravityParticleField: React.FC<{ className?: string }> = ({ cla
       }
     };
 
-    const drawStatic = () => {
+    const draw = () => {
       ctx.clearRect(0, 0, width, height);
       for (const p of particles) {
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.angle);
+        const hx = Math.cos(p.angle) * p.halfLength;
+        const hy = Math.sin(p.angle) * p.halfLength;
         ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = p.color;
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.size;
         ctx.beginPath();
-        ctx.roundRect(-p.length / 2, -p.size / 2, p.length, p.size, p.size / 2);
-        ctx.fill();
-        ctx.restore();
+        ctx.moveTo(p.x - hx, p.y - hy);
+        ctx.lineTo(p.x + hx, p.y + hy);
+        ctx.stroke();
       }
     };
 
     let tick = 0;
     const animate = () => {
-      if (document.visibilityState === 'hidden') {
-        animationFrameId = window.requestAnimationFrame(animate);
-        return;
+      animationFrameId = window.requestAnimationFrame(animate);
+
+      if (lowPower) {
+        skipFrame = !skipFrame;
+        if (skipFrame) return;
       }
 
       tick += 1;
-      ctx.clearRect(0, 0, width, height);
+      const scrollImpulse = pendingScrollDelta * 0.045;
+      pendingScrollDelta = 0;
 
       for (const p of particles) {
         const targetX = p.originX + Math.cos(tick * p.driftSpeed + p.driftPhase) * 18;
@@ -113,7 +132,7 @@ export const AntigravityParticleField: React.FC<{ className?: string }> = ({ cla
 
         // Smooth spring toward weightless orbit
         p.vx += (targetX - p.x) * 0.016;
-        p.vy += (targetY - p.y) * 0.016;
+        p.vy += (targetY - p.y) * 0.016 - scrollImpulse * p.depth;
 
         // Interactive cursor wave & orbital swirl
         if (pointer.active) {
@@ -136,19 +155,19 @@ export const AntigravityParticleField: React.FC<{ className?: string }> = ({ cla
         p.x += p.vx;
         p.y += p.vy;
         p.angle += p.spin;
-
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.angle);
-        ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.roundRect(-p.length / 2, -p.size / 2, p.length, p.size, p.size / 2);
-        ctx.fill();
-        ctx.restore();
       }
 
+      draw();
+    };
+
+    const start = () => {
+      if (prefersReducedMotion || animationFrameId) return;
       animationFrameId = window.requestAnimationFrame(animate);
+    };
+
+    const stop = () => {
+      window.cancelAnimationFrame(animationFrameId);
+      animationFrameId = 0;
     };
 
     const handlePointerMove = (e: MouseEvent) => {
@@ -161,37 +180,62 @@ export const AntigravityParticleField: React.FC<{ className?: string }> = ({ cla
       pointer.active = false;
     };
 
-    // Weightless scroll inertia: particles subtly drift vertically as you scroll
+    // Weightless scroll inertia: particles subtly drift vertically as you scroll.
+    // The handler only records the delta; the impulse is applied once per animation frame.
     const handleScroll = () => {
       const currentY = window.scrollY;
-      const delta = Math.max(-40, Math.min(40, currentY - lastScrollY));
+      pendingScrollDelta = Math.max(-40, Math.min(40, pendingScrollDelta + currentY - lastScrollY));
       lastScrollY = currentY;
-      if (prefersReducedMotion || delta === 0) return;
+    };
 
-      for (const p of particles) {
-        p.vy -= delta * 0.045 * p.depth;
-      }
+    // Mobile browsers fire resize continuously while the URL bar slides in/out during scroll.
+    // Debounce, and when only the height changed keep the existing particles instead of rebuilding.
+    const handleResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        if (window.innerWidth === width && window.innerHeight === height) return;
+        if (window.innerWidth !== width) {
+          initParticles();
+        } else {
+          const ratio = window.innerHeight / height;
+          sizeCanvas();
+          for (const p of particles) {
+            p.originY *= ratio;
+            p.y *= ratio;
+          }
+        }
+        if (prefersReducedMotion) draw();
+      }, 150);
+    };
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'hidden') stop();
+      else start();
     };
 
     initParticles();
 
     if (prefersReducedMotion) {
-      drawStatic();
+      draw();
     } else {
-      animationFrameId = window.requestAnimationFrame(animate);
+      start();
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      document.addEventListener('visibilitychange', handleVisibility);
+      if (hasFinePointer) {
+        window.addEventListener('mousemove', handlePointerMove, { passive: true });
+        document.addEventListener('mouseleave', handlePointerLeave);
+      }
     }
-
-    window.addEventListener('resize', initParticles);
-    window.addEventListener('mousemove', handlePointerMove, { passive: true });
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    document.addEventListener('mouseleave', handlePointerLeave);
+    window.addEventListener('resize', handleResize);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener('resize', initParticles);
+      stop();
+      window.clearTimeout(resizeTimer);
+      window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handlePointerMove);
       window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('mouseleave', handlePointerLeave);
+      document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, []);
 

@@ -165,7 +165,7 @@ export const GlowingLightTrails: React.FC<GlowingLightTrailsProps> = React.memo(
             viewBox="0 0 1440 900"
             fill="none"
             preserveAspectRatio="none"
-            className="w-full h-full opacity-70"
+            className="w-full h-full opacity-70 animate-float-subtle-1"
             xmlns="http://www.w3.org/2000/svg"
           >
             <defs>
@@ -190,7 +190,6 @@ export const GlowingLightTrails: React.FC<GlowingLightTrailsProps> = React.memo(
               stroke="url(#ambGrad1)"
               strokeWidth="28"
               strokeLinecap="round"
-              className="animate-float-subtle-1"
             />
 
             {/* Flowing ribbon 2 */}
@@ -199,7 +198,6 @@ export const GlowingLightTrails: React.FC<GlowingLightTrailsProps> = React.memo(
               stroke="url(#ambGrad2)"
               strokeWidth="22"
               strokeLinecap="round"
-              className="animate-float-subtle-2"
             />
           </svg>
         </div>

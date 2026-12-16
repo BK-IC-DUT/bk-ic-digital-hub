@@ -5,3 +5,8 @@ data/backups/archive-synthetic
 *.log
 *.tmp
 .env
+.originals_imageAVT
+.aistudio
+docs
+tests
+*.md

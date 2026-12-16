@@ -24,17 +24,26 @@ export const CustomCursor: React.FC = () => {
     let haloX = -100;
     let haloY = -100;
     let visible = false;
+    let isPressed = false;
+    let hoverTarget: Element | null = null;
+    let hoverDirty = false;
     let isHovering = false;
     let isTextInput = false;
-    let isPressed = false;
+    let logoScale = 1;
+    let appliedState = '';
     let rafId = 0;
 
-    const updateVisualState = () => {
+    // Writes styles only when the cursor mode actually changes (not on every mouse move)
+    const applyVisualState = () => {
       const logo = logoRef.current;
       const halo = haloRef.current;
       if (!logo || !halo) return;
 
-      if (!visible || isTextInput) {
+      const state = !visible || isTextInput ? 'hidden' : isPressed ? 'pressed' : isHovering ? 'hover' : 'idle';
+      if (state === appliedState) return;
+      appliedState = state;
+
+      if (state === 'hidden') {
         logo.style.opacity = '0';
         halo.style.opacity = '0';
         return;
@@ -43,20 +52,20 @@ export const CustomCursor: React.FC = () => {
       logo.style.opacity = '1';
       halo.style.opacity = '1';
 
-      if (isPressed) {
-        logo.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%) scale(0.85)`;
+      if (state === 'pressed') {
+        logoScale = 0.85;
         halo.style.width = '36px';
         halo.style.height = '36px';
         halo.style.borderColor = '#0284C7';
         halo.style.backgroundColor = 'rgba(2, 132, 199, 0.18)';
-      } else if (isHovering) {
-        logo.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%) scale(1.22)`;
+      } else if (state === 'hover') {
+        logoScale = 1.22;
         halo.style.width = '54px';
         halo.style.height = '54px';
         halo.style.borderColor = '#0284C7';
         halo.style.backgroundColor = 'rgba(56, 189, 248, 0.16)';
       } else {
-        logo.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%) scale(1)`;
+        logoScale = 1;
         halo.style.width = '42px';
         halo.style.height = '42px';
         halo.style.borderColor = 'rgba(2, 132, 199, 0.45)';
@@ -64,15 +73,35 @@ export const CustomCursor: React.FC = () => {
       }
     };
 
-    const animate = () => {
+    // One frame per mouse movement; the loop stops by itself once the halo has caught up,
+    // so an idle cursor costs nothing.
+    const frame = () => {
+      rafId = 0;
+
+      if (hoverDirty) {
+        hoverDirty = false;
+        isTextInput = Boolean(hoverTarget?.closest(TEXT_INPUT_SELECTOR));
+        isHovering = !isTextInput && Boolean(hoverTarget?.closest(INTERACTIVE_SELECTOR));
+      }
+      applyVisualState();
+
       haloX += (mouseX - haloX) * 0.18;
       haloY += (mouseY - haloY) * 0.18;
 
+      if (logoRef.current) {
+        logoRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%) scale(${logoScale})`;
+      }
       if (haloRef.current) {
         haloRef.current.style.transform = `translate3d(${haloX}px, ${haloY}px, 0) translate(-50%, -50%)`;
       }
 
-      rafId = window.requestAnimationFrame(animate);
+      if (Math.abs(mouseX - haloX) > 0.1 || Math.abs(mouseY - haloY) > 0.1) {
+        schedule();
+      }
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(frame);
     };
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -85,34 +114,31 @@ export const CustomCursor: React.FC = () => {
         visible = true;
       }
 
-      const target = e.target as Element | null;
-      isTextInput = Boolean(target?.closest(TEXT_INPUT_SELECTOR));
-      isHovering = !isTextInput && Boolean(target?.closest(INTERACTIVE_SELECTOR));
-
-      updateVisualState();
+      hoverTarget = e.target as Element | null;
+      hoverDirty = true;
+      schedule();
     };
 
     const handleMouseDown = () => {
       isPressed = true;
-      updateVisualState();
+      schedule();
     };
 
     const handleMouseUp = () => {
       isPressed = false;
-      updateVisualState();
+      schedule();
     };
 
     const handleMouseLeave = () => {
       visible = false;
-      updateVisualState();
+      schedule();
     };
 
     const handleMouseEnter = () => {
       visible = true;
-      updateVisualState();
+      schedule();
     };
 
-    rafId = window.requestAnimationFrame(animate);
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('mousedown', handleMouseDown, { passive: true });
     window.addEventListener('mouseup', handleMouseUp, { passive: true });

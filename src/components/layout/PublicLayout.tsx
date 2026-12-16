@@ -18,7 +18,7 @@ export const PublicLayout: React.FC = () => {
       <div className="fixed inset-0 pointer-events-none z-[1] overflow-hidden select-none">
         <AntigravityParticleField />
         <TechGridParticles density="subtle" showGrid={true} showParticles={false} className="fixed inset-0 opacity-40" />
-        <GlowingLightTrails variant="ambient-trails" opacity={0.12} className="fixed inset-0" />
+        <GlowingLightTrails variant="ambient-trails" opacity={0.16} className="fixed inset-0" />
       </div>
 
       {/* Primary Navigation Bar */}
