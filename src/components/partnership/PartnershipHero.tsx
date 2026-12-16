@@ -20,13 +20,13 @@ export const PartnershipHero: React.FC<PartnershipHeroProps> = ({
             {/* Eyebrow */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white border border-[#BAE6FD]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7] animate-pulse" />
-              <span className="text-[11px] font-mono font-bold tracking-[0.14em] text-[#075985] uppercase">
+              <span className="text-[13px] font-mono font-bold tracking-[0.14em] text-[#075985] uppercase">
                 HỢP TÁC &amp; VƯỜN ƯƠM DỰ ÁN • BK-IC DUT
               </span>
             </div>
 
             {/* Main Heading */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0F172A] tracking-[-0.025em] leading-[1.12]">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-[#0F172A] tracking-[-0.025em] leading-[1.12]">
               Kết nối Hệ sinh thái &amp;{' '}
               <span className="text-[#0284C7]">
                 Ươm mầm Dự án Sinh viên
@@ -34,7 +34,7 @@ export const PartnershipHero: React.FC<PartnershipHeroProps> = ({
             </h1>
 
             {/* Subheading */}
-            <p className="text-sm sm:text-base md:text-lg text-[#334155] leading-relaxed max-w-2xl font-normal">
+            <p className="text-base sm:text-lg md:text-xl text-[#334155] leading-relaxed max-w-2xl font-normal">
               Cổng kết nối doanh nghiệp, chuyên gia và các nhóm dự án công nghệ sinh viên ĐH Bách khoa – ĐHĐN; cùng hiện thực hóa ý tưởng nghiên cứu thành giải pháp thực tế.
             </p>
 
@@ -43,7 +43,7 @@ export const PartnershipHero: React.FC<PartnershipHeroProps> = ({
               <button
                 type="button"
                 onClick={onRequestClick}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#075985] hover:bg-[#0284C7] text-white text-sm font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#075985] hover:bg-[#0284C7] text-white text-base font-bold transition-colors cursor-pointer"
               >
                 <Rocket className="h-4 w-4" />
                 <span>Gửi hồ sơ / Đề xuất</span>
@@ -53,14 +53,14 @@ export const PartnershipHero: React.FC<PartnershipHeroProps> = ({
               <button
                 type="button"
                 onClick={onExploreClick}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-slate-300 bg-white hover:border-[#0284C7] text-[#0F172A] hover:text-[#0284C7] text-sm font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-slate-300 bg-white hover:border-[#0284C7] text-[#0F172A] hover:text-[#0284C7] text-base font-semibold transition-colors cursor-pointer"
               >
                 <span>7 Hình thức &amp; Tiêu chí</span>
               </button>
             </div>
 
             {/* Trust Highlights */}
-            <div className="pt-4 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-600">
+            <div className="pt-4 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-slate-600">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-[#0284C7] shrink-0" />
                 <span>Bảo trợ từ CLB BK-IC DUT</span>
@@ -88,16 +88,16 @@ export const PartnershipHero: React.FC<PartnershipHeroProps> = ({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050C1F]/85 via-[#050C1F]/20 to-transparent pointer-events-none" />
 
-                <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/95 text-[10px] font-mono font-bold text-[#075985] uppercase">
+                <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/95 text-xs font-mono font-bold text-[#075985] uppercase">
                   <Sparkles className="h-3 w-3 text-[#0284C7]" />
                   <span>Vườn ươm Dự án Công nghệ</span>
                 </div>
 
                 <div className="absolute bottom-3.5 left-4 right-4 text-white">
-                  <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#38BDF8]">
+                  <p className="text-xs font-mono font-bold uppercase tracking-wider text-[#38BDF8]">
                     BK SHARK &amp; COMPANION PROJECTS
                   </p>
-                  <p className="text-sm font-bold text-white leading-snug mt-0.5">
+                  <p className="text-base font-bold text-white leading-snug mt-0.5">
                     Đồng hành từ Prototype đến Sân khấu gọi vốn &amp; Kết nối doanh nghiệp
                   </p>
                 </div>

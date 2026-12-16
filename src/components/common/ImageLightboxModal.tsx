@@ -63,7 +63,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
         className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between text-white pointer-events-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-mono">
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-sm font-mono">
           <Sparkles className="h-3.5 w-3.5 text-[#93C5FD]" />
           <span className="text-blue-100 font-semibold">{meta || 'BK-IC ARCHIVE'}</span>
         </div>
@@ -124,16 +124,16 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
         {(title || subtitle) && (
           <div className="mt-3 px-5 py-2.5 rounded-2xl bg-slate-900/80 backdrop-blur-lg border border-white/15 text-center text-white space-y-0.5 max-w-lg shadow-lg">
             {title && (
-              <h4 className="text-sm sm:text-base font-bold text-white leading-snug">
+              <h4 className="text-base sm:text-lg font-bold text-white leading-snug">
                 {title}
               </h4>
             )}
             {subtitle && (
-              <p className="text-xs text-blue-200 font-medium">
+              <p className="text-sm text-blue-200 font-medium">
                 {subtitle}
               </p>
             )}
-            <p className="text-[10px] text-slate-400 font-mono pt-1">
+            <p className="text-xs text-slate-400 font-mono pt-1">
               Nhấn ESC hoặc click ra ngoài để đóng
             </p>
           </div>

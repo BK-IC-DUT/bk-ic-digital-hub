@@ -112,7 +112,7 @@ export const ActivityNavigation: React.FC = () => {
                 ref={active ? activeTabRef : undefined}
                 to={tab.to}
                 preventScrollReset={true}
-                className={`relative flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
+                className={`relative flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-sm font-bold transition-colors whitespace-nowrap shrink-0 ${
                   active
                     ? 'text-[#075985]'
                     : 'text-[#334155] hover:text-[#0284C7] hover:bg-[#F0F8FF]/60'

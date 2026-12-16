@@ -44,7 +44,7 @@ export const WorkshopDetailPage: React.FC = () => {
         actions={
           <Link
             to="/activities/workshop"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/20 transition backdrop-blur-md"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/20 transition backdrop-blur-md"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Quay lại danh sách Workshop</span>
@@ -61,7 +61,7 @@ export const WorkshopDetailPage: React.FC = () => {
               <div className="p-2.5 rounded-2xl bg-sky-50 text-[#0284C7] shrink-0 border border-sky-100">
                 <Calendar className="h-5 w-5" />
               </div>
-              <div className="text-xs space-y-0.5">
+              <div className="text-sm space-y-0.5">
                 <div className="text-slate-400 font-medium">Thời gian tổ chức</div>
                 <div className="font-bold text-[#10182D]">{workshop.date}</div>
                 <div className="text-slate-500">{workshop.time}</div>
@@ -72,7 +72,7 @@ export const WorkshopDetailPage: React.FC = () => {
               <div className="p-2.5 rounded-2xl bg-sky-50 text-[#0284C7] shrink-0 border border-sky-100">
                 <MapPin className="h-5 w-5" />
               </div>
-              <div className="text-xs space-y-0.5">
+              <div className="text-sm space-y-0.5">
                 <div className="text-slate-400 font-medium">Địa điểm</div>
                 <div className="font-bold text-[#10182D]">{workshop.location}</div>
                 <div className="text-slate-500">Đại học Bách khoa – ĐHĐN</div>
@@ -83,7 +83,7 @@ export const WorkshopDetailPage: React.FC = () => {
               <div className="p-2.5 rounded-2xl bg-sky-50 text-[#0284C7] shrink-0 border border-sky-100">
                 <User className="h-5 w-5" />
               </div>
-              <div className="text-xs space-y-0.5">
+              <div className="text-sm space-y-0.5">
                 <div className="text-slate-400 font-medium">Diễn giả / Chủ trì</div>
                 <div className="font-bold text-[#10182D]">{workshop.speaker}</div>
                 <div className="text-slate-500 line-clamp-1">{workshop.speakerRole || 'Ban Cố vấn Chuyên môn'}</div>
@@ -106,11 +106,11 @@ export const WorkshopDetailPage: React.FC = () => {
         )}
 
         {/* Main Content Area */}
-        <div className="space-y-8 text-slate-700 leading-relaxed text-sm sm:text-base">
+        <div className="space-y-8 text-slate-700 leading-relaxed text-base sm:text-lg">
           {workshop.fullDesc && (
             <ScrollReveal direction="up" distance={20} delay={0.1} duration={0.6}>
               <div className="p-6 sm:p-8 rounded-3xl border border-slate-200/80 bg-white shadow-xs space-y-3">
-                <h2 className="text-xl sm:text-2xl font-bold text-[#10182D]">
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
                   Tổng quan Buổi Workshop / Tập huấn
                 </h2>
                 <p className="text-slate-600 leading-relaxed text-justify">
@@ -122,7 +122,7 @@ export const WorkshopDetailPage: React.FC = () => {
 
           <ScrollReveal direction="up" distance={20} delay={0.15} duration={0.6}>
             <div className="p-6 sm:p-8 rounded-3xl border border-slate-200/80 bg-white shadow-xs space-y-4">
-              <h2 className="text-xl sm:text-2xl font-bold text-[#10182D]">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
                 Mục tiêu &amp; Giá trị mang lại cho người tham dự
               </h2>
               <ul className="space-y-2.5 pt-1">
@@ -143,11 +143,11 @@ export const WorkshopDetailPage: React.FC = () => {
           {/* Status & Registration Notice */}
           <ScrollReveal direction="up" distance={20} delay={0.2} duration={0.6}>
             <div className="rounded-3xl border border-[#0284C7]/20 bg-gradient-to-br from-sky-50/70 via-white to-blue-50/50 p-6 sm:p-8 space-y-2 shadow-xs">
-              <div className="flex items-center gap-2 text-base font-bold text-[#0284C7]">
+              <div className="flex items-center gap-2 text-lg font-bold text-[#0284C7]">
                 <BookmarkCheck className="h-5 w-5" />
                 <span>Trạng thái Chương trình</span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                 {workshop.status === 'completed'
                   ? 'Chương trình đã diễn ra thành công tốt đẹp. Quý độc giả và các bạn sinh viên có thể theo dõi Fanpage chính thức của BK-IC để cập nhật các sự kiện đào tạo, tập huấn tiếp theo.'
                   : 'Cổng đăng ký tham dự trực tuyến sẽ được kích hoạt theo thông báo chính thức của Ban Tổ chức. Sinh viên có thể theo dõi Fanpage BK-IC để nhận vé mời sớm nhất.'}
@@ -160,14 +160,14 @@ export const WorkshopDetailPage: React.FC = () => {
         <div className="pt-6 border-t border-slate-200/80 flex items-center justify-between">
           <Link
             to="/activities/workshop"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-[#0284C7] transition"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-[#0284C7] transition"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Tất cả Workshop</span>
           </Link>
           <Link
             to="/activities/cuoc-thi"
-            className="text-xs font-bold text-[#0284C7] hover:text-[#075985] hover:underline"
+            className="text-sm font-bold text-[#0284C7] hover:text-[#075985] hover:underline"
           >
             Khám phá Cuộc thi sáng tạo →
           </Link>

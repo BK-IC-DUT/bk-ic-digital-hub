@@ -26,10 +26,10 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({
     >
       {/* Clean Minimal Partners Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
-        <span className="text-xs sm:text-sm font-mono font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
+        <span className="text-sm sm:text-base font-mono font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
           Hệ sinh thái kết nối
         </span>
-        <h2 className="text-3xl sm:text-5xl font-black tracking-[-0.03em] leading-[1.08] text-[#0F172A]">
+        <h2 className="text-4xl sm:text-6xl font-black tracking-[-0.03em] leading-[1.08] text-[#0F172A]">
           Mạng lưới Đồng hành
         </h2>
       </div>
@@ -45,7 +45,7 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({
 
           return (
             <div key={category} className="space-y-4 text-center">
-              <div className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
+              <div className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-400">
                 {category}
               </div>
               <div className="flex flex-wrap items-stretch justify-center gap-5 max-w-4xl mx-auto">
@@ -69,10 +69,10 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({
           className="rounded-[32px] bg-[#F0F8FF] border border-[#BAE6FD]/80 p-8 sm:p-12 flex flex-col justify-between space-y-8"
         >
           <div className="space-y-3">
-            <span className="text-xs font-mono font-bold uppercase tracking-[0.14em] text-[#0284C7]">
+            <span className="text-sm font-mono font-bold uppercase tracking-[0.14em] text-[#0284C7]">
               Dành cho Sinh viên Bách khoa
             </span>
-            <h3 className="text-2xl sm:text-4xl font-black tracking-tight text-[#0F172A] leading-[1.12]">
+            <h3 className="text-3xl sm:text-5xl font-black tracking-tight text-[#0F172A] leading-[1.12]">
               Bắt đầu hành trình sáng tạo cùng BK-IC.
             </h3>
           </div>
@@ -80,14 +80,14 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({
           <div className="flex flex-wrap items-center gap-3">
             <Link
               to="/activities/tuyen-thanh-vien"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0F172A] hover:bg-[#0284C7] text-white text-sm sm:text-base font-semibold transition group"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0F172A] hover:bg-[#0284C7] text-white text-base sm:text-lg font-semibold transition group"
             >
               <span>Tham gia ngay</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
               to="/partnership#request-form"
-              className="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-white border border-[#BAE6FD] hover:border-[#0284C7] text-[#075985] text-sm sm:text-base font-semibold transition"
+              className="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-white border border-[#BAE6FD] hover:border-[#0284C7] text-[#075985] text-base sm:text-lg font-semibold transition"
             >
               <span>Gửi dự án</span>
             </Link>
@@ -101,10 +101,10 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({
           className="rounded-[32px] bg-gradient-to-br from-[#0284C7] to-[#075985] text-white p-8 sm:p-12 flex flex-col justify-between space-y-8 shadow-xl shadow-sky-900/10"
         >
           <div className="space-y-3">
-            <span className="text-xs font-mono font-bold uppercase tracking-[0.14em] text-[#BAE6FD]">
+            <span className="text-sm font-mono font-bold uppercase tracking-[0.14em] text-[#BAE6FD]">
               Dành cho Doanh nghiệp &amp; Chuyên gia
             </span>
-            <h3 className="text-2xl sm:text-4xl font-black tracking-tight text-white leading-[1.12]">
+            <h3 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-[1.12]">
               Đồng hành cùng thế hệ kỹ sư trẻ.
             </h3>
           </div>
@@ -112,14 +112,14 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({
           <div className="flex flex-wrap items-center gap-3">
             <Link
               to="/partnership"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-[#E0F2FE] text-[#075985] text-sm sm:text-base font-semibold transition group"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-[#E0F2FE] text-[#075985] text-base sm:text-lg font-semibold transition group"
             >
               <span>Kết nối hợp tác</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
             <a
               href="mailto:bkic.dut@gmail.com"
-              className="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-white/15 border border-white/25 hover:bg-white/25 text-white text-sm sm:text-base font-medium transition"
+              className="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-white/15 border border-white/25 hover:bg-white/25 text-white text-base sm:text-lg font-medium transition"
             >
               <span>bkic.dut@gmail.com</span>
             </a>

@@ -53,7 +53,7 @@ export const CompanionProjectDetailPage: React.FC = () => {
         actions={
           <Link
             to="/activities/companion-projects"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/20 transition backdrop-blur-md"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/20 transition backdrop-blur-md"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Quay lại danh mục Dự án</span>
@@ -70,9 +70,9 @@ export const CompanionProjectDetailPage: React.FC = () => {
               <div className="p-2.5 rounded-2xl bg-sky-50 text-[#0284C7] shrink-0 border border-sky-100">
                 <Rocket className="h-5 w-5" />
               </div>
-              <div className="text-xs space-y-0.5">
+              <div className="text-sm space-y-0.5">
                 <div className="text-slate-400 font-medium">Giai đoạn phát triển</div>
-                <div className="font-bold text-[#075985] text-sm">{project.stage}</div>
+                <div className="font-bold text-[#075985] text-base">{project.stage}</div>
                 <div className="text-slate-500">Năm khởi động: {project.year}</div>
               </div>
             </div>
@@ -81,9 +81,9 @@ export const CompanionProjectDetailPage: React.FC = () => {
               <div className="p-2.5 rounded-2xl bg-sky-50 text-[#0284C7] shrink-0 border border-sky-100">
                 <Users className="h-5 w-5" />
               </div>
-              <div className="text-xs space-y-0.5">
+              <div className="text-sm space-y-0.5">
                 <div className="text-slate-400 font-medium">Đội ngũ thực hiện</div>
-                <div className="font-bold text-[#10182D] text-sm">{project.leadName}</div>
+                <div className="font-bold text-[#10182D] text-base">{project.leadName}</div>
                 <div className="text-slate-500">{project.faculty}</div>
               </div>
             </div>
@@ -92,9 +92,9 @@ export const CompanionProjectDetailPage: React.FC = () => {
               <div className="p-2.5 rounded-2xl bg-sky-50 text-[#0284C7] shrink-0 border border-sky-100">
                 <Target className="h-5 w-5" />
               </div>
-              <div className="text-xs space-y-0.5">
+              <div className="text-sm space-y-0.5">
                 <div className="text-slate-400 font-medium">Trạng thái bảo trợ</div>
-                <div className="font-bold text-emerald-600 text-sm">Ươm tạo chính thức</div>
+                <div className="font-bold text-emerald-600 text-base">Ươm tạo chính thức</div>
                 <div className="text-slate-500">Hỗ trợ lab &amp; chuyên môn</div>
               </div>
             </div>
@@ -102,10 +102,10 @@ export const CompanionProjectDetailPage: React.FC = () => {
         </ScrollReveal>
 
         {/* Main Content Area */}
-        <div className="space-y-8 text-slate-700 leading-relaxed text-sm sm:text-base">
+        <div className="space-y-8 text-slate-700 leading-relaxed text-base sm:text-lg">
           <ScrollReveal direction="up" distance={20} delay={0.1} duration={0.6}>
             <div className="space-y-4">
-              <h2 className="text-xl sm:text-2xl font-bold text-[#10182D]">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
                 Giải pháp &amp; Tính năng cốt lõi
               </h2>
               <p className="text-slate-600 leading-relaxed">
@@ -117,14 +117,14 @@ export const CompanionProjectDetailPage: React.FC = () => {
                     <CheckCircle2 className="h-4 w-4 text-[#0284C7]" />
                     <span>Xử lý thời gian thực</span>
                   </div>
-                  <p className="text-xs text-slate-500 leading-relaxed">Thu thập và phân tích dữ liệu với độ trễ thấp dưới 100ms.</p>
+                  <p className="text-sm text-slate-500 leading-relaxed">Thu thập và phân tích dữ liệu với độ trễ thấp dưới 100ms.</p>
                 </div>
                 <div className="p-5 rounded-3xl border border-slate-200/80 bg-white shadow-xs space-y-1.5">
                   <div className="font-bold text-[#10182D] flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-[#0284C7]" />
                     <span>Kiến trúc mở rộng</span>
                   </div>
-                  <p className="text-xs text-slate-500 leading-relaxed">Dễ dàng tích hợp với các hệ thống quản trị hiện hữu tại khuôn viên trường.</p>
+                  <p className="text-sm text-slate-500 leading-relaxed">Dễ dàng tích hợp với các hệ thống quản trị hiện hữu tại khuôn viên trường.</p>
                 </div>
               </div>
             </div>
@@ -132,13 +132,13 @@ export const CompanionProjectDetailPage: React.FC = () => {
 
           <ScrollReveal direction="up" distance={20} delay={0.15} duration={0.6}>
             <div className="space-y-4">
-              <h2 className="text-xl sm:text-2xl font-bold text-[#10182D]">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
                 Nhu cầu kết nối &amp; Hợp tác
               </h2>
               <p className="text-slate-600 leading-relaxed">
                 Nhóm dự án hiện đang mong muốn kết nối với:
               </p>
-              <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600">
+              <ul className="space-y-2.5 text-sm sm:text-base text-slate-600">
                 <li className="flex items-start gap-2.5">
                   <span className="h-2 w-2 rounded-full bg-[#0284C7] mt-1.5 shrink-0" />
                   <span><strong>Cố vấn chuyên môn:</strong> Hướng dẫn kiểm thử độ tin cậy và thương mại hóa sản phẩm.</span>
@@ -160,14 +160,14 @@ export const CompanionProjectDetailPage: React.FC = () => {
         <div className="pt-6 border-t border-slate-200/80 flex items-center justify-between">
           <Link
             to="/activities/companion-projects"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-[#0284C7] transition"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-[#0284C7] transition"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Tất cả Dự án đồng hành</span>
           </Link>
           <Link
             to="/partnership/companion-project"
-            className="text-xs font-bold text-[#0284C7] hover:text-[#075985] hover:underline"
+            className="text-sm font-bold text-[#0284C7] hover:text-[#075985] hover:underline"
           >
             Đăng ký Hợp tác Đồng hành Dự án →
           </Link>

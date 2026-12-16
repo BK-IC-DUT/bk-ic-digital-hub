@@ -44,7 +44,7 @@ export const Logo: React.FC<LogoProps> = ({
             onError={() => setImageError(true)}
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center rounded-lg bg-[#0284C7] text-white font-black text-xs font-mono">
+          <div className="flex h-full w-full items-center justify-center rounded-lg bg-[#0284C7] text-white font-black text-sm font-mono">
             IC
           </div>
         )}
@@ -53,17 +53,17 @@ export const Logo: React.FC<LogoProps> = ({
       {/* Typography Wordmark */}
       <div className="flex flex-col">
         <div className="flex items-center gap-1.5 leading-none">
-          <span className={`${isLarge ? 'text-xl sm:text-2xl font-black' : 'text-lg font-extrabold'} tracking-tight ${isWhite ? 'text-white' : 'text-[#0F172A]'}`}>
+          <span className={`${isLarge ? 'text-2xl sm:text-3xl font-black' : 'text-xl font-extrabold'} tracking-tight ${isWhite ? 'text-white' : 'text-[#0F172A]'}`}>
             BK<span className="text-[#0284C7]">-</span>IC
           </span>
-          <span className={`${isLarge ? 'text-[10px]' : 'text-[9px]'} font-bold font-mono tracking-wider px-1.5 py-0.5 rounded ${
+          <span className={`${isLarge ? 'text-xs' : 'text-[11px]'} font-bold font-mono tracking-wider px-1.5 py-0.5 rounded ${
             isWhite ? 'bg-white/10 text-[#38BDF8] border border-white/15' : 'bg-[#F0F8FF] text-[#075985] border border-[#BAE6FD]'
           }`}>
             DUT
           </span>
         </div>
         {showSubtitle && (
-          <span className={`mt-0.5 text-[11px] font-normal leading-tight ${isWhite ? 'text-slate-300' : 'text-slate-500'}`}>
+          <span className={`mt-0.5 text-[13px] font-normal leading-tight ${isWhite ? 'text-slate-300' : 'text-slate-500'}`}>
             Bách Khoa Innovation Club
           </span>
         )}

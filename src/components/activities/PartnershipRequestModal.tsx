@@ -144,15 +144,15 @@ export const PartnershipRequestModal: React.FC<PartnershipRequestModalProps> = (
               <CheckCircle2 className="h-9 w-9" />
             </div>
             <div className="space-y-2">
-              <h3 className="text-xl font-bold text-slate-900">
+              <h3 className="text-2xl font-bold text-slate-900">
                 Gửi Hồ sơ Dự án Sinh viên thành công!
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 max-w-md mx-auto leading-relaxed">
                 Ban Chủ nhiệm &amp; Ban Điều hành CLB BK-IC đã tiếp nhận thông tin dự án:
                 <span className="block font-semibold text-[#075985] mt-1">{formData.organizationName}</span>
               </p>
             </div>
-            <div className="p-4 rounded-2xl bg-sky-50/80 border border-sky-100 text-xs text-[#075985] text-left space-y-1">
+            <div className="p-4 rounded-2xl bg-sky-50/80 border border-sky-100 text-sm text-[#075985] text-left space-y-1">
               <p className="font-semibold">Quy trình đồng hành tiếp theo:</p>
               <ul className="list-disc pl-4 space-y-0.5 text-slate-600">
                 <li>Ban Chuyên môn BK-IC sẽ liên hệ qua email <span className="font-medium text-slate-900">{formData.email}</span> trong vòng 48 giờ.</li>
@@ -162,7 +162,7 @@ export const PartnershipRequestModal: React.FC<PartnershipRequestModalProps> = (
             <div className="pt-2">
               <button
                 onClick={handleResetAndClose}
-                className="w-full py-3 px-5 rounded-xl bg-[#0284C7] text-white font-bold text-xs hover:bg-[#0369A1] transition shadow-xs cursor-pointer"
+                className="w-full py-3 px-5 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition shadow-xs cursor-pointer"
               >
                 Hoàn tất
               </button>
@@ -171,26 +171,26 @@ export const PartnershipRequestModal: React.FC<PartnershipRequestModalProps> = (
         ) : (
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-[#0284C7] border border-sky-100 uppercase tracking-wide">
+              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[13px] font-bold bg-sky-50 text-[#0284C7] border border-sky-100 uppercase tracking-wide">
                 <Rocket className="h-3 w-3" />
                 <span>{headerInfo.badge}</span>
               </div>
-              <h3 className="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
                 {headerInfo.title}
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-sm text-slate-500">
                 Dành cho sinh viên và nhóm dự án Trường ĐH Bách khoa – ĐHĐN mong muốn nhận cố vấn chuyên môn, kết nối đội ngũ và ươm tạo sản phẩm cùng BK-IC.
               </p>
             </div>
 
             {errorMsg && (
-              <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-start gap-2">
+              <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-sm text-rose-700 flex items-start gap-2">
                 <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{errorMsg}</span>
               </div>
             )}
 
-            <div className="space-y-3.5 text-xs">
+            <div className="space-y-3.5 text-sm">
               <div>
                 <label className="block font-bold text-slate-700 mb-1">
                   Tên Dự án / Đề tài Sinh viên <span className="text-rose-500">*</span>
@@ -297,14 +297,14 @@ export const PartnershipRequestModal: React.FC<PartnershipRequestModalProps> = (
               <button
                 type="button"
                 onClick={handleResetAndClose}
-                className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-xs hover:bg-slate-50 transition cursor-pointer"
+                className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50 transition cursor-pointer"
               >
                 Hủy bỏ
               </button>
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0284C7] text-white font-bold text-xs hover:bg-[#0369A1] transition disabled:opacity-50 shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition disabled:opacity-50 shadow-xs cursor-pointer"
               >
                 {loading ? (
                   <>

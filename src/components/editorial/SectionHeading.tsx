@@ -30,7 +30,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
     >
       {eyebrow && (
         <div
-          className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] ${
+          className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-sm font-semibold uppercase tracking-[0.12em] ${
             dark
               ? 'bg-white/15 text-[#E0F2FE] border border-white/20'
               : 'bg-[#E0F2FE]/80 text-[#075985] border border-[#BAE6FD]'
@@ -43,7 +43,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 
       <h2
         className={`font-black tracking-[-0.025em] leading-[1.12] ${
-          titleClassName || 'text-3xl sm:text-4xl lg:text-[46px]'
+          titleClassName || 'text-4xl sm:text-5xl lg:text-[52px]'
         } ${dark ? 'text-white' : 'text-[#0F172A]'}`}
       >
         {title}
@@ -51,7 +51,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 
       {subtitle && (
         <p
-          className={`text-base sm:text-lg leading-relaxed font-normal ${
+          className={`text-lg sm:text-xl leading-relaxed font-normal ${
             dark ? 'text-sky-100' : 'text-[#334155]'
           }`}
         >

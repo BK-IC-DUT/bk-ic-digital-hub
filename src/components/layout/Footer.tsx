@@ -24,20 +24,20 @@ export const Footer: React.FC = () => {
                 />
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-xl font-black tracking-tight text-[#0F172A]">
+                <span className="text-2xl font-black tracking-tight text-[#0F172A]">
                   BK<span className="text-[#0284C7]">-</span>IC
                 </span>
-                <span className="text-xs font-mono font-semibold text-[#075985] bg-[#E0F2FE] px-2 py-0.5 rounded-full">
+                <span className="text-sm font-mono font-semibold text-[#075985] bg-[#E0F2FE] px-2 py-0.5 rounded-full">
                   DUT
                 </span>
               </div>
             </div>
 
-            <p className="text-[15px] text-[#334155]/90 leading-relaxed max-w-sm">
+            <p className="text-[17px] text-[#334155]/90 leading-relaxed max-w-sm">
               Câu lạc bộ Khởi nghiệp và Đổi mới Sáng tạo – Trường Đại học Bách khoa, Đại học Đà Nẵng.
             </p>
 
-            <div className="space-y-2 text-sm text-[#334155]">
+            <div className="space-y-2 text-base text-[#334155]">
               <div className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 text-[#0284C7] shrink-0 mt-1" />
                 <span>54 Nguyễn Lương Bằng, Liên Chiểu, Đà Nẵng</span>
@@ -57,10 +57,10 @@ export const Footer: React.FC = () => {
 
           {/* Col 2: Khám phá */}
           <div className="md:col-span-3 space-y-4">
-            <div className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
+            <div className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-400">
               Khám phá
             </div>
-            <ul className="space-y-3 text-[15px] font-medium text-[#0F172A]">
+            <ul className="space-y-3 text-[17px] font-medium text-[#0F172A]">
               <li><Link to="/about" className="hover:text-[#0284C7] transition">Về BK-IC</Link></li>
               <li><Link to="/activities" className="hover:text-[#0284C7] transition">Hoạt động</Link></li>
               <li><Link to="/news" className="hover:text-[#0284C7] transition">Tin tức</Link></li>
@@ -71,10 +71,10 @@ export const Footer: React.FC = () => {
 
           {/* Col 3: Kết nối */}
           <div className="md:col-span-4 space-y-4">
-            <div className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
+            <div className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-400">
               Kết nối
             </div>
-            <ul className="space-y-3 text-[15px] font-medium text-[#0F172A]">
+            <ul className="space-y-3 text-[17px] font-medium text-[#0F172A]">
               <li>
                 <a
                   href="https://www.facebook.com/dut.bkic"
@@ -132,7 +132,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Minimal Legal Row */}
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-400">
+        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm sm:text-base text-slate-400">
           <span>&copy; {new Date().getFullYear()} Bách Khoa Innovation Club.</span>
           <span>Đoàn Thanh niên – Hội Sinh viên Trường ĐH Bách khoa, ĐHĐN</span>
         </div>

@@ -99,15 +99,15 @@ export const WorkshopRegisterModal: React.FC<WorkshopRegisterModalProps> = ({
               <CheckCircle2 className="h-9 w-9" />
             </div>
             <div className="space-y-2">
-              <h3 className="text-xl font-bold text-slate-900">
+              <h3 className="text-2xl font-bold text-slate-900">
                 Đăng ký Workshop thành công!
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 max-w-md mx-auto leading-relaxed">
                 Ban Chuyên môn BK-IC đã ghi nhận thông tin tham dự của bạn cho buổi workshop:
                 <span className="block font-semibold text-[#075985] mt-1">{workshopTitle}</span>
               </p>
             </div>
-            <div className="p-4 rounded-2xl bg-sky-50/80 border border-sky-100 text-xs text-[#075985] text-left space-y-1">
+            <div className="p-4 rounded-2xl bg-sky-50/80 border border-sky-100 text-sm text-[#075985] text-left space-y-1">
               <p className="font-semibold">Lưu ý trước buổi học:</p>
               <ul className="list-disc pl-4 space-y-0.5 text-slate-600">
                 <li>Email xác nhận và vé tham dự đã được gửi về: <span className="font-medium text-slate-900">{formData.email}</span></li>
@@ -117,7 +117,7 @@ export const WorkshopRegisterModal: React.FC<WorkshopRegisterModalProps> = ({
             <div className="pt-2">
               <button
                 onClick={handleResetAndClose}
-                className="w-full py-3 px-5 rounded-xl bg-[#0284C7] text-white font-bold text-xs hover:bg-[#0369A1] transition shadow-xs"
+                className="w-full py-3 px-5 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition shadow-xs"
               >
                 Hoàn tất
               </button>
@@ -126,26 +126,26 @@ export const WorkshopRegisterModal: React.FC<WorkshopRegisterModalProps> = ({
         ) : (
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-[#0284C7] border border-sky-100 uppercase tracking-wide">
+              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[13px] font-bold bg-sky-50 text-[#0284C7] border border-sky-100 uppercase tracking-wide">
                 <Sparkles className="h-3 w-3" />
                 <span>Đăng ký tham gia Workshop</span>
               </div>
-              <h3 className="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
                 {workshopTitle}
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-sm text-slate-500">
                 Điền thông tin để Ban Tổ chức chuẩn bị tài liệu và cấp quyền truy cập phòng lab.
               </p>
             </div>
 
             {errorMsg && (
-              <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-start gap-2">
+              <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-sm text-rose-700 flex items-start gap-2">
                 <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{errorMsg}</span>
               </div>
             )}
 
-            <div className="space-y-3.5 text-xs">
+            <div className="space-y-3.5 text-sm">
               <div>
                 <label className="block font-bold text-slate-700 mb-1">
                   Họ và tên <span className="text-rose-500">*</span>
@@ -220,14 +220,14 @@ export const WorkshopRegisterModal: React.FC<WorkshopRegisterModalProps> = ({
               <button
                 type="button"
                 onClick={handleResetAndClose}
-                className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-xs hover:bg-slate-50 transition"
+                className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50 transition"
               >
                 Hủy bỏ
               </button>
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0284C7] text-white font-bold text-xs hover:bg-[#0369A1] transition disabled:opacity-50 shadow-xs"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition disabled:opacity-50 shadow-xs"
               >
                 {loading ? (
                   <>

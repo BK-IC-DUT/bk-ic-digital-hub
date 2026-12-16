@@ -74,7 +74,7 @@ export const HomePage: React.FC = () => {
               alt="BK-IC"
               className="h-5 w-5 rounded-full object-contain"
             />
-            <span className="text-xs sm:text-sm font-semibold text-[#075985]">
+            <span className="text-sm sm:text-base font-semibold text-[#075985]">
               Bách Khoa Innovation Club • DUT
             </span>
           </motion.div>
@@ -83,7 +83,7 @@ export const HomePage: React.FC = () => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="text-5xl sm:text-7xl lg:text-[82px] font-black tracking-[-0.04em] leading-[1.03] text-[#0F172A]"
+            className="text-6xl sm:text-8xl lg:text-[96px] font-black tracking-[-0.04em] leading-[1.03] text-[#0F172A]"
           >
             Khơi nguồn ý tưởng.
             <span className="block bg-gradient-to-r from-[#075985] via-[#0284C7] to-[#38BDF8] bg-clip-text text-transparent pb-1">
@@ -95,7 +95,7 @@ export const HomePage: React.FC = () => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="text-lg sm:text-xl text-[#334155] font-normal leading-relaxed max-w-2xl mx-auto"
+            className="text-xl sm:text-2xl text-[#334155] font-normal leading-relaxed max-w-2xl mx-auto"
           >
             Hệ sinh thái đổi mới sáng tạo và khởi nghiệp sinh viên Trường Đại học Bách khoa – Đại học Đà Nẵng.
           </motion.p>
@@ -109,7 +109,7 @@ export const HomePage: React.FC = () => {
           >
             <Link
               to="/about"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0F172A] hover:bg-[#0284C7] text-white text-sm sm:text-base font-semibold shadow-lg shadow-slate-900/10 transition-all duration-250 group"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0F172A] hover:bg-[#0284C7] text-white text-base sm:text-lg font-semibold shadow-lg shadow-slate-900/10 transition-all duration-250 group"
             >
               <span>Tìm hiểu BK-IC</span>
               <ArrowRight className="h-4.5 w-4.5 group-hover:translate-x-1 transition-transform" />
@@ -117,7 +117,7 @@ export const HomePage: React.FC = () => {
 
             <Link
               to="/activities/tuyen-thanh-vien"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 hover:border-[#0284C7] text-[#0F172A] hover:text-[#0284C7] text-sm sm:text-base font-semibold transition-all duration-250 group"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 hover:border-[#0284C7] text-[#0F172A] hover:text-[#0284C7] text-base sm:text-lg font-semibold transition-all duration-250 group"
             >
               <span>Tham gia cùng chúng tôi</span>
               <ArrowUpRight className="h-4.5 w-4.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -152,10 +152,10 @@ export const HomePage: React.FC = () => {
               {/* Bottom Caption & Scene Switcher Pills */}
               <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-7 right-4 sm:right-7 flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <Link to={currentScene.to} className="group text-white max-w-xl">
-                  <div className="text-lg sm:text-2xl font-black leading-snug group-hover:text-[#BAE6FD] transition">
+                  <div className="text-xl sm:text-3xl font-black leading-snug group-hover:text-[#BAE6FD] transition">
                     {currentScene.label}
                   </div>
-                  <div className="text-xs sm:text-sm text-sky-100/95 mt-0.5">
+                  <div className="text-sm sm:text-base text-sky-100/95 mt-0.5">
                     {currentScene.caption}
                   </div>
                 </Link>
@@ -166,7 +166,7 @@ export const HomePage: React.FC = () => {
                       key={scene.id}
                       type="button"
                       onClick={() => setActiveSceneIdx(idx)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
+                      className={`px-3.5 py-1.5 rounded-full text-sm font-semibold transition cursor-pointer ${
                         idx === activeSceneIdx
                           ? 'bg-white text-[#075985] shadow-xs'
                           : 'text-white/90 hover:bg-white/15'
@@ -183,16 +183,16 @@ export const HomePage: React.FC = () => {
           {/* Clean Verified Metrics Row */}
           <div className="mt-10 grid grid-cols-3 gap-6 max-w-2xl mx-auto text-center">
             <div>
-              <div className="text-3xl sm:text-4xl font-black text-[#0F172A] font-mono">30</div>
-              <div className="text-xs sm:text-sm text-slate-500 mt-1">Thành viên GEN 1</div>
+              <div className="text-4xl sm:text-5xl font-black text-[#0F172A] font-mono">30</div>
+              <div className="text-sm sm:text-base text-slate-500 mt-1">Thành viên GEN 1</div>
             </div>
             <div>
-              <div className="text-3xl sm:text-4xl font-black text-[#0284C7] font-mono">35</div>
-              <div className="text-xs sm:text-sm text-slate-500 mt-1">Đội thi BK SHARK</div>
+              <div className="text-4xl sm:text-5xl font-black text-[#0284C7] font-mono">35</div>
+              <div className="text-sm sm:text-base text-slate-500 mt-1">Đội thi BK SHARK</div>
             </div>
             <div>
-              <div className="text-3xl sm:text-4xl font-black text-[#075985] font-mono">05</div>
-              <div className="text-xs sm:text-sm text-slate-500 mt-1">Lĩnh vực trọng tâm</div>
+              <div className="text-4xl sm:text-5xl font-black text-[#075985] font-mono">05</div>
+              <div className="text-sm sm:text-base text-slate-500 mt-1">Lĩnh vực trọng tâm</div>
             </div>
           </div>
         </div>

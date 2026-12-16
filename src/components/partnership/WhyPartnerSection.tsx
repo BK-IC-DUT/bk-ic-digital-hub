@@ -12,12 +12,12 @@ export const WhyPartnerSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Minimal Section Header */}
         <div className="max-w-3xl mx-auto text-center space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F0F8FF] border border-[#BAE6FD] text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#075985]">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F0F8FF] border border-[#BAE6FD] text-[13px] font-mono font-bold uppercase tracking-[0.14em] text-[#075985]">
             <Sparkles className="h-3.5 w-3.5 text-[#0284C7]" />
             <span>QUYỀN LỢI ĐỒNG HÀNH</span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#0F172A] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0F172A] tracking-tight">
             Quyền lợi khi Đồng hành cùng BK-IC
           </h2>
         </div>
@@ -59,7 +59,7 @@ export const WhyPartnerSection: React.FC = () => {
                   </div>
 
                   <span
-                    className={`text-[10px] font-mono font-bold tracking-wider px-2 py-0.5 rounded ${
+                    className={`text-xs font-mono font-bold tracking-wider px-2 py-0.5 rounded ${
                       isPrimary
                         ? 'bg-[#075985] text-white'
                         : 'text-[#075985] bg-[#F0F8FF] border border-[#BAE6FD]'
@@ -70,7 +70,7 @@ export const WhyPartnerSection: React.FC = () => {
                 </div>
 
                 <div className="flex items-end justify-between gap-3">
-                  <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
                     {item.title}
                   </h3>
                   <ArrowUpRight className="h-4 w-4 text-slate-300 group-hover:text-[#0284C7] shrink-0 transition" />

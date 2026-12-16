@@ -14,7 +14,7 @@ export interface PageHeroBannerProps {
   actions?: React.ReactNode;
   children?: React.ReactNode;
   compact?: boolean;
-  /** Larger headline and subtitle (used on the About page) */
+  /** Larger headline and subtitle (default) */
   large?: boolean;
 }
 
@@ -28,7 +28,7 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
   actions,
   children,
   compact = false,
-  large = false
+  large = true
 }) => {
   return (
     <div className="relative">

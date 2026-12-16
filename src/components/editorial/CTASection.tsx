@@ -33,16 +33,16 @@ export const CTASection: React.FC<CTASectionProps> = ({
       <div className="absolute -left-24 -bottom-24 w-96 h-96 rounded-full bg-[#6B9DFF]/20 blur-3xl pointer-events-none"></div>
 
       <div className="relative z-10 max-w-3xl space-y-5">
-        <div className="inline-flex items-center gap-2 rounded-full bg-[#1749B5]/30 px-3.5 py-1 text-xs font-mono font-bold text-[#6B9DFF] border border-[#6B9DFF]/30">
+        <div className="inline-flex items-center gap-2 rounded-full bg-[#1749B5]/30 px-3.5 py-1 text-sm font-mono font-bold text-[#6B9DFF] border border-[#6B9DFF]/30">
           <Sparkles className="h-3.5 w-3.5" />
           <span>{eyebrow}</span>
         </div>
 
-        <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">
+        <h3 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
           {title}
         </h3>
 
-        <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-2xl">
+        <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal max-w-2xl">
           {description}
         </p>
 

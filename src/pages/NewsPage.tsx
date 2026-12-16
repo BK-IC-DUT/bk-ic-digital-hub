@@ -57,7 +57,7 @@ export const NewsPage: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Tìm bài viết, nguồn phát hành..."
-              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-[#0F172A] placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7]"
+              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white border border-slate-200 text-sm sm:text-base text-[#0F172A] placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7]"
             />
             {searchQuery && (
               <button
@@ -75,7 +75,7 @@ export const NewsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelectedType('all')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-sm font-bold transition cursor-pointer ${
                   selectedType === 'all'
                     ? 'bg-[#075985] text-white'
                     : 'bg-[#F0F8FF] text-[#075985] hover:bg-[#E0F2FE]'
@@ -88,7 +88,7 @@ export const NewsPage: React.FC = () => {
                   key={type}
                   type="button"
                   onClick={() => setSelectedType(type)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-sm font-bold transition cursor-pointer ${
                     selectedType === type
                       ? 'bg-[#075985] text-white'
                       : 'bg-[#F0F8FF] text-[#075985] hover:bg-[#E0F2FE]'
@@ -105,7 +105,7 @@ export const NewsPage: React.FC = () => {
         {filteredArticles.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-[#F0F8FF]/40 p-12 text-center space-y-2">
             <Newspaper className="h-8 w-8 text-[#0284C7] mx-auto" />
-            <div className="text-sm font-bold text-[#0F172A]">
+            <div className="text-base font-bold text-[#0F172A]">
               {articles.length === 0 ? 'Chưa có bài viết trong hệ thống' : 'Không tìm thấy bài viết phù hợp'}
             </div>
           </div>
@@ -136,21 +136,21 @@ export const NewsPage: React.FC = () => {
                 >
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-[10px] font-bold text-[#075985] bg-[#F0F8FF] border border-[#BAE6FD] px-2 py-0.5 rounded">
+                      <span className="font-mono text-xs font-bold text-[#075985] bg-[#F0F8FF] border border-[#BAE6FD] px-2 py-0.5 rounded">
                         {art.contentType}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-400">
+                      <span className="inline-flex items-center gap-1 text-[13px] font-mono text-slate-400">
                         <Calendar className="h-3 w-3 text-[#0284C7]" />
                         <span>{art.publishedAt}</span>
                       </span>
                     </div>
 
-                    <h2 className="text-base sm:text-lg font-extrabold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug line-clamp-2">
+                    <h2 className="text-lg sm:text-xl font-extrabold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug line-clamp-2">
                       {art.title}
                     </h2>
                   </div>
 
-                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-sm">
                     <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold truncate">
                       <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                       <span className="truncate">{art.sourceName}</span>

@@ -23,10 +23,10 @@ export const NotFoundPage: React.FC = () => {
       <PageContentCanvas className="max-w-3xl text-center">
         <ScrollReveal direction="up" distance={20} duration={0.6}>
           <div className="space-y-6">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#10182D] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#10182D] tracking-tight">
               Bạn có thể tiếp tục hành trình khám phá BK-IC
             </h2>
-            <p className="text-sm sm:text-base text-[#5E6573] max-w-md mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg text-[#5E6573] max-w-md mx-auto leading-relaxed">
               Hãy quay về Trang chủ hoặc lựa chọn một trong các phân hệ hoạt động cốt lõi bên dưới.
             </p>
 
@@ -42,10 +42,10 @@ export const NotFoundPage: React.FC = () => {
 
             {/* Quick Sitemap Links */}
             <div className="pt-10 border-t border-slate-200/80 max-w-lg mx-auto">
-              <div className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-4">
+              <div className="text-sm font-mono font-bold uppercase tracking-wider text-slate-400 mb-4">
                 ĐIỀU HƯỚNG NHANH
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm">
                 <Link to="/" className="p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 hover:text-[#0284C7] border border-slate-100 text-slate-700 font-semibold transition text-center shadow-2xs">
                   Trang chủ
                 </Link>

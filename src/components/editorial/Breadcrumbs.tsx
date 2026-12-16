@@ -20,7 +20,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '',
   return (
     <nav
       aria-label="Breadcrumb"
-      className={`flex items-center space-x-1.5 text-xs font-medium ${
+      className={`flex items-center space-x-1.5 text-sm font-medium ${
         isDark ? 'text-slate-300' : 'text-slate-500'
       } ${className}`}
     >

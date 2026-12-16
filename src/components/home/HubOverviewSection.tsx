@@ -95,10 +95,10 @@ export const HubOverviewSection: React.FC = () => {
     >
       {/* Generous Antigravity Section Header */}
       <div className="max-w-3xl space-y-4 mb-14 sm:mb-18">
-        <span className="text-xs sm:text-sm font-mono font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
+        <span className="text-sm sm:text-base font-mono font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
           Lĩnh vực hoạt động
         </span>
-        <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-black tracking-[-0.03em] leading-[1.08] text-[#0F172A]">
+        <h2 className="text-4xl sm:text-6xl lg:text-[60px] font-black tracking-[-0.03em] leading-[1.08] text-[#0F172A]">
           Bốn trụ cột kiến tạo hệ sinh thái đổi mới sáng tạo.
         </h2>
       </div>
@@ -127,7 +127,7 @@ export const HubOverviewSection: React.FC = () => {
                   {/* Active vertical bar */}
                   <div className="pt-1.5 shrink-0">
                     <span
-                      className={`block font-mono text-xs font-bold transition-colors ${
+                      className={`block font-mono text-sm font-bold transition-colors ${
                         isActive ? 'text-[#0284C7]' : 'text-slate-300 group-hover:text-[#0284C7]'
                       }`}
                     >
@@ -137,14 +137,14 @@ export const HubOverviewSection: React.FC = () => {
 
                   <div className="flex-1 space-y-1.5">
                     <div
-                      className={`text-xs font-semibold uppercase tracking-wider transition-colors ${
+                      className={`text-sm font-semibold uppercase tracking-wider transition-colors ${
                         isActive ? 'text-[#0284C7]' : 'text-slate-400'
                       }`}
                     >
                       {domain.tag}
                     </div>
                     <h3
-                      className={`text-xl sm:text-2xl font-black tracking-tight leading-snug transition-colors ${
+                      className={`text-2xl sm:text-3xl font-black tracking-tight leading-snug transition-colors ${
                         isActive ? 'text-[#0F172A]' : 'text-slate-400 group-hover:text-[#0F172A]'
                       }`}
                     >
@@ -155,7 +155,7 @@ export const HubOverviewSection: React.FC = () => {
                         initial={{ opacity: 0, y: 6 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.3 }}
-                        className="pt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0284C7]"
+                        className="pt-1.5 inline-flex items-center gap-1.5 text-base font-semibold text-[#0284C7]"
                       >
                         <span>Xem chi tiết</span>
                         <ArrowUpRight className="h-4 w-4" />
@@ -199,10 +199,10 @@ export const HubOverviewSection: React.FC = () => {
 
             <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4 text-white">
               <div className="space-y-1">
-                <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#BAE6FD]">
+                <span className="text-sm font-mono font-bold uppercase tracking-widest text-[#BAE6FD]">
                   {activeDomain.num} / {activeDomain.tag}
                 </span>
-                <div className="text-xl sm:text-2xl font-black leading-snug">
+                <div className="text-2xl sm:text-3xl font-black leading-snug">
                   {activeDomain.title}
                 </div>
               </div>

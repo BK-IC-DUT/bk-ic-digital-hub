@@ -88,7 +88,7 @@ export const CompanionProjectsPage: React.FC = () => {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setFilter('all')}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
+                className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
                   filter === 'all' ? 'bg-[#0284C7] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >
@@ -96,7 +96,7 @@ export const CompanionProjectsPage: React.FC = () => {
               </button>
               <button
                 onClick={() => setFilter('pilot')}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
+                className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
                   filter === 'pilot' ? 'bg-[#0284C7] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >
@@ -104,7 +104,7 @@ export const CompanionProjectsPage: React.FC = () => {
               </button>
               <button
                 onClick={() => setFilter('mvp')}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
+                className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
                   filter === 'mvp' ? 'bg-[#0284C7] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >
@@ -119,7 +119,7 @@ export const CompanionProjectsPage: React.FC = () => {
                 placeholder="Tìm dự án theo tên, lĩnh vực..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0284C7]"
+                className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0284C7]"
               />
             </div>
           </div>
@@ -136,28 +136,28 @@ export const CompanionProjectsPage: React.FC = () => {
                   <div className="space-y-4">
                     {/* Field & Stage */}
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-[#0284C7] border border-sky-100">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[13px] font-semibold bg-sky-50 text-[#0284C7] border border-sky-100">
                         {proj.field}
                       </span>
-                      <span className="text-[11px] font-medium text-slate-400">
+                      <span className="text-[13px] font-medium text-slate-400">
                         Năm: {proj.year}
                       </span>
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-base sm:text-lg font-bold text-[#10182D] leading-snug group-hover:text-[#0284C7] transition">
+                    <h3 className="text-lg sm:text-xl font-bold text-[#10182D] leading-snug group-hover:text-[#0284C7] transition">
                       <Link to={`/activities/companion-projects/${proj.slug}`}>
                         {proj.title}
                       </Link>
                     </h3>
 
                     {/* Summary */}
-                    <p className="text-xs sm:text-sm text-[#5E6573] leading-relaxed line-clamp-3">
+                    <p className="text-sm sm:text-base text-[#5E6573] leading-relaxed line-clamp-3">
                       {proj.summary}
                     </p>
 
                     {/* Metadata */}
-                    <div className="space-y-1.5 pt-3 border-t border-slate-100 text-xs text-slate-600">
+                    <div className="space-y-1.5 pt-3 border-t border-slate-100 text-sm text-slate-600">
                       <div className="flex items-start gap-2">
                         <span className="text-slate-400 font-medium">Giai đoạn:</span>
                         <strong className="text-slate-800">{proj.stage}</strong>
@@ -173,7 +173,7 @@ export const CompanionProjectsPage: React.FC = () => {
                   <div className="pt-5 mt-4 border-t border-slate-100">
                     <Link
                       to={`/activities/companion-projects/${proj.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0284C7] hover:text-[#075985] transition group-hover:translate-x-1"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0284C7] hover:text-[#075985] transition group-hover:translate-x-1"
                     >
                       <span>Xem thông tin dự án</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -190,8 +190,8 @@ export const CompanionProjectsPage: React.FC = () => {
               <Inbox className="h-6 w-6" />
             </div>
             <div className="space-y-1">
-              <h4 className="text-base font-bold text-[#10182D]">Chưa có dự án nào trong mục này</h4>
-              <p className="text-xs sm:text-sm text-[#5E6573] max-w-md mx-auto">
+              <h4 className="text-lg font-bold text-[#10182D]">Chưa có dự án nào trong mục này</h4>
+              <p className="text-sm sm:text-base text-[#5E6573] max-w-md mx-auto">
                 Hồ sơ các dự án được chọn lọc vào vườn ươm sẽ được hiển thị công khai tại đây.
               </p>
             </div>

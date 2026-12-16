@@ -41,7 +41,7 @@ export const BKSharkSeasonDetailPage: React.FC = () => {
         actions={
           <Link
             to="/activities/bk-shark"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/20 transition backdrop-blur-md"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/20 transition backdrop-blur-md"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Quay lại sân khấu BK Shark</span>
@@ -61,13 +61,13 @@ export const BKSharkSeasonDetailPage: React.FC = () => {
                 className="w-full max-h-[460px] object-contain mx-auto"
               />
               <div className="absolute top-4 left-4">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#0284C7] text-white shadow-sm backdrop-blur-md">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-bold bg-[#0284C7] text-white shadow-sm backdrop-blur-md">
                   <Flame className="h-3.5 w-3.5" />
                   <span>SÂN KHẤU CHUNG KẾT PITCHING</span>
                 </span>
               </div>
               <div className="absolute bottom-4 right-4">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/95 text-[#075985] shadow-sm backdrop-blur-md">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-bold bg-white/95 text-[#075985] shadow-sm backdrop-blur-md">
                   <span>{seasonData.date}</span>
                 </span>
               </div>
@@ -76,39 +76,39 @@ export const BKSharkSeasonDetailPage: React.FC = () => {
             {/* Metrics Bar */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-xs space-y-1 hover:border-[#38BDF8] hover:shadow-md transition">
-                <div className="flex items-center gap-2 text-xs uppercase text-slate-400 font-semibold">
+                <div className="flex items-center gap-2 text-sm uppercase text-slate-400 font-semibold">
                   <Calendar className="h-4 w-4 text-[#0284C7]" />
                   <span>Thời gian Chung kết</span>
                 </div>
-                <div className="text-sm font-bold text-[#075985]">{seasonData.date}</div>
-                <div className="text-xs text-slate-500">Trường ĐH Bách khoa – ĐHĐN</div>
+                <div className="text-base font-bold text-[#075985]">{seasonData.date}</div>
+                <div className="text-sm text-slate-500">Trường ĐH Bách khoa – ĐHĐN</div>
               </div>
 
               <div className="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-xs space-y-1 hover:border-[#38BDF8] hover:shadow-md transition">
-                <div className="flex items-center gap-2 text-xs uppercase text-slate-400 font-semibold">
+                <div className="flex items-center gap-2 text-sm uppercase text-slate-400 font-semibold">
                   <Users className="h-4 w-4 text-[#0284C7]" />
                   <span>Quy mô toàn thành phố</span>
                 </div>
-                <div className="text-sm font-bold text-[#075985]">35 Đội thi (140+ SV)</div>
-                <div className="text-xs text-slate-500">Từ 6 trường đại học tại Đà Nẵng</div>
+                <div className="text-base font-bold text-[#075985]">35 Đội thi (140+ SV)</div>
+                <div className="text-sm text-slate-500">Từ 6 trường đại học tại Đà Nẵng</div>
               </div>
 
               <div className="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-xs space-y-1 hover:border-[#38BDF8] hover:shadow-md transition">
-                <div className="flex items-center gap-2 text-xs uppercase text-slate-400 font-semibold">
+                <div className="flex items-center gap-2 text-sm uppercase text-slate-400 font-semibold">
                   <Trophy className="h-4 w-4 text-[#0284C7]" />
                   <span>Vòng Chung kết</span>
                 </div>
-                <div className="text-sm font-bold text-[#0284C7]">Top 7 Dự án xuất sắc</div>
-                <div className="text-xs text-slate-500">Tranh tài trực tiếp trước Ban Giám khảo</div>
+                <div className="text-base font-bold text-[#0284C7]">Top 7 Dự án xuất sắc</div>
+                <div className="text-sm text-slate-500">Tranh tài trực tiếp trước Ban Giám khảo</div>
               </div>
 
               <div className="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-xs space-y-1 hover:border-[#38BDF8] hover:shadow-md transition">
-                <div className="flex items-center gap-2 text-xs uppercase text-slate-400 font-semibold">
+                <div className="flex items-center gap-2 text-sm uppercase text-slate-400 font-semibold">
                   <Building2 className="h-4 w-4 text-[#0284C7]" />
                   <span>Đơn vị tổ chức</span>
                 </div>
-                <div className="text-sm font-bold text-[#075985]">Đoàn TN – Hội SV &amp; BK-IC</div>
-                <div className="text-xs text-slate-500">Trường ĐH Bách khoa – ĐHĐN</div>
+                <div className="text-base font-bold text-[#075985]">Đoàn TN – Hội SV &amp; BK-IC</div>
+                <div className="text-sm text-slate-500">Trường ĐH Bách khoa – ĐHĐN</div>
               </div>
             </div>
           </div>
@@ -116,10 +116,10 @@ export const BKSharkSeasonDetailPage: React.FC = () => {
 
         {/* Main Content Area */}
         <ScrollReveal direction="up" distance={20} delay={0.15} duration={0.6}>
-          <div className="space-y-8 text-slate-700 leading-relaxed text-sm sm:text-base">
+          <div className="space-y-8 text-slate-700 leading-relaxed text-base sm:text-lg">
             {/* Section 1: Overview */}
             <div className="space-y-3">
-              <h2 className="text-xl sm:text-2xl font-bold text-[#10182D] flex items-center gap-2">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#10182D] flex items-center gap-2">
                 <Flame className="h-5 w-5 text-[#0284C7]" />
                 <span>Diễn biến Sân khấu Chung kết Mùa {seasonData.year}</span>
               </h2>
@@ -130,12 +130,12 @@ export const BKSharkSeasonDetailPage: React.FC = () => {
 
             {/* Section 2: Dấu ấn Mùa giải */}
             <div className="p-6 rounded-3xl border border-sky-100 bg-sky-50/50 space-y-3">
-              <h3 className="text-sm font-bold text-[#075985] uppercase tracking-wider">
+              <h3 className="text-base font-bold text-[#075985] uppercase tracking-wider">
                 Dấu ấn Nổi bật Mùa Giải 2026
               </h3>
               <ul className="space-y-2">
                 {seasonData.highlights.map((h, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                  <li key={i} className="flex items-start gap-2.5 text-sm sm:text-base text-slate-700">
                     <CheckCircle2 className="h-4 w-4 text-[#0284C7] shrink-0 mt-0.5" />
                     <span>{h}</span>
                   </li>
@@ -147,10 +147,10 @@ export const BKSharkSeasonDetailPage: React.FC = () => {
             {seasonData.finalists && seasonData.finalists.length > 0 && (
               <div className="space-y-4 pt-2">
                 <div className="space-y-1">
-                  <span className="text-xs font-bold uppercase text-[#0284C7] tracking-wider">
+                  <span className="text-sm font-bold uppercase text-[#0284C7] tracking-wider">
                     Vinh Danh Chung Cuộc
                   </span>
-                  <h3 className="text-xl font-bold text-[#10182D]">
+                  <h3 className="text-2xl font-bold text-[#10182D]">
                     Top 7 Dự Án Tranh Tài Tại Sân Khấu Chung Kết BK SHARK 2026
                   </h3>
                 </div>
@@ -173,7 +173,7 @@ export const BKSharkSeasonDetailPage: React.FC = () => {
                         <div className="flex items-center gap-2">
                           {project.rank && (
                             <span
-                              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
+                              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold ${
                                 idx === 0
                                   ? 'bg-amber-100 text-amber-800 border border-amber-300'
                                   : idx === 1
@@ -187,27 +187,27 @@ export const BKSharkSeasonDetailPage: React.FC = () => {
                               <span>{project.rank}</span>
                             </span>
                           )}
-                          <span className="text-xs font-semibold text-slate-500">
+                          <span className="text-sm font-semibold text-slate-500">
                             {project.institution}
                           </span>
                         </div>
 
                         {project.prizeMoney && (
-                          <span className="text-xs sm:text-sm font-bold text-[#075985]">
+                          <span className="text-sm sm:text-base font-bold text-[#075985]">
                             {project.prizeMoney}
                           </span>
                         )}
                       </div>
 
-                      <h4 className="text-base sm:text-lg font-bold text-[#10182D] leading-snug">
+                      <h4 className="text-lg sm:text-xl font-bold text-[#10182D] leading-snug">
                         {project.projectTitle}
                       </h4>
 
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                         {project.summary}
                       </p>
 
-                      <div className="flex items-center gap-2 pt-2 border-t border-slate-100 text-xs">
+                      <div className="flex items-center gap-2 pt-2 border-t border-slate-100 text-sm">
                         <span className="text-slate-400">Lĩnh vực:</span>
                         <span className="font-semibold text-[#0284C7]">{project.field}</span>
                       </div>
@@ -223,14 +223,14 @@ export const BKSharkSeasonDetailPage: React.FC = () => {
         <div className="pt-6 border-t border-slate-200/80 flex items-center justify-between">
           <Link
             to="/activities/bk-shark"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-[#0284C7] transition"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-[#0284C7] transition"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Tất cả các mùa BK Shark</span>
           </Link>
           <Link
             to="/activities/tuyen-thanh-vien"
-            className="text-xs font-bold text-[#0284C7] hover:text-[#075985] hover:underline"
+            className="text-sm font-bold text-[#0284C7] hover:text-[#075985] hover:underline"
           >
             Tìm hiểu Tuyển thành viên mới →
           </Link>

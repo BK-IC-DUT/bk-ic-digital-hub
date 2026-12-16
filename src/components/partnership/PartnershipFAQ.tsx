@@ -15,16 +15,16 @@ export const PartnershipFAQ: React.FC = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Section Header */}
         <div className="text-center space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-xs font-semibold text-[#0284C7]">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sm font-semibold text-[#0284C7]">
             <HelpCircle className="h-3.5 w-3.5" />
             <span>GIẢI ĐÁP CHO SINH VIÊN</span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#10182D] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#10182D] tracking-tight">
             Câu Hỏi Thường Gặp Về Dự Án Đồng Hành
           </h2>
 
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
             Giải đáp chi tiết các thắc mắc phổ biến của các bạn sinh viên và nhóm tác giả khi đăng ký nhận đồng hành từ CLB BK-IC.
           </p>
         </div>
@@ -59,7 +59,7 @@ export const PartnershipFAQ: React.FC = () => {
                   }}
                   className="w-full px-6 py-5 flex items-center justify-between text-left gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7]"
                 >
-                  <span className={`text-sm sm:text-base font-bold transition-colors ${
+                  <span className={`text-base sm:text-lg font-bold transition-colors ${
                     isOpen ? 'text-[#0284C7]' : 'text-[#10182D]'
                   }`}>
                     {faq.question}
@@ -77,7 +77,7 @@ export const PartnershipFAQ: React.FC = () => {
                     id={contentId}
                     role="region"
                     aria-labelledby={buttonId}
-                    className="px-6 pb-6 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100"
+                    className="px-6 pb-6 pt-1 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100"
                   >
                     {faq.answer}
                   </div>

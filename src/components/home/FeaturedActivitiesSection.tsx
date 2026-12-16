@@ -45,17 +45,17 @@ export const FeaturedActivitiesSection: React.FC<FeaturedActivitiesSectionProps>
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-16">
         <div className="space-y-3 max-w-2xl">
-          <span className="text-xs sm:text-sm font-mono font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
+          <span className="text-sm sm:text-base font-mono font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
             Dấu ấn thực tế
           </span>
-          <h2 className="text-3xl sm:text-5xl font-black tracking-[-0.03em] leading-[1.08] text-[#0F172A]">
+          <h2 className="text-4xl sm:text-6xl font-black tracking-[-0.03em] leading-[1.08] text-[#0F172A]">
             Hoạt động Nổi bật
           </h2>
         </div>
 
         <Link
           to="/activities"
-          className="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-[#0F172A] hover:text-[#0284C7] transition group shrink-0 pb-1"
+          className="inline-flex items-center gap-1.5 text-base sm:text-lg font-semibold text-[#0F172A] hover:text-[#0284C7] transition group shrink-0 pb-1"
         >
           <span>Khám phá tất cả hoạt động</span>
           <ArrowUpRight className="h-4.5 w-4.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -93,14 +93,14 @@ export const FeaturedActivitiesSection: React.FC<FeaturedActivitiesSectionProps>
             </div>
 
             <div className="px-1 space-y-2">
-              <div className="flex items-center gap-3 text-xs sm:text-sm font-medium text-slate-500">
+              <div className="flex items-center gap-3 text-sm sm:text-base font-medium text-slate-500">
                 <span className="text-[#0284C7] font-semibold">{item.category}</span>
                 <span>•</span>
                 <span className="font-mono">{item.date}</span>
               </div>
 
               <div className="flex items-start justify-between gap-4">
-                <h3 className="text-xl sm:text-2xl font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
+                <h3 className="text-2xl sm:text-3xl font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
                   {item.title}
                 </h3>
                 <ArrowUpRight className="h-5 w-5 text-slate-300 group-hover:text-[#0284C7] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0 mt-1" />

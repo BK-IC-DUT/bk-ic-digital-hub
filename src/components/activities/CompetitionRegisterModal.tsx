@@ -109,15 +109,15 @@ export const CompetitionRegisterModal: React.FC<CompetitionRegisterModalProps> =
               <CheckCircle2 className="h-9 w-9" />
             </div>
             <div className="space-y-2">
-              <h3 className="text-xl font-bold text-slate-900">
+              <h3 className="text-2xl font-bold text-slate-900">
                 Nộp đơn Đăng ký Cuộc thi thành công!
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 max-w-md mx-auto leading-relaxed">
                 Ban Chuyên môn và Hội đồng Trọng tài BK-IC đã tiếp nhận hồ sơ tham gia cuộc thi:
                 <span className="block font-semibold text-[#075985] mt-1">{competitionTitle}</span>
               </p>
             </div>
-            <div className="p-4 rounded-2xl bg-sky-50/80 border border-sky-100 text-xs text-[#075985] text-left space-y-1">
+            <div className="p-4 rounded-2xl bg-sky-50/80 border border-sky-100 text-sm text-[#075985] text-left space-y-1">
               <p className="font-semibold">Bước tiếp theo cho {regType === 'team' ? 'đội thi' : 'thí sinh'}:</p>
               <ul className="list-disc pl-4 space-y-0.5 text-slate-600">
                 <li>Thông báo xác nhận và tài liệu kỹ thuật đã được gửi về: <span className="font-medium text-slate-900">{formData.leaderEmail}</span></li>
@@ -127,7 +127,7 @@ export const CompetitionRegisterModal: React.FC<CompetitionRegisterModalProps> =
             <div className="pt-2">
               <button
                 onClick={handleResetAndClose}
-                className="w-full py-3 px-5 rounded-xl bg-[#0284C7] text-white font-bold text-xs hover:bg-[#0369A1] transition shadow-xs"
+                className="w-full py-3 px-5 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition shadow-xs"
               >
                 Hoàn tất
               </button>
@@ -136,20 +136,20 @@ export const CompetitionRegisterModal: React.FC<CompetitionRegisterModalProps> =
         ) : (
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-[#0284C7] border border-sky-100 uppercase tracking-wide">
+              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[13px] font-bold bg-sky-50 text-[#0284C7] border border-sky-100 uppercase tracking-wide">
                 <Award className="h-3 w-3" />
                 <span>Hồ sơ Đăng ký Cuộc thi</span>
               </div>
-              <h3 className="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
                 {competitionTitle}
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-sm text-slate-500">
                 Nộp thông tin đội thi và tóm tắt ý tưởng để Ban Tổ chức thẩm định hồ sơ.
               </p>
             </div>
 
             {/* Registration Type Selector */}
-            <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-2xl text-xs font-semibold">
+            <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-2xl text-sm font-semibold">
               <button
                 type="button"
                 onClick={() => setRegType('team')}
@@ -173,13 +173,13 @@ export const CompetitionRegisterModal: React.FC<CompetitionRegisterModalProps> =
             </div>
 
             {errorMsg && (
-              <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-start gap-2">
+              <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-sm text-rose-700 flex items-start gap-2">
                 <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{errorMsg}</span>
               </div>
             )}
 
-            <div className="space-y-3.5 text-xs">
+            <div className="space-y-3.5 text-sm">
               {regType === 'team' && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="sm:col-span-2">
@@ -274,14 +274,14 @@ export const CompetitionRegisterModal: React.FC<CompetitionRegisterModalProps> =
               <button
                 type="button"
                 onClick={handleResetAndClose}
-                className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-xs hover:bg-slate-50 transition"
+                className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50 transition"
               >
                 Hủy bỏ
               </button>
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0284C7] text-white font-bold text-xs hover:bg-[#0369A1] transition disabled:opacity-50 shadow-xs"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition disabled:opacity-50 shadow-xs"
               >
                 {loading ? (
                   <>

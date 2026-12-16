@@ -122,7 +122,7 @@ export const Navbar: React.FC = () => {
             </div>
 
             {/* CENTER: Audience-First Navigation */}
-            <nav className="flex items-center justify-center shrink-0 gap-1 xl:gap-2 text-[15px] font-semibold text-[#334155] px-2">
+            <nav className="flex items-center justify-center shrink-0 gap-1 xl:gap-2 text-[17px] font-semibold text-[#334155] px-2">
               <NavLink
                 to="/about"
                 className={`px-3.5 py-2 rounded-xl transition-colors ${
@@ -168,7 +168,7 @@ export const Navbar: React.FC = () => {
                             key={item.to}
                             to={item.to}
                             onClick={() => setActivitiesDropdown(false)}
-                            className={`block rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
+                            className={`block rounded-xl px-3.5 py-2.5 text-base font-semibold transition ${
                               isSubActive
                                 ? 'bg-[#0284C7] text-white'
                                 : 'text-[#334155] hover:bg-[#F0F8FF] hover:text-[#0284C7]'
@@ -239,7 +239,7 @@ export const Navbar: React.FC = () => {
                                 }, 50);
                               }
                             }}
-                            className={`block rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
+                            className={`block rounded-xl px-3.5 py-2.5 text-base font-semibold transition ${
                               isSubActive
                                 ? 'bg-[#0284C7] text-white'
                                 : 'text-[#334155] hover:bg-[#F0F8FF] hover:text-[#0284C7]'
@@ -261,10 +261,10 @@ export const Navbar: React.FC = () => {
                 {currentUser ? (
                   <div className="flex items-center gap-2.5">
                     <div className="hidden xl:flex flex-col items-end text-right">
-                      <span className="text-xs font-bold text-[#0F172A] leading-tight">
+                      <span className="text-sm font-bold text-[#0F172A] leading-tight">
                         {currentUser.fullName}
                       </span>
-                      <span className="text-[11px] text-[#0284C7] font-semibold">
+                      <span className="text-[13px] text-[#0284C7] font-semibold">
                         {currentRole === 'admin'
                           ? 'BCN (Admin)'
                           : currentRole === 'leader'
@@ -278,7 +278,7 @@ export const Navbar: React.FC = () => {
                     {currentRole === 'admin' || currentRole === 'sysadmin' ? (
                       <Link
                         to="/admin"
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#0284C7] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#075985]"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#0284C7] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#075985]"
                       >
                         <ShieldCheck className="h-4 w-4" />
                         <span>Quản trị</span>
@@ -286,7 +286,7 @@ export const Navbar: React.FC = () => {
                     ) : (
                       <Link
                         to="/portal"
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#0284C7] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#075985]"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#0284C7] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#075985]"
                       >
                         <UserIcon className="h-4 w-4" />
                         <span>Portal</span>
@@ -305,13 +305,13 @@ export const Navbar: React.FC = () => {
                   <>
                     <Link
                       to="/login"
-                      className="px-3.5 py-2 rounded-xl text-sm font-semibold text-[#334155] hover:text-[#0284C7] hover:bg-[#F0F8FF] transition"
+                      className="px-3.5 py-2 rounded-xl text-base font-semibold text-[#334155] hover:text-[#0284C7] hover:bg-[#F0F8FF] transition"
                     >
                       Đăng nhập
                     </Link>
                     <Link
                       to="/activities/tuyen-thanh-vien"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#38BDF8] hover:from-[#075985] hover:to-[#0284C7] px-5 py-2.5 text-sm font-bold text-white shadow-sm shadow-sky-500/20 transition-all group"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#38BDF8] hover:from-[#075985] hover:to-[#0284C7] px-5 py-2.5 text-base font-bold text-white shadow-sm shadow-sky-500/20 transition-all group"
                     >
                       <span>Tham gia</span>
                       <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
@@ -338,7 +338,7 @@ export const Navbar: React.FC = () => {
               ) : (
                 <Link
                   to="/activities/tuyen-thanh-vien"
-                  className="rounded-xl bg-[#0284C7] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#075985] transition"
+                  className="rounded-xl bg-[#0284C7] px-3.5 py-2 text-sm font-bold text-white hover:bg-[#075985] transition"
                 >
                   Tham gia
                 </Link>
@@ -366,7 +366,7 @@ export const Navbar: React.FC = () => {
           >
             <div className="space-y-5">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#075985]">
+                <span className="text-sm font-bold uppercase tracking-wider text-[#075985]">
                   Điều hướng BK-IC
                 </span>
                 <button
@@ -381,7 +381,7 @@ export const Navbar: React.FC = () => {
                 <Link
                   to="/about"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`block p-3 rounded-xl text-base font-semibold transition ${
+                  className={`block p-3 rounded-xl text-lg font-semibold transition ${
                     isAboutActive ? 'bg-[#F0F8FF] text-[#0284C7]' : 'text-[#0F172A] hover:bg-[#F0F8FF]/60'
                   }`}
                 >
@@ -392,7 +392,7 @@ export const Navbar: React.FC = () => {
                   <Link
                     to="/activities"
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`block p-2 rounded-lg text-base font-semibold ${
+                    className={`block p-2 rounded-lg text-lg font-semibold ${
                       isActivitiesActive ? 'text-[#0284C7]' : 'text-[#0F172A]'
                     }`}
                   >
@@ -404,7 +404,7 @@ export const Navbar: React.FC = () => {
                         key={item.to}
                         to={item.to}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`block px-3 py-2 rounded-lg text-sm transition ${
+                        className={`block px-3 py-2 rounded-lg text-base transition ${
                           location.pathname === item.to
                             ? 'bg-[#0284C7] text-white font-semibold'
                             : 'text-[#334155] hover:bg-white hover:text-[#0284C7]'
@@ -419,7 +419,7 @@ export const Navbar: React.FC = () => {
                 <Link
                   to="/news"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`block p-3 rounded-xl text-base font-semibold transition ${
+                  className={`block p-3 rounded-xl text-lg font-semibold transition ${
                     isNewsActive ? 'bg-[#F0F8FF] text-[#0284C7]' : 'text-[#0F172A] hover:bg-[#F0F8FF]/60'
                   }`}
                 >
@@ -429,7 +429,7 @@ export const Navbar: React.FC = () => {
                 <Link
                   to="/partnership"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`block p-3 rounded-xl text-base font-semibold transition ${
+                  className={`block p-3 rounded-xl text-lg font-semibold transition ${
                     isPartnershipActive ? 'bg-[#F0F8FF] text-[#0284C7]' : 'text-[#0F172A] hover:bg-[#F0F8FF]/60'
                   }`}
                 >
@@ -444,7 +444,7 @@ export const Navbar: React.FC = () => {
                   <Link
                     to={currentRole === 'admin' || currentRole === 'sysadmin' ? '/admin' : '/portal'}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block w-full py-3 text-center bg-[#0284C7] text-white rounded-xl text-sm font-bold"
+                    className="block w-full py-3 text-center bg-[#0284C7] text-white rounded-xl text-base font-bold"
                   >
                     {currentRole === 'admin' || currentRole === 'sysadmin' ? 'Mở Bảng Quản trị' : 'Mở Member Portal'}
                   </Link>
@@ -453,7 +453,7 @@ export const Navbar: React.FC = () => {
                       logout();
                       setMobileMenuOpen(false);
                     }}
-                    className="block w-full py-2.5 text-center border border-slate-200 text-[#334155] rounded-xl text-sm font-semibold cursor-pointer"
+                    className="block w-full py-2.5 text-center border border-slate-200 text-[#334155] rounded-xl text-base font-semibold cursor-pointer"
                   >
                     Đăng xuất
                   </button>
@@ -463,14 +463,14 @@ export const Navbar: React.FC = () => {
                   <Link
                     to="/activities/tuyen-thanh-vien"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block w-full py-3 text-center bg-gradient-to-r from-[#0284C7] to-[#38BDF8] text-white rounded-xl text-sm font-bold"
+                    className="block w-full py-3 text-center bg-gradient-to-r from-[#0284C7] to-[#38BDF8] text-white rounded-xl text-base font-bold"
                   >
                     Tham gia BK-IC
                   </Link>
                   <Link
                     to="/login"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block w-full py-2.5 text-center border border-[#BAE6FD] bg-[#F0F8FF] text-[#075985] rounded-xl text-sm font-semibold"
+                    className="block w-full py-2.5 text-center border border-[#BAE6FD] bg-[#F0F8FF] text-[#075985] rounded-xl text-base font-semibold"
                   >
                     Đăng nhập Thành viên
                   </Link>

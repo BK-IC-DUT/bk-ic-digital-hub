@@ -24,9 +24,9 @@ export const Button: React.FC<ButtonProps> = ({
   ...rest
 }) => {
   const sizeClasses = {
-    sm: 'px-3.5 py-1.5 text-xs',
-    md: 'px-5 py-2.5 text-xs sm:text-sm',
-    lg: 'px-6 py-3.5 text-sm sm:text-base'
+    sm: 'px-3.5 py-1.5 text-sm',
+    md: 'px-5 py-2.5 text-sm sm:text-base',
+    lg: 'px-6 py-3.5 text-base sm:text-lg'
   }[size];
 
   const variantClasses = {

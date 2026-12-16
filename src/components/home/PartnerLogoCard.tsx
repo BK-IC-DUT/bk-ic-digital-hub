@@ -31,14 +31,14 @@ export const PartnerLogoCard: React.FC<PartnerLogoCardProps> = ({ partner }) => 
             className="max-h-12 max-w-[160px] w-auto object-contain group-hover:scale-105 transition-transform duration-300"
           />
         ) : (
-          <div className="w-12 h-12 rounded-xl bg-[#F0F8FF] border border-[#BAE6FD] text-[#075985] flex items-center justify-center font-mono font-bold text-xs">
+          <div className="w-12 h-12 rounded-xl bg-[#F0F8FF] border border-[#BAE6FD] text-[#075985] flex items-center justify-center font-mono font-bold text-sm">
             {partner.initials || partner.name.slice(0, 3).toUpperCase()}
           </div>
         )}
       </div>
 
       <div className="mt-3 w-full">
-        <p className="text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors line-clamp-2 leading-snug">
+        <p className="text-sm sm:text-base font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors line-clamp-2 leading-snug">
           {partner.name}
         </p>
       </div>

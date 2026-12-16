@@ -50,10 +50,10 @@ export const ActivitiesLayout: React.FC = () => {
                 <Calendar className="h-4.5 w-4.5" />
               </div>
               <div className="text-left">
-                <div className="text-lg sm:text-xl font-black text-[#075985] leading-none font-mono">
+                <div className="text-xl sm:text-2xl font-black text-[#075985] leading-none font-mono">
                   {activeSessionsCount}
                 </div>
-                <div className="text-xs text-[#334155] font-medium mt-0.5">Buổi sinh hoạt</div>
+                <div className="text-sm text-[#334155] font-medium mt-0.5">Buổi sinh hoạt</div>
               </div>
             </div>
 
@@ -62,10 +62,10 @@ export const ActivitiesLayout: React.FC = () => {
                 <Sparkles className="h-4.5 w-4.5" />
               </div>
               <div className="text-left">
-                <div className="text-lg sm:text-xl font-black text-[#075985] leading-none font-mono">
+                <div className="text-xl sm:text-2xl font-black text-[#075985] leading-none font-mono">
                   {workshopsCount}
                 </div>
-                <div className="text-xs text-[#334155] font-medium mt-0.5">Workshop</div>
+                <div className="text-sm text-[#334155] font-medium mt-0.5">Workshop</div>
               </div>
             </div>
 
@@ -74,10 +74,10 @@ export const ActivitiesLayout: React.FC = () => {
                 <Award className="h-4.5 w-4.5" />
               </div>
               <div className="text-left">
-                <div className="text-lg sm:text-xl font-black text-[#075985] leading-none font-mono">
+                <div className="text-xl sm:text-2xl font-black text-[#075985] leading-none font-mono">
                   {competitionsCount}
                 </div>
-                <div className="text-xs text-[#334155] font-medium mt-0.5">Cuộc thi</div>
+                <div className="text-sm text-[#334155] font-medium mt-0.5">Cuộc thi</div>
               </div>
             </div>
 
@@ -86,10 +86,10 @@ export const ActivitiesLayout: React.FC = () => {
                 <Rocket className="h-4.5 w-4.5" />
               </div>
               <div className="text-left">
-                <div className="text-lg sm:text-xl font-black text-[#075985] leading-none font-mono">
+                <div className="text-xl sm:text-2xl font-black text-[#075985] leading-none font-mono">
                   {projectsCount}
                 </div>
-                <div className="text-xs text-[#334155] font-medium mt-0.5">Dự án</div>
+                <div className="text-sm text-[#334155] font-medium mt-0.5">Dự án</div>
               </div>
             </div>
           </div>

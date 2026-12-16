@@ -48,20 +48,20 @@ export class ErrorBoundary extends Component<Props, State> {
             </div>
 
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-semibold">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-red-400 text-sm font-semibold">
                 <ShieldAlert className="h-3.5 w-3.5" />
                 <span>BK-IC Digital Hub Recovery</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
                 Đã xảy ra sự cố giao diện
               </h2>
-              <p className="text-xs text-slate-400 leading-relaxed max-w-sm mx-auto">
+              <p className="text-sm text-slate-400 leading-relaxed max-w-sm mx-auto">
                 Hệ thống phát hiện lỗi hiển thị và đã kích hoạt cơ chế bảo vệ phiên làm việc an toàn để tránh mất mát dữ liệu.
               </p>
             </div>
 
             {this.state.error && (
-              <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 text-left font-mono text-[11px] text-red-300 max-h-36 overflow-y-auto break-all">
+              <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 text-left font-mono text-[13px] text-red-300 max-h-36 overflow-y-auto break-all">
                 {this.state.error.message || String(this.state.error)}
               </div>
             )}
@@ -70,7 +70,7 @@ export class ErrorBoundary extends Component<Props, State> {
               <button
                 type="button"
                 onClick={this.handleReload}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition shadow-lg shadow-blue-500/20"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition shadow-lg shadow-blue-500/20"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 <span>Tải lại trang</span>
@@ -79,7 +79,7 @@ export class ErrorBoundary extends Component<Props, State> {
               <button
                 type="button"
                 onClick={this.handleGoHome}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition"
               >
                 <Home className="h-3.5 w-3.5" />
                 <span>Về trang chủ</span>

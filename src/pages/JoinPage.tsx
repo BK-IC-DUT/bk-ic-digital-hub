@@ -142,7 +142,7 @@ export const JoinPage: React.FC = () => {
           <div className="inline-flex p-1 bg-white/10 border border-white/20 backdrop-blur-md rounded-2xl shadow-xs">
             <button
               onClick={() => setActiveTab('apply')}
-              className={`px-5 py-2.5 text-xs font-bold rounded-xl transition duration-200 ${
+              className={`px-5 py-2.5 text-sm font-bold rounded-xl transition duration-200 ${
                 activeTab === 'apply'
                   ? 'bg-gradient-to-r from-white via-slate-100 to-sky-50 text-[#075985] shadow-xs'
                   : 'text-slate-200 hover:text-white'
@@ -152,7 +152,7 @@ export const JoinPage: React.FC = () => {
             </button>
             <button
               onClick={() => setActiveTab('track')}
-              className={`px-5 py-2.5 text-xs font-bold rounded-xl transition duration-200 ${
+              className={`px-5 py-2.5 text-sm font-bold rounded-xl transition duration-200 ${
                 activeTab === 'track'
                   ? 'bg-gradient-to-r from-white via-slate-100 to-sky-50 text-[#075985] shadow-xs'
                   : 'text-slate-200 hover:text-white'
@@ -176,10 +176,10 @@ export const JoinPage: React.FC = () => {
                   <Clock className="h-8 w-8" />
                 </div>
                 <div className="space-y-3 max-w-lg mx-auto">
-                  <h2 className="text-2xl font-bold text-slate-900">
+                  <h2 className="text-3xl font-bold text-slate-900">
                     Chưa mở đợt tuyển thành viên mới
                   </h2>
-                  <div className="rounded-2xl border border-blue-200 bg-blue-50/70 p-5 text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+                  <div className="rounded-2xl border border-blue-200 bg-blue-50/70 p-5 text-base sm:text-lg text-slate-800 leading-relaxed font-medium">
                     Hiện tại chưa đến thời gian tuyển thành viên mới. Hãy theo dõi Fanpage chính thức của BK-IC để cập nhật thông tin về đợt tuyển tiếp theo!
                   </div>
                 </div>
@@ -189,13 +189,13 @@ export const JoinPage: React.FC = () => {
                     href={fanpageUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#245BFA] px-7 py-3 text-xs font-bold text-white hover:bg-blue-700 transition shadow-xs"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#245BFA] px-7 py-3 text-sm font-bold text-white hover:bg-blue-700 transition shadow-xs"
                   >
                     <span>Theo dõi Fanpage chính thức</span>
                   </a>
                   <button
                     onClick={() => setActiveTab('track')}
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-6 py-3 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition"
                   >
                     <Search className="h-4 w-4" />
                     <span>Tra cứu hồ sơ đã nộp</span>
@@ -208,16 +208,16 @@ export const JoinPage: React.FC = () => {
                   <CheckCircle2 className="h-10 w-10" />
                 </div>
                 <div className="space-y-2">
-                  <h2 className="text-2xl font-bold text-slate-900">
+                  <h2 className="text-3xl font-bold text-slate-900">
                     Nộp đơn ứng tuyển thành công!
                   </h2>
-                  <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                  <p className="text-base text-slate-600 max-w-md mx-auto leading-relaxed">
                     Hội đồng Tuyển dụng BK-IC đã tiếp nhận hồ sơ của bạn. Chúng mình sẽ liên hệ qua email và số điện thoại để thông báo lịch phỏng vấn.
                   </p>
                 </div>
 
-                <div className="max-w-xs mx-auto rounded-xl bg-slate-50 border border-slate-200 p-4 font-mono text-xs text-slate-700">
-                  Mã hồ sơ: <strong className="text-blue-600 text-sm">{submittedAppId}</strong>
+                <div className="max-w-xs mx-auto rounded-xl bg-slate-50 border border-slate-200 p-4 font-mono text-sm text-slate-700">
+                  Mã hồ sơ: <strong className="text-blue-600 text-base">{submittedAppId}</strong>
                 </div>
 
                 <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -239,7 +239,7 @@ export const JoinPage: React.FC = () => {
                         portfolioUrl: ''
                       });
                     }}
-                    className="rounded-xl border border-slate-300 px-6 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+                    className="rounded-xl border border-slate-300 px-6 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition"
                   >
                     Nộp đơn khác
                   </button>
@@ -249,7 +249,7 @@ export const JoinPage: React.FC = () => {
                       setSearchStudentId(formData.studentId);
                       setSubmittedAppId(null);
                     }}
-                    className="rounded-xl bg-[#245BFA] px-6 py-2.5 text-xs font-semibold text-white hover:bg-blue-700 transition"
+                    className="rounded-xl bg-[#245BFA] px-6 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 transition"
                   >
                     Xem tiến độ xét duyệt
                   </button>
@@ -258,7 +258,7 @@ export const JoinPage: React.FC = () => {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-8">
                 {/* Notice */}
-                <div className="rounded-xl bg-blue-50 border border-blue-200 p-4 text-xs text-blue-900 leading-relaxed flex items-start gap-2.5">
+                <div className="rounded-xl bg-blue-50 border border-blue-200 p-4 text-sm text-blue-900 leading-relaxed flex items-start gap-2.5">
                   <ShieldCheck className="h-4 w-4 text-blue-600 shrink-0 mt-0.5" />
                   <div>
                     <strong>Quy trình tuyển dụng minh bạch:</strong> Tất cả sinh viên đang theo học tại Trường ĐH Bách khoa - ĐHĐN đều có cơ hội bình đẳng. Đơn ứng tuyển sẽ được xem xét kỹ lưỡng bởi Ban Chủ nhiệm (BCN) và Ban Thành viên (BTV) trước khi xếp lịch phỏng vấn.
@@ -267,14 +267,14 @@ export const JoinPage: React.FC = () => {
 
                 {/* Section 1: Personal Info */}
                 <div className="space-y-4">
-                  <h3 className="text-base font-bold text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
                     <User className="h-4 w-4 text-blue-600" />
                     <span>1. Thông tin Cá nhân & Học tập</span>
                   </h3>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label className="block text-sm font-semibold text-slate-700 mb-1">
                         Họ và tên *
                       </label>
                       <input
@@ -283,12 +283,12 @@ export const JoinPage: React.FC = () => {
                         placeholder="Nguyễn Văn An"
                         value={formData.fullName}
                         onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs text-slate-800 focus:border-blue-500 focus:outline-none"
+                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:border-blue-500 focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label className="block text-sm font-semibold text-slate-700 mb-1">
                         Mã số sinh viên (MSSV) *
                       </label>
                       <input
@@ -297,12 +297,12 @@ export const JoinPage: React.FC = () => {
                         placeholder="Ví dụ: 102240012"
                         value={formData.studentId}
                         onChange={(e) => setFormData({ ...formData, studentId: e.target.value })}
-                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-mono text-slate-800 focus:border-blue-500 focus:outline-none"
+                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono text-slate-800 focus:border-blue-500 focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label className="block text-sm font-semibold text-slate-700 mb-1">
                         Email sinh viên (hoặc Gmail cá nhân) *
                       </label>
                       <input
@@ -311,12 +311,12 @@ export const JoinPage: React.FC = () => {
                         placeholder="an.nv@dut.udn.vn"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs text-slate-800 focus:border-blue-500 focus:outline-none"
+                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:border-blue-500 focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label className="block text-sm font-semibold text-slate-700 mb-1">
                         Số điện thoại / Zalo *
                       </label>
                       <input
@@ -325,18 +325,18 @@ export const JoinPage: React.FC = () => {
                         placeholder="0901 234 567"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs text-slate-800 focus:border-blue-500 focus:outline-none"
+                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:border-blue-500 focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label className="block text-sm font-semibold text-slate-700 mb-1">
                         Khoa đào tạo *
                       </label>
                       <select
                         value={formData.faculty}
                         onChange={(e) => setFormData({ ...formData, faculty: e.target.value })}
-                        className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs text-slate-800 focus:border-blue-500 focus:outline-none"
+                        className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-800 focus:border-blue-500 focus:outline-none"
                       >
                         {dutFaculties.map((f) => (
                           <option key={f} value={f}>{f}</option>
@@ -347,10 +347,10 @@ export const JoinPage: React.FC = () => {
                     <div className="grid grid-cols-2 gap-2">
                       <div>
                         <div className="flex items-center justify-between mb-1">
-                          <label className="block text-xs font-semibold text-slate-700">
+                          <label className="block text-sm font-semibold text-slate-700">
                             Lớp sinh hoạt
                           </label>
-                          <span className="text-[11px] font-medium text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">
+                          <span className="text-[13px] font-medium text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">
                             Khóa {extractAcademicYear(formData.classId)}
                           </span>
                         </div>
@@ -366,18 +366,18 @@ export const JoinPage: React.FC = () => {
                               academicYear: extractAcademicYear(val)
                             });
                           }}
-                          className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-800 focus:border-blue-500 focus:outline-none"
+                          className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-blue-500 focus:outline-none"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-slate-700 mb-1">
+                        <label className="block text-sm font-semibold text-slate-700 mb-1">
                           Khóa học (Nhận diện tự động)
                         </label>
                         <input
                           type="text"
                           readOnly
                           value={`Khóa ${extractAcademicYear(formData.classId)}`}
-                          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600 font-medium focus:outline-none cursor-not-allowed"
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-600 font-medium focus:outline-none cursor-not-allowed"
                         />
                       </div>
                     </div>
@@ -386,7 +386,7 @@ export const JoinPage: React.FC = () => {
 
                 {/* Section 2: Track Selection */}
                 <div className="space-y-4">
-                  <h3 className="text-base font-bold text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
                     <Layers className="h-4 w-4 text-blue-600" />
                     <span>2. Chọn Ban / Mảng Chuyên môn quan tâm *</span>
                   </h3>
@@ -402,7 +402,7 @@ export const JoinPage: React.FC = () => {
                         }`}
                       >
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-xs font-bold text-slate-900">{t.name}</span>
+                          <span className="text-sm font-bold text-slate-900">{t.name}</span>
                           <input
                             type="radio"
                             name="interestTrack"
@@ -412,7 +412,7 @@ export const JoinPage: React.FC = () => {
                             className="text-blue-600 focus:ring-blue-500 h-4 w-4"
                           />
                         </div>
-                        <p className="text-[11px] text-slate-500 leading-relaxed">
+                        <p className="text-[13px] text-slate-500 leading-relaxed">
                           {t.desc}
                         </p>
                       </label>
@@ -422,13 +422,13 @@ export const JoinPage: React.FC = () => {
 
                 {/* Section 3: Motivation & Skills */}
                 <div className="space-y-4">
-                  <h3 className="text-base font-bold text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
                     <FileText className="h-4 w-4 text-blue-600" />
                     <span>3. Động lực & Năng lực Bản thân</span>
                   </h3>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-sm font-semibold text-slate-700 mb-1">
                       Vì sao bạn muốn gia nhập BK-IC? Bạn kỳ vọng sẽ đóng góp điều gì cho câu lạc bộ? *
                     </label>
                     <textarea
@@ -437,13 +437,13 @@ export const JoinPage: React.FC = () => {
                       placeholder="Chia sẻ lý do và mong muốn của bạn khi tham gia môi trường đổi mới sáng tạo..."
                       value={formData.motivation}
                       onChange={(e) => setFormData({ ...formData, motivation: e.target.value })}
-                      className="w-full rounded-xl border border-slate-300 p-3 text-xs text-slate-800 leading-relaxed focus:border-blue-500 focus:outline-none"
+                      className="w-full rounded-xl border border-slate-300 p-3 text-sm text-slate-800 leading-relaxed focus:border-blue-500 focus:outline-none"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label className="block text-sm font-semibold text-slate-700 mb-1">
                         Kỹ năng / Công nghệ bạn đã từng tiếp cận
                       </label>
                       <input
@@ -451,12 +451,12 @@ export const JoinPage: React.FC = () => {
                         placeholder="Ví dụ: Python, C++, Figma, SolidWorks, Tiếng Anh..."
                         value={formData.skills}
                         onChange={(e) => setFormData({ ...formData, skills: e.target.value })}
-                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-800 focus:border-blue-500 focus:outline-none"
+                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-blue-500 focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      <label className="block text-sm font-semibold text-slate-700 mb-1">
                         Link GitHub / Portfolio / CV (Nếu có)
                       </label>
                       <input
@@ -464,19 +464,19 @@ export const JoinPage: React.FC = () => {
                         placeholder="https://github.com/..."
                         value={formData.portfolioUrl}
                         onChange={(e) => setFormData({ ...formData, portfolioUrl: e.target.value })}
-                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-800 focus:border-blue-500 focus:outline-none"
+                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-blue-500 focus:outline-none"
                       />
                     </div>
                   </div>
                 </div>
 
                 <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-xs text-slate-400">
+                  <span className="text-sm text-slate-400">
                     (*) Các trường bắt buộc điền
                   </span>
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#245BFA] px-7 py-3 text-xs font-semibold text-white shadow-md shadow-blue-500/20 hover:bg-blue-700 transition"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#245BFA] px-7 py-3 text-sm font-semibold text-white shadow-md shadow-blue-500/20 hover:bg-blue-700 transition"
                   >
                     <span>Gửi đơn Ứng tuyển</span>
                     <Send className="h-3.5 w-3.5" />
@@ -493,10 +493,10 @@ export const JoinPage: React.FC = () => {
           <ScrollReveal direction="up" distance={20} duration={0.65}>
             <div className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-10 shadow-xs hover:border-[#38BDF8]/60 hover:shadow-xl hover:shadow-sky-500/5 transition-all duration-300 space-y-6">
             <div className="max-w-md mx-auto text-center space-y-2">
-              <h2 className="text-xl font-bold text-slate-900">
+              <h2 className="text-2xl font-bold text-slate-900">
                 Kiểm tra tiến độ xét duyệt đơn
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-sm text-slate-500">
                 Nhập Mã số sinh viên (MSSV) hoặc Mã hồ sơ để tra cứu kết quả phỏng vấn.
               </p>
             </div>
@@ -508,11 +508,11 @@ export const JoinPage: React.FC = () => {
                 placeholder="Nhập MSSV (vd: 102240012) hoặc Mã đơn"
                 value={searchStudentId}
                 onChange={(e) => setSearchStudentId(e.target.value)}
-                className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-mono text-slate-800 focus:border-blue-500 focus:outline-none"
+                className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono text-slate-800 focus:border-blue-500 focus:outline-none"
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-5 py-2 text-xs font-semibold text-white hover:bg-slate-800 transition"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-5 py-2 text-sm font-semibold text-white hover:bg-slate-800 transition"
               >
                 <Search className="h-3.5 w-3.5" />
                 <span>Tra cứu</span>
@@ -525,10 +525,10 @@ export const JoinPage: React.FC = () => {
                   <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 space-y-4">
                     <div className="flex items-center justify-between border-b border-slate-200/80 pb-3">
                       <div>
-                        <div className="text-xs text-slate-400 font-mono">{foundApp.id}</div>
-                        <h4 className="text-base font-bold text-slate-900">{foundApp.fullName}</h4>
+                        <div className="text-sm text-slate-400 font-mono">{foundApp.id}</div>
+                        <h4 className="text-lg font-bold text-slate-900">{foundApp.fullName}</h4>
                       </div>
-                      <span className={`text-xs font-semibold px-3 py-1 rounded-full ${
+                      <span className={`text-sm font-semibold px-3 py-1 rounded-full ${
                         foundApp.status === 'approved'
                           ? 'bg-emerald-100 text-emerald-800'
                           : foundApp.status === 'under_review'
@@ -547,7 +547,7 @@ export const JoinPage: React.FC = () => {
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 text-xs text-slate-600">
+                    <div className="grid grid-cols-2 gap-3 text-sm text-slate-600">
                       <div>
                         <span className="text-slate-400 block">MSSV:</span>
                         <span className="font-mono font-medium">{foundApp.studentId}</span>
@@ -567,13 +567,13 @@ export const JoinPage: React.FC = () => {
                     </div>
 
                     {foundApp.reviewNotes && (
-                      <div className="rounded-xl bg-white border border-slate-200 p-3 text-xs text-slate-700">
+                      <div className="rounded-xl bg-white border border-slate-200 p-3 text-sm text-slate-700">
                         <strong>Ghi chú từ Ban Tuyển dụng:</strong> {foundApp.reviewNotes}
                       </div>
                     )}
                   </div>
                 ) : (
-                  <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-xs text-slate-500">
+                  <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">
                     Không tìm thấy hồ sơ nào tương ứng với từ khóa "{searchStudentId}". Vui lòng kiểm tra lại chính xác MSSV.
                   </div>
                 )}

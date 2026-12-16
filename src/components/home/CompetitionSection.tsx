@@ -32,7 +32,7 @@ export const CompetitionSection: React.FC<CompetitionSectionProps> = ({
 
           <Link
             to="/activities/cuoc-thi"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0284C7] hover:text-[#075985] transition shrink-0 pb-1 group"
+            className="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-[#0284C7] hover:text-[#075985] transition shrink-0 pb-1 group"
           >
             <span>Tất cả cuộc thi</span>
             <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -47,8 +47,8 @@ export const CompetitionSection: React.FC<CompetitionSectionProps> = ({
         ) : (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-[#F0F8FF]/40 p-12 text-center space-y-2">
             <Trophy className="h-7 w-7 text-[#0284C7] mx-auto" />
-            <h3 className="text-sm font-bold text-[#0F172A]">Hiện chưa có cuộc thi mở đơn</h3>
-            <p className="text-xs text-slate-500">Các cuộc thi mới sẽ được cập nhật sớm trên hệ thống.</p>
+            <h3 className="text-base font-bold text-[#0F172A]">Hiện chưa có cuộc thi mở đơn</h3>
+            <p className="text-sm text-slate-500">Các cuộc thi mới sẽ được cập nhật sớm trên hệ thống.</p>
           </div>
         )}
       </ScrollReveal>

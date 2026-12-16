@@ -58,8 +58,8 @@ export const DetailInfoModal: React.FC<DetailInfoModalProps> = ({ data, onClose 
 
   const renderActionButton = (action: DetailInfoAction, isPrimary: boolean) => {
     const className = isPrimary
-      ? 'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#075985] hover:bg-[#0284C7] text-white text-xs sm:text-sm font-bold transition cursor-pointer'
-      : 'inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:border-[#0284C7] text-[#075985] text-xs sm:text-sm font-semibold transition cursor-pointer';
+      ? 'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#075985] hover:bg-[#0284C7] text-white text-sm sm:text-base font-bold transition cursor-pointer'
+      : 'inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:border-[#0284C7] text-[#075985] text-sm sm:text-base font-semibold transition cursor-pointer';
 
     if (action.onClick) {
       return (
@@ -137,12 +137,12 @@ export const DetailInfoModal: React.FC<DetailInfoModalProps> = ({ data, onClose 
             {(data.eyebrow || data.badge) && (
               <div className="absolute bottom-3.5 left-5 flex flex-wrap items-center gap-2">
                 {data.eyebrow && (
-                  <span className="px-2.5 py-0.5 rounded-md bg-[#0284C7] text-white text-[10px] font-mono font-bold uppercase tracking-wider">
+                  <span className="px-2.5 py-0.5 rounded-md bg-[#0284C7] text-white text-xs font-mono font-bold uppercase tracking-wider">
                     {data.eyebrow}
                   </span>
                 )}
                 {data.badge && (
-                  <span className="px-2.5 py-0.5 rounded-md bg-white/95 text-[#075985] text-[11px] font-bold">
+                  <span className="px-2.5 py-0.5 rounded-md bg-white/95 text-[#075985] text-[13px] font-bold">
                     {data.badge}
                   </span>
                 )}
@@ -153,12 +153,12 @@ export const DetailInfoModal: React.FC<DetailInfoModalProps> = ({ data, onClose 
           <div className="flex items-center justify-between gap-3 px-6 pt-5 pb-3 border-b border-slate-100">
             <div className="flex flex-wrap items-center gap-2">
               {data.eyebrow && (
-                <span className="px-2.5 py-0.5 rounded-md bg-[#F0F8FF] border border-[#BAE6FD] text-[#075985] text-[10px] font-mono font-bold uppercase tracking-wider">
+                <span className="px-2.5 py-0.5 rounded-md bg-[#F0F8FF] border border-[#BAE6FD] text-[#075985] text-xs font-mono font-bold uppercase tracking-wider">
                   {data.eyebrow}
                 </span>
               )}
               {data.badge && (
-                <span className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold">
+                <span className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[13px] font-semibold">
                   {data.badge}
                 </span>
               )}
@@ -178,7 +178,7 @@ export const DetailInfoModal: React.FC<DetailInfoModalProps> = ({ data, onClose 
         <div className="p-6 sm:p-7 space-y-5">
           <h3
             id="detail-info-modal-title"
-            className="text-xl sm:text-2xl font-black text-[#0F172A] tracking-tight leading-snug"
+            className="text-2xl sm:text-3xl font-black text-[#0F172A] tracking-tight leading-snug"
           >
             {data.title}
           </h3>
@@ -188,10 +188,10 @@ export const DetailInfoModal: React.FC<DetailInfoModalProps> = ({ data, onClose 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-xl bg-[#F0F8FF]/70 border border-[#BAE6FD]/70 p-4">
               {data.meta.map((item) => (
                 <div key={item.label} className="space-y-0.5">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0284C7] block">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284C7] block">
                     {item.label}
                   </span>
-                  <span className="text-xs sm:text-sm font-semibold text-[#0F172A] block leading-snug">
+                  <span className="text-sm sm:text-base font-semibold text-[#0F172A] block leading-snug">
                     {item.value}
                   </span>
                 </div>
@@ -201,13 +201,13 @@ export const DetailInfoModal: React.FC<DetailInfoModalProps> = ({ data, onClose 
 
           {/* Description / Paragraphs */}
           {data.description && (
-            <p className="text-sm sm:text-[15px] text-[#334155] leading-relaxed">
+            <p className="text-base sm:text-[17px] text-[#334155] leading-relaxed">
               {data.description}
             </p>
           )}
 
           {data.paragraphs && data.paragraphs.length > 0 && (
-            <div className="space-y-3 text-sm sm:text-[15px] text-[#334155] leading-relaxed">
+            <div className="space-y-3 text-base sm:text-[17px] text-[#334155] leading-relaxed">
               {data.paragraphs.map((p, idx) => (
                 <p key={idx}>{p}</p>
               ))}
@@ -217,12 +217,12 @@ export const DetailInfoModal: React.FC<DetailInfoModalProps> = ({ data, onClose 
           {/* Bullet Points */}
           {data.points && data.points.length > 0 && (
             <div className="space-y-2.5 pt-1">
-              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#075985]">
+              <div className="text-[13px] font-mono font-bold uppercase tracking-wider text-[#075985]">
                 Nội dung chi tiết
               </div>
               <ul className="space-y-2">
                 {data.points.map((pt, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-sm text-[#334155] leading-relaxed">
+                  <li key={idx} className="flex items-start gap-2.5 text-base text-[#334155] leading-relaxed">
                     <CheckCircle2 className="h-4 w-4 text-[#0284C7] shrink-0 mt-0.5" />
                     <span>{pt}</span>
                   </li>
@@ -233,7 +233,7 @@ export const DetailInfoModal: React.FC<DetailInfoModalProps> = ({ data, onClose 
 
           {/* Highlight Callout */}
           {data.highlight && (
-            <div className="rounded-xl bg-[#F0F8FF] border border-[#BAE6FD] px-4 py-3 text-xs sm:text-sm font-semibold text-[#075985]">
+            <div className="rounded-xl bg-[#F0F8FF] border border-[#BAE6FD] px-4 py-3 text-sm sm:text-base font-semibold text-[#075985]">
               {data.highlight}
             </div>
           )}
@@ -245,7 +245,7 @@ export const DetailInfoModal: React.FC<DetailInfoModalProps> = ({ data, onClose 
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm sm:text-base font-semibold transition cursor-pointer"
             >
               Đóng
             </button>

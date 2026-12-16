@@ -84,21 +84,21 @@ export const PartnershipStats: React.FC = () => {
                 className="flex flex-col p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-[#38BDF8] hover:shadow-md hover:shadow-sky-500/5 transition-all duration-300"
               >
                 <div className="flex items-baseline gap-1">
-                  <span className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0284C7] tracking-tight tabular-nums font-mono">
+                  <span className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#0284C7] tracking-tight tabular-nums font-mono">
                     {displayFormatted}
                   </span>
                   {stat.suffix && (
-                    <span className="text-2xl sm:text-3xl font-bold text-[#38BDF8]">
+                    <span className="text-3xl sm:text-4xl font-bold text-[#38BDF8]">
                       {stat.suffix}
                     </span>
                   )}
                 </div>
 
-                <h3 className="mt-2 text-sm sm:text-base font-bold text-[#10182D]">
+                <h3 className="mt-2 text-base sm:text-lg font-bold text-[#10182D]">
                   {stat.label}
                 </h3>
 
-                <p className="mt-1 text-xs text-slate-500 leading-relaxed font-normal">
+                <p className="mt-1 text-sm text-slate-500 leading-relaxed font-normal">
                   {stat.description}
                 </p>
               </div>
