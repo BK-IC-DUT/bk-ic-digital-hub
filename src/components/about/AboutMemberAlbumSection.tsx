@@ -591,7 +591,7 @@ export const AboutMemberAlbumSection: React.FC = () => {
       alt: member.fullName,
       title: member.fullName,
       subtitle: `${member.departmentName} • ${member.position}`,
-      meta: `MSSV: ${member.studentId}${member.classId ? ` • Lớp: ${member.classId}` : ''} • ${member.faculty}${member.memberId ? ` • Mã TV: ${member.memberId}` : ''} • BK-IC GEN 1`
+      meta: `MSSV: ${member.studentId}${member.classId ? ` • Lớp: ${member.classId}` : ''} • ${member.faculty}${member.memberId ? ` • Mã TV: ${member.memberId}` : ''} • BK-IC`
     });
   }, [getActiveAvatar]);
 
@@ -608,7 +608,7 @@ export const AboutMemberAlbumSection: React.FC = () => {
           <div className="flex items-center justify-between gap-4">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-white text-xs font-mono font-semibold backdrop-blur-md">
               <Sparkles className="h-3.5 w-3.5 text-[#BAE6FD]" />
-              <span>HỒ SƠ NHÂN SỰ • GEN 1 OFFICIAL ROSTER</span>
+              <span>HỒ SƠ NHÂN SỰ • OFFICIAL ROSTER</span>
             </div>
 
             <div className="h-10 w-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-white">
@@ -623,7 +623,7 @@ export const AboutMemberAlbumSection: React.FC = () => {
 
           {/* Subtitle */}
           <p className="text-sm sm:text-base text-sky-100 font-normal leading-relaxed max-w-3xl mt-3">
-            Thế hệ thành viên sáng lập (GEN 1) cùng kiến tạo hệ sinh thái đổi mới sáng tạo Bách Khoa Innovation Club.
+            Thế hệ thành viên sáng lập cùng kiến tạo hệ sinh thái đổi mới sáng tạo Bách Khoa Innovation Club.
           </p>
 
           {/* 4 Stat Badges Grid */}
@@ -633,7 +633,7 @@ export const AboutMemberAlbumSection: React.FC = () => {
                 {totalMembersCount}
               </span>
               <span className="text-xs font-bold text-sky-100 uppercase tracking-wider block mt-1.5">
-                THÀNH VIÊN GEN 1
+                THÀNH VIÊN
               </span>
             </div>
 
@@ -769,7 +769,7 @@ export const AboutMemberAlbumSection: React.FC = () => {
             <div className="space-y-1">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-[#1749B5] uppercase tracking-wider font-mono">
                 <Layers className="h-3.5 w-3.5 text-[#0284C7]" />
-                <span>TOÀN THỂ THẾ HỆ SÁNG LẬP • GEN 1</span>
+                <span>TOÀN THỂ THẾ HỆ SÁNG LẬP</span>
               </div>
               <h4 className="text-lg sm:text-xl font-bold text-slate-900">
                 30 Gương mặt Tiên phong BK-IC
@@ -857,11 +857,6 @@ export const AboutMemberAlbumSection: React.FC = () => {
                       }`}
                     >
                       {deptConfig.label}
-                    </span>
-
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-black/45 text-white backdrop-blur-md border border-white/20">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      <span>GEN 1</span>
                     </span>
                   </div>
 
