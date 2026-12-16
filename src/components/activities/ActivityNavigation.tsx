@@ -1,6 +1,6 @@
 // BK-IC Sticky Activity Navigation Component
 // 6-Tab sticky navigation with smooth motion indicator & mobile horizontal scroll
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useCallback } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
 
@@ -54,6 +54,30 @@ export const ActivityNavigation: React.FC = () => {
   const location = useLocation();
   const navContainerRef = useRef<HTMLDivElement>(null);
   const activeTabRef = useRef<HTMLAnchorElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const isFirstRenderRef = useRef(true);
+
+  // Bring the page back to the start of the tab content (tab bar pinned under the navbar)
+  const scrollToContentStart = useCallback(() => {
+    const sentinel = sentinelRef.current;
+    const rail = railRef.current;
+    if (!sentinel || !rail) return;
+    const stickyTop = parseFloat(window.getComputedStyle(rail).top) || 0;
+    const target = sentinel.getBoundingClientRect().top + window.scrollY - stickyTop;
+    if (window.scrollY > target) {
+      window.scrollTo({ top: target, left: 0, behavior: 'smooth' });
+    }
+  }, []);
+
+  // Switching tabs (from this bar or the navbar dropdown) restarts reading from the top of the new tab
+  useEffect(() => {
+    if (isFirstRenderRef.current) {
+      isFirstRenderRef.current = false;
+      return;
+    }
+    scrollToContentStart();
+  }, [location.pathname, scrollToContentStart]);
 
   // Auto-scroll active tab into horizontal view on mobile without triggering vertical page scroll
   useEffect(() => {
@@ -78,7 +102,12 @@ export const ActivityNavigation: React.FC = () => {
   };
 
   return (
+    <>
+      {/* Marks where the tab bar sits before it becomes sticky */}
+      <div ref={sentinelRef} aria-hidden="true" />
     <div
+      ref={railRef}
+      data-tab-rail
       style={{ top: 'calc(4rem + env(safe-area-inset-top, 0px))' }}
       className="sticky top-16 z-30 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-2xs"
     >
@@ -96,6 +125,7 @@ export const ActivityNavigation: React.FC = () => {
                 ref={active ? activeTabRef : undefined}
                 to={tab.to}
                 preventScrollReset={true}
+                onClick={scrollToContentStart}
                 className={`relative flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-sm font-bold transition-colors whitespace-nowrap shrink-0 ${
                   active
                     ? 'text-[#075985]'
@@ -118,6 +148,7 @@ export const ActivityNavigation: React.FC = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };
 

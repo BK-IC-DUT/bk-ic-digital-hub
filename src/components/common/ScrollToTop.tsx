@@ -28,6 +28,21 @@ export const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
   const prevPathnameRef = useRef<string>(pathname);
 
+  // Clicking a link to the page you are already on (navbar, footer, logo) scrolls back to the top
+  useEffect(() => {
+    const handleClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const anchor = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+      if (!anchor || anchor.target === '_blank' || anchor.origin !== window.location.origin) return;
+      if (anchor.closest('[data-tab-rail]')) return;
+      if (anchor.pathname === window.location.pathname && !anchor.hash) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+      }
+    };
+    document.addEventListener('click', handleClick);
+    return () => document.removeEventListener('click', handleClick);
+  }, []);
+
   useEffect(() => {
     const prevPathname = prevPathnameRef.current;
     prevPathnameRef.current = pathname;
