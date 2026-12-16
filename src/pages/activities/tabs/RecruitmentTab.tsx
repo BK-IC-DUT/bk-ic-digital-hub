@@ -35,7 +35,7 @@ export const RecruitmentTab: React.FC = () => {
               </div>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#10182D] tracking-tight leading-tight">
-                Trở thành một phần của BK-IC
+                Trở thành một phần của <span className="whitespace-nowrap">BK-IC</span>
               </h2>
 
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
@@ -106,7 +106,7 @@ export const RecruitmentTab: React.FC = () => {
 
             {/* Right Column: Quick Stats Card */}
             <div className="lg:col-span-4 p-6 rounded-3xl bg-white border border-slate-200/80 shadow-xs space-y-4">
-              <h4 className="text-base font-bold text-[#10182D]">Quyền lợi Thành viên BK-IC</h4>
+              <h4 className="text-base font-bold text-[#10182D]">Quyền lợi Thành viên <span className="whitespace-nowrap">BK-IC</span></h4>
               <div className="space-y-3 text-sm text-slate-600">
                 <div className="flex items-start gap-2.5">
                   <span>Quyền làm việc tại Không gian Sáng tạo và phòng lab chế tạo Khu A</span>
@@ -134,7 +134,7 @@ export const RecruitmentTab: React.FC = () => {
               Cơ Cấu Tổ Chức
             </span>
             <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
-              Khám phá 3 Ban Chuyên Trách tại BK-IC
+              Khám phá 3 Ban Chuyên Trách tại <span className="whitespace-nowrap">BK-IC</span>
             </h3>
           </div>
 
@@ -228,7 +228,7 @@ export const RecruitmentTab: React.FC = () => {
               Giải Đáp Thắc Mắc
             </span>
             <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
-              Câu hỏi Thường gặp về Tuyển quân BK-IC
+              Câu hỏi Thường gặp về Tuyển quân <span className="whitespace-nowrap">BK-IC</span>
             </h3>
           </div>
 
@@ -268,7 +268,7 @@ export const RecruitmentTab: React.FC = () => {
       <ScrollReveal direction="up" distance={20} delay={0.2} duration={0.6}>
         <div className="rounded-3xl border border-sky-200/80 bg-gradient-to-r from-sky-50 via-white to-blue-50 p-8 sm:p-10 text-center space-y-4 shadow-xs">
           <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
-            Sẵn sàng Đồng hành cùng BK-IC?
+            Sẵn sàng Đồng hành cùng <span className="whitespace-nowrap">BK-IC?</span>
           </h3>
           <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
             Hệ thống nộp đơn và tra cứu hồ sơ chính thức được đồng bộ hoàn toàn qua cổng tuyển quân của CLB.
