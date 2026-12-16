@@ -28,7 +28,7 @@ const HERO_SCENES = [
   },
   {
     id: 'gen1',
-    label: 'Cộng đồng GEN 1',
+    label: 'Cộng đồng BK-IC',
     caption: '30 Thành viên sáng lập thuộc 03 Ban chuyên trách (BCN, BĐH, BTV)',
     image: '/images/bkic/bkic_team_gen1.jpg',
     to: '/about#album'
@@ -184,7 +184,7 @@ export const HomePage: React.FC = () => {
           <div className="mt-10 grid grid-cols-3 gap-6 max-w-2xl mx-auto text-center">
             <div>
               <div className="text-4xl sm:text-5xl font-black text-[#0F172A] font-mono">30</div>
-              <div className="text-sm sm:text-base text-slate-500 mt-1">Thành viên GEN 1</div>
+              <div className="text-sm sm:text-base text-slate-500 mt-1">Thành viên</div>
             </div>
             <div>
               <div className="text-4xl sm:text-5xl font-black text-[#0284C7] font-mono">35</div>
