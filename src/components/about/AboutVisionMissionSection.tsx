@@ -59,12 +59,12 @@ export const AboutVisionMissionSection: React.FC = () => {
               <div className="h-11 w-11 rounded-xl bg-white/15 border border-white/20 text-[#38BDF8] flex items-center justify-center">
                 <Compass className="h-5.5 w-5.5" />
               </div>
-              <span className="text-[11px] font-mono font-bold tracking-[0.14em] text-[#BAE6FD] bg-white/10 px-2.5 py-1 rounded-md uppercase">
+              <span className="text-xs font-mono font-bold tracking-[0.14em] text-[#BAE6FD] bg-white/10 px-2.5 py-1 rounded-md uppercase">
                 TẦM NHÌN
               </span>
             </div>
 
-            <h3 className="text-2xl sm:text-3xl font-black tracking-tight leading-snug">
+            <h3 className="text-3xl sm:text-4xl font-black tracking-tight leading-snug">
               Hệ sinh thái Đổi mới sáng tạo học đường
             </h3>
           </div>
@@ -74,13 +74,13 @@ export const AboutVisionMissionSection: React.FC = () => {
               {['Tri thức học thuật', 'Thực tiễn doanh nghiệp', 'Giá trị bền vững'].map((tag) => (
                 <span
                   key={tag}
-                  className="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-white/10 border border-white/15 text-[#BAE6FD]"
+                  className="text-xs font-semibold px-2.5 py-1 rounded-md bg-white/10 border border-white/15 text-[#BAE6FD]"
                 >
                   {tag}
                 </span>
               ))}
             </div>
-            <div className="pt-4 border-t border-white/15 inline-flex items-center gap-1.5 text-xs font-bold text-[#38BDF8]">
+            <div className="pt-4 border-t border-white/15 inline-flex items-center gap-1.5 text-sm font-bold text-[#38BDF8]">
               <span>Xem nội dung chi tiết</span>
               <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </div>
@@ -94,10 +94,10 @@ export const AboutVisionMissionSection: React.FC = () => {
               <Target className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-[10px] font-mono font-bold tracking-[0.14em] text-[#0284C7] block uppercase">
+              <span className="text-xs font-mono font-bold tracking-[0.14em] text-[#0284C7] block uppercase">
                 SỨ MỆNH • 4 TRỤ CỘT
               </span>
-              <h3 className="text-lg sm:text-xl font-black text-[#0F172A]">
+              <h3 className="text-xl sm:text-2xl font-black text-[#0F172A]">
                 Kết nối nguồn lực – Đồng hành sáng tạo
               </h3>
             </div>
@@ -123,7 +123,7 @@ export const AboutVisionMissionSection: React.FC = () => {
                     <div className="h-9 w-9 rounded-lg bg-[#E0F2FE] text-[#075985] flex items-center justify-center shrink-0 group-hover:bg-[#0284C7] group-hover:text-white transition-colors">
                       <Icon className="h-4.5 w-4.5" />
                     </div>
-                    <h4 className="text-sm font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors truncate">
+                    <h4 className="text-base font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors truncate">
                       {p.title}
                     </h4>
                   </div>

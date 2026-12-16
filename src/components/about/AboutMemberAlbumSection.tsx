@@ -606,7 +606,7 @@ export const AboutMemberAlbumSection: React.FC = () => {
         <div className="relative z-10">
           {/* Top Row: Roster Badge + Book Icon */}
           <div className="flex items-center justify-between gap-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-white text-xs font-mono font-semibold backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-white text-sm font-mono font-semibold backdrop-blur-md">
               <Sparkles className="h-3.5 w-3.5 text-[#BAE6FD]" />
               <span>HỒ SƠ NHÂN SỰ • OFFICIAL ROSTER</span>
             </div>
@@ -617,49 +617,49 @@ export const AboutMemberAlbumSection: React.FC = () => {
           </div>
 
           {/* Main Title */}
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight mt-5 sm:mt-6">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight mt-5 sm:mt-6">
             Tập Thể Thành Viên BK-IC
           </h2>
 
           {/* Subtitle */}
-          <p className="text-sm sm:text-base text-sky-100 font-normal leading-relaxed max-w-3xl mt-3">
+          <p className="text-base sm:text-lg text-sky-100 font-normal leading-relaxed max-w-3xl mt-3">
             Thế hệ thành viên sáng lập cùng kiến tạo hệ sinh thái đổi mới sáng tạo Bách Khoa Innovation Club.
           </p>
 
           {/* 4 Stat Badges Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-6 sm:mt-8">
             <div className="p-4 sm:p-5 rounded-2xl bg-white/12 border border-white/20 backdrop-blur-xs">
-              <span className="text-2xl sm:text-3xl md:text-4xl font-black text-white font-mono block">
+              <span className="text-3xl sm:text-4xl md:text-5xl font-black text-white font-mono block">
                 {totalMembersCount}
               </span>
-              <span className="text-xs font-bold text-sky-100 uppercase tracking-wider block mt-1.5">
+              <span className="text-sm font-bold text-sky-100 uppercase tracking-wider block mt-1.5">
                 THÀNH VIÊN
               </span>
             </div>
 
             <div className="p-4 sm:p-5 rounded-2xl bg-white/12 border border-white/20 backdrop-blur-xs">
-              <span className="text-2xl sm:text-3xl md:text-4xl font-black text-white font-mono block">
+              <span className="text-3xl sm:text-4xl md:text-5xl font-black text-white font-mono block">
                 03
               </span>
-              <span className="text-xs font-bold text-sky-100 uppercase tracking-wider block mt-1.5">
+              <span className="text-sm font-bold text-sky-100 uppercase tracking-wider block mt-1.5">
                 BAN CHUYÊN TRÁCH
               </span>
             </div>
 
             <div className="p-4 sm:p-5 rounded-2xl bg-white/12 border border-white/20 backdrop-blur-xs">
-              <span className="text-2xl sm:text-3xl md:text-4xl font-black text-white font-mono block">
+              <span className="text-3xl sm:text-4xl md:text-5xl font-black text-white font-mono block">
                 100%
               </span>
-              <span className="text-xs font-bold text-sky-100 uppercase tracking-wider block mt-1.5">
+              <span className="text-sm font-bold text-sky-100 uppercase tracking-wider block mt-1.5">
                 ĐỔI MỚI SÁNG TẠO
               </span>
             </div>
 
             <div className="p-4 sm:p-5 rounded-2xl bg-white/12 border border-white/20 backdrop-blur-xs">
-              <span className="text-2xl sm:text-3xl md:text-4xl font-black text-white font-mono block">
+              <span className="text-3xl sm:text-4xl md:text-5xl font-black text-white font-mono block">
                 2026
               </span>
-              <span className="text-xs font-bold text-sky-100 uppercase tracking-wider block mt-1.5">
+              <span className="text-sm font-bold text-sky-100 uppercase tracking-wider block mt-1.5">
                 KHÓA SÁNG LẬP
               </span>
             </div>
@@ -680,7 +680,7 @@ export const AboutMemberAlbumSection: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Tìm theo tên, MSSV, khoa, lớp, ban..."
-              className="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-white border border-slate-200 text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#1749B5]/20 focus:border-[#1749B5] transition shadow-2xs"
+              className="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm font-medium text-slate-800 placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#1749B5]/20 focus:border-[#1749B5] transition shadow-2xs"
             />
             {searchQuery && (
               <button
@@ -701,7 +701,7 @@ export const AboutMemberAlbumSection: React.FC = () => {
           <button
             type="button"
             onClick={() => setSelectedDeptId('all')}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer ${
               selectedDeptId === 'all'
                 ? 'bg-[#075985] text-white shadow-xs'
                 : 'bg-white text-[#334155] border border-slate-200/90 hover:border-[#0284C7] hover:text-[#075985]'
@@ -709,7 +709,7 @@ export const AboutMemberAlbumSection: React.FC = () => {
           >
             <span>Tất cả</span>
             <span
-              className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold ${
+              className={`px-1.5 py-0.5 rounded-md text-xs font-mono font-bold ${
                 selectedDeptId === 'all'
                   ? 'bg-white/20 text-white'
                   : 'bg-[#F0F8FF] text-[#075985]'
@@ -727,7 +727,7 @@ export const AboutMemberAlbumSection: React.FC = () => {
                 key={dept.id}
                 type="button"
                 onClick={() => setSelectedDeptId(dept.id)}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer ${
                   isSelected
                     ? 'bg-[#075985] text-white shadow-xs'
                     : 'bg-white text-[#334155] border border-slate-200/90 hover:border-[#0284C7] hover:text-[#075985]'
@@ -746,7 +746,7 @@ export const AboutMemberAlbumSection: React.FC = () => {
                 <span>{dept.name}</span>
 
                 <span
-                  className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold ${
+                  className={`px-1.5 py-0.5 rounded-md text-xs font-mono font-bold ${
                     isSelected
                       ? 'bg-white/20 text-white'
                       : 'bg-slate-100 text-slate-600'
@@ -767,19 +767,19 @@ export const AboutMemberAlbumSection: React.FC = () => {
         {selectedDeptId === 'all' ? (
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r from-slate-50 via-blue-50/30 to-sky-50/40 border border-slate-200/80">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#1749B5] uppercase tracking-wider font-mono">
+              <div className="inline-flex items-center gap-2 text-sm font-bold text-[#1749B5] uppercase tracking-wider font-mono">
                 <Layers className="h-3.5 w-3.5 text-[#0284C7]" />
                 <span>TOÀN THỂ THẾ HỆ SÁNG LẬP</span>
               </div>
-              <h4 className="text-lg sm:text-xl font-bold text-slate-900">
+              <h4 className="text-xl sm:text-2xl font-bold text-slate-900">
                 30 Gương mặt Tiên phong BK-IC
               </h4>
-              <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
+              <p className="text-sm sm:text-base text-slate-600 max-w-2xl">
                 Đội ngũ nhân sự hội tụ từ các khoa chuyên ngành khác nhau của Trường Đại học Bách khoa (DUT), cùng chung sứ mệnh phát triển hệ sinh thái Đổi mới Sáng tạo.
               </p>
             </div>
             <div className="shrink-0 self-start sm:self-center">
-              <span className="text-xs font-mono font-bold text-[#1749B5] bg-white border border-blue-200/80 px-3 py-1.5 rounded-xl shadow-2xs">
+              <span className="text-sm font-mono font-bold text-[#1749B5] bg-white border border-blue-200/80 px-3 py-1.5 rounded-xl shadow-2xs">
                 Hiển thị: {filteredMembers.length} / {totalMembersCount} thành viên
               </span>
             </div>
@@ -788,19 +788,19 @@ export const AboutMemberAlbumSection: React.FC = () => {
           activeDept && (
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r from-slate-50 via-blue-50/30 to-sky-50/40 border border-slate-200/80">
               <div className="space-y-1">
-                <div className="inline-flex items-center gap-2 text-xs font-bold text-[#1749B5] uppercase tracking-wider font-mono">
+                <div className="inline-flex items-center gap-2 text-sm font-bold text-[#1749B5] uppercase tracking-wider font-mono">
                   <Layers className="h-3.5 w-3.5 text-[#0284C7]" />
                   <span>{activeDept.num} • {activeDept.name}</span>
                 </div>
-                <h4 className="text-lg sm:text-xl font-bold text-slate-900">
+                <h4 className="text-xl sm:text-2xl font-bold text-slate-900">
                   {activeDept.headline}
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
+                <p className="text-sm sm:text-base text-slate-600 max-w-2xl">
                   {activeDept.description}
                 </p>
               </div>
               <div className="shrink-0 self-start sm:self-center">
-                <span className="text-xs font-mono font-bold text-[#1749B5] bg-white border border-blue-200/80 px-3 py-1.5 rounded-xl shadow-2xs">
+                <span className="text-sm font-mono font-bold text-[#1749B5] bg-white border border-blue-200/80 px-3 py-1.5 rounded-xl shadow-2xs">
                   {activeDept.shortName} • {filteredMembers.length} thành viên
                 </span>
               </div>
@@ -852,7 +852,7 @@ export const AboutMemberAlbumSection: React.FC = () => {
                   {/* Top Badges */}
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10 pointer-events-none">
                     <span
-                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase shadow-sm backdrop-blur-md ${
+                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold tracking-wider uppercase shadow-sm backdrop-blur-md ${
                         deptConfig.badge
                       }`}
                     >
@@ -862,19 +862,19 @@ export const AboutMemberAlbumSection: React.FC = () => {
 
                   {/* Hover Overlay with Action Pill */}
                   <div className="absolute inset-0 bg-slate-950/20 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-slate-900/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/30 shadow-lg transform group-hover/img:scale-105 transition-transform">
+                    <span className="inline-flex items-center gap-1.5 text-sm font-bold text-white bg-slate-900/85 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/30 shadow-lg transform group-hover/img:scale-105 transition-transform">
                       <ZoomIn className="h-3.5 w-3.5 text-[#38BDF8]" />
                       <span>Phóng to ảnh</span>
                     </span>
                   </div>
 
                   {/* Bottom Photo Strip: Student ID & Class */}
-                  <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-white/90 pointer-events-none">
-                    <span className="bg-black/55 backdrop-blur-md px-2 py-0.5 rounded text-[10px] border border-white/10 font-medium">
+                  <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-xs font-mono text-white/90 pointer-events-none">
+                    <span className="bg-black/55 backdrop-blur-md px-2 py-0.5 rounded text-xs border border-white/10 font-medium">
                       MSSV: {member.studentId}
                     </span>
                     {member.classId && (
-                      <span className="bg-white/25 backdrop-blur-md px-2 py-0.5 rounded text-[10px] text-white border border-white/20 font-medium">
+                      <span className="bg-white/25 backdrop-blur-md px-2 py-0.5 rounded text-xs text-white border border-white/20 font-medium">
                         {member.classId}
                       </span>
                     )}
@@ -885,7 +885,7 @@ export const AboutMemberAlbumSection: React.FC = () => {
                 <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
                   <div>
                     <h5
-                      className="text-base font-bold text-slate-900 group-hover:text-[#1749B5] transition-colors leading-snug line-clamp-1"
+                      className="text-lg font-bold text-slate-900 group-hover:text-[#1749B5] transition-colors leading-snug line-clamp-1"
                       title={member.fullName}
                     >
                       {member.fullName}
@@ -893,7 +893,7 @@ export const AboutMemberAlbumSection: React.FC = () => {
 
                     <div className="mt-1.5">
                       <span
-                        className={`inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${
+                        className={`inline-block text-xs font-bold px-2.5 py-0.5 rounded-md border ${
                           deptConfig.bg
                         }`}
                       >
@@ -902,18 +902,18 @@ export const AboutMemberAlbumSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-slate-100 space-y-2 text-xs">
+                  <div className="pt-2 border-t border-slate-100 space-y-2 text-sm">
                     {/* Khoa */}
                     <div className="flex items-center gap-1.5 text-slate-600" title={`Khoa: ${member.faculty}`}>
                       <GraduationCap className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                      <span className="line-clamp-1 text-[11px] font-medium text-slate-700">
+                      <span className="line-clamp-1 text-xs font-medium text-slate-700">
                         {member.faculty}
                       </span>
                     </div>
 
                     {/* Member ID */}
                     {member.memberId && (
-                      <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 bg-slate-50 px-2 py-1 rounded-md border border-slate-100">
+                      <div className="flex items-center justify-between text-xs font-mono text-slate-400 bg-slate-50 px-2 py-1 rounded-md border border-slate-100">
                         <span className="text-slate-400 font-sans">Mã TV:</span>
                         <span className="text-slate-700 font-semibold tracking-wide">
                           {member.memberId}
@@ -926,7 +926,7 @@ export const AboutMemberAlbumSection: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => openMemberLightbox(member)}
-                    className="w-full mt-2 py-2 px-3 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-600 hover:text-[#1749B5] border border-slate-200/80 hover:border-blue-200 text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full mt-2 py-2 px-3 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-600 hover:text-[#1749B5] border border-slate-200/80 hover:border-blue-200 text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <ZoomIn className="w-3.5 h-3.5" />
                     <span>Xem ảnh chi tiết</span>
@@ -939,15 +939,15 @@ export const AboutMemberAlbumSection: React.FC = () => {
       ) : (
         <div className="rounded-3xl border border-dashed border-slate-200 bg-white/60 p-12 text-center space-y-3">
           <Users className="h-10 w-10 text-slate-300 mx-auto" />
-          <h5 className="text-base font-bold text-slate-700">Không tìm thấy thành viên phù hợp</h5>
-          <p className="text-xs text-slate-400 max-w-sm mx-auto">
+          <h5 className="text-lg font-bold text-slate-700">Không tìm thấy thành viên phù hợp</h5>
+          <p className="text-sm text-slate-400 max-w-sm mx-auto">
             Không có kết quả nào khớp với từ khóa "{searchQuery}". Vui lòng thử tìm kiếm với tên hoặc MSSV khác.
           </p>
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-50 text-[#1749B5] text-xs font-bold hover:bg-blue-100 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-50 text-[#1749B5] text-sm font-bold hover:bg-blue-100 transition-colors cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
               <span>Xóa bộ lọc</span>

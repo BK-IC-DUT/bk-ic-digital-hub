@@ -96,11 +96,11 @@ export const AboutCoreValuesSection: React.FC = () => {
                 <div className="h-10 w-10 rounded-xl bg-[#F0F8FF] border border-[#BAE6FD] text-[#075985] flex items-center justify-center group-hover:bg-[#0284C7] group-hover:text-white group-hover:border-[#0284C7] transition-colors">
                   <Icon className="h-5 w-5" />
                 </div>
-                <span className="text-xs font-mono font-bold text-[#0284C7]">{item.num}</span>
+                <span className="text-sm font-mono font-bold text-[#0284C7]">{item.num}</span>
               </div>
 
               <div className="flex items-end justify-between gap-3">
-                <h3 className="text-base sm:text-lg font-extrabold tracking-tight text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
+                <h3 className="text-lg sm:text-xl font-extrabold tracking-tight text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
                   {item.title}
                 </h3>
                 <ArrowUpRight className="h-4 w-4 text-slate-300 group-hover:text-[#0284C7] shrink-0 transition" />
@@ -113,16 +113,16 @@ export const AboutCoreValuesSection: React.FC = () => {
       {/* Minimal Recruitment CTA */}
       <div className="mt-8 rounded-2xl border border-[#BAE6FD] bg-[#F0F8FF] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-0.5">
-          <span className="text-[11px] font-mono font-bold tracking-[0.14em] text-[#075985] uppercase">
+          <span className="text-xs font-mono font-bold tracking-[0.14em] text-[#075985] uppercase">
             GIA NHẬP THẾ HỆ TIẾP THEO
           </span>
-          <h4 className="text-base sm:text-lg font-black text-[#0F172A]">
+          <h4 className="text-lg sm:text-xl font-black text-[#0F172A]">
             Sẵn sàng thử thách bản thân cùng BK-IC?
           </h4>
         </div>
         <Link
           to="/activities/tuyen-thanh-vien"
-          className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#075985] hover:bg-[#0284C7] text-white text-xs sm:text-sm font-bold transition"
+          className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#075985] hover:bg-[#0284C7] text-white text-sm sm:text-base font-bold transition"
         >
           <span>Cổng tuyển thành viên</span>
           <ArrowRight className="h-4 w-4" />

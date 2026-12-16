@@ -86,6 +86,7 @@ export const AboutPage: React.FC = () => {
         titleHighlight="Innovation Club"
         subtitle="Hệ sinh thái khởi nghiệp và đổi mới sáng tạo sinh viên trực thuộc Đoàn Thanh niên – Hội Sinh viên Trường Đại học Bách khoa, Đại học Đà Nẵng."
         compact={true}
+        large={true}
       />
 
       {/* 2. Quick-Jump Section Rail */}
@@ -107,7 +108,7 @@ export const AboutPage: React.FC = () => {
                   data-anchor={item.id}
                   aria-current={isActive ? 'true' : undefined}
                   onClick={() => scrollToSection(item.id)}
-                  className={`relative px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200 whitespace-nowrap cursor-pointer shrink-0 ${
+                  className={`relative px-4 py-2 rounded-full text-base font-semibold transition-colors duration-200 whitespace-nowrap cursor-pointer shrink-0 ${
                     isActive
                       ? 'bg-[#E0F2FE] text-[#075985]'
                       : 'text-[#475569] hover:text-[#0284C7] hover:bg-[#F0F8FF]'

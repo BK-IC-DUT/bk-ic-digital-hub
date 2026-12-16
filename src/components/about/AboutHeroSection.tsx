@@ -14,17 +14,17 @@ export const AboutHeroSection: React.FC = () => {
         {/* Left Column */}
         <div className="lg:col-span-7 space-y-5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#F0F8FF] border border-[#BAE6FD] text-[11px] font-mono font-bold text-[#075985]">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#F0F8FF] border border-[#BAE6FD] text-xs font-mono font-bold text-[#075985]">
               <Building2 className="h-3.5 w-3.5 text-[#0284C7]" />
               <span>ĐOÀN TN – HỘI SV TRƯỜNG ĐH BÁCH KHOA (DUT)</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-200 text-[11px] font-mono text-slate-500">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-mono text-slate-500">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               <span>EST. 01/2026</span>
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.025em] text-[#0F172A] leading-[1.12]">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-[-0.025em] text-[#0F172A] leading-[1.12]">
             Nơi ý tưởng được khơi nguồn,{' '}
             <span className="text-[#0284C7]">công nghệ được kiến tạo.</span>
           </h2>
@@ -32,16 +32,16 @@ export const AboutHeroSection: React.FC = () => {
           {/* Verified Metrics Row */}
           <div className="grid grid-cols-3 gap-3 pt-1">
             <div className="p-3.5 rounded-xl bg-[#F0F8FF] border border-[#BAE6FD]/80">
-              <span className="text-xl sm:text-2xl font-black text-[#075985] block font-mono">30</span>
-              <span className="text-[11px] font-semibold text-slate-600">Thành viên GEN 1</span>
+              <span className="text-2xl sm:text-3xl font-black text-[#075985] block font-mono">30</span>
+              <span className="text-xs font-semibold text-slate-600">Thành viên GEN 1</span>
             </div>
             <div className="p-3.5 rounded-xl bg-[#F0F8FF] border border-[#BAE6FD]/80">
-              <span className="text-xl sm:text-2xl font-black text-[#0284C7] block font-mono">03</span>
-              <span className="text-[11px] font-semibold text-slate-600">Ban chuyên trách</span>
+              <span className="text-2xl sm:text-3xl font-black text-[#0284C7] block font-mono">03</span>
+              <span className="text-xs font-semibold text-slate-600">Ban chuyên trách</span>
             </div>
             <div className="p-3.5 rounded-xl bg-[#F0F8FF] border border-[#BAE6FD]/80">
-              <span className="text-xl sm:text-2xl font-black text-[#0F172A] block font-mono">35</span>
-              <span className="text-[11px] font-semibold text-slate-600">Đội thi BK SHARK</span>
+              <span className="text-2xl sm:text-3xl font-black text-[#0F172A] block font-mono">35</span>
+              <span className="text-xs font-semibold text-slate-600">Đội thi BK SHARK</span>
             </div>
           </div>
 
@@ -65,7 +65,7 @@ export const AboutHeroSection: React.FC = () => {
                   highlight: 'BK-IC – Nơi ý tưởng được khơi nguồn, công nghệ được kiến tạo và tương lai được định hình.'
                 })
               }
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#075985] hover:bg-[#0284C7] text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#075985] hover:bg-[#0284C7] text-white text-sm sm:text-base font-bold transition cursor-pointer"
             >
               <span>Xem giới thiệu chi tiết</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -88,13 +88,13 @@ export const AboutHeroSection: React.FC = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#050C1F]/80 via-transparent to-transparent" />
 
-              <div className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-900/70 backdrop-blur-md text-white text-[10px] font-semibold opacity-0 group-hover/heroimg:opacity-100 transition-opacity border border-white/15">
+              <div className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-900/70 backdrop-blur-md text-white text-xs font-semibold opacity-0 group-hover/heroimg:opacity-100 transition-opacity border border-white/15">
                 <ZoomIn className="h-3 w-3" />
                 <span>Phóng to</span>
               </div>
 
               <div className="absolute bottom-3 left-3.5 right-3.5 text-white pointer-events-none">
-                <span className="text-xs sm:text-sm font-bold leading-tight line-clamp-1">
+                <span className="text-sm sm:text-base font-bold leading-tight line-clamp-1">
                   Lễ ra mắt chính thức BK-IC DUT
                 </span>
               </div>

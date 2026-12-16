@@ -142,14 +142,14 @@ export const AboutFieldsSection: React.FC = () => {
                   <span className="h-7 w-7 rounded-lg bg-white/95 text-[#075985] flex items-center justify-center">
                     <Icon className="h-4 w-4" />
                   </span>
-                  <span className="h-6 w-6 rounded-md bg-slate-950/70 text-[#38BDF8] font-mono text-[11px] font-bold flex items-center justify-center">
+                  <span className="h-6 w-6 rounded-md bg-slate-950/70 text-[#38BDF8] font-mono text-xs font-bold flex items-center justify-center">
                     {field.num}
                   </span>
                 </div>
               </div>
 
               <div className="pt-4 px-1 flex items-center justify-between gap-3">
-                <h3 className="text-base font-extrabold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
+                <h3 className="text-lg font-extrabold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
                   {field.title}
                 </h3>
                 <ArrowUpRight className="h-4 w-4 text-slate-300 group-hover:text-[#0284C7] shrink-0 transition" />
