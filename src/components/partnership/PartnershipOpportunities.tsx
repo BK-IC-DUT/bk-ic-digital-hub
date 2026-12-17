@@ -1,8 +1,8 @@
 // BK-IC Digital Hub — Minimalist 7 Partnership Models, 4 Criteria & 5 Tech Fields (Title-Only + Modal)
 import React, { useState } from 'react';
-import { Banknote, Package, UserCheck, Briefcase, Rocket, Megaphone, GraduationCap } from 'lucide-react';
 import { COMPANION_CRITERIA, COMPANION_FIELDS } from '../../data/partnershipData';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
+import { vn } from '../../utils/vietnameseTypography';
 
 interface PartnershipOpportunitiesProps {
   onSelectType?: (typeKey: string) => void;
@@ -15,50 +15,43 @@ const PARTNERSHIP_MODELS = [
     id: 'financial',
     num: '01',
     title: 'Tài trợ tài chính',
-    desc: 'Đồng hành ngân sách cho các cuộc thi khởi nghiệp, đấu trường BK SHARK và giải thưởng khuyến khích sinh viên sáng tạo.',
-    icon: Banknote
+    desc: 'Đồng hành ngân sách cho các cuộc thi khởi nghiệp, đấu trường BK SHARK và giải thưởng khuyến khích sinh viên sáng tạo.'
   },
   {
     id: 'in-kind',
     num: '02',
     title: 'Tài trợ hiện vật',
-    desc: 'Hỗ trợ thiết bị kỹ thuật, phần mềm bản quyền, hạ tầng cloud, không gian và học liệu cho các nhóm dự án sinh viên.',
-    icon: Package
+    desc: 'Hỗ trợ thiết bị kỹ thuật, phần mềm bản quyền, hạ tầng cloud, không gian và học liệu cho các nhóm dự án sinh viên.'
   },
   {
     id: 'mentoring',
     num: '03',
     title: 'Cố vấn chuyên môn',
-    desc: 'Tham gia ban giám khảo, mentor hướng dẫn công nghệ, quản trị sản phẩm và hoàn thiện mô hình kinh doanh cho sinh viên.',
-    icon: UserCheck
+    desc: 'Tham gia ban giám khảo, mentor hướng dẫn công nghệ, quản trị sản phẩm và hoàn thiện mô hình kinh doanh cho sinh viên.'
   },
   {
     id: 'enterprise-challenge',
     num: '04',
     title: 'Kết nối bài toán doanh nghiệp',
-    desc: 'Đặt bài toán thực tế từ doanh nghiệp để các nhóm sinh viên kỹ thuật nghiên cứu, phát triển và đề xuất giải pháp ứng dụng.',
-    icon: Briefcase
+    desc: 'Đặt bài toán thực tế từ doanh nghiệp để các nhóm sinh viên kỹ thuật nghiên cứu, phát triển và đề xuất giải pháp ứng dụng.'
   },
   {
     id: 'startup-project',
     num: '05',
     title: 'Hợp tác dự án khởi nghiệp',
-    desc: 'Đồng ươm tạo, thử nghiệm sản phẩm mẫu (MVP) và kết nối nguồn lực thương mại hóa các dự án tiềm năng.',
-    icon: Rocket
+    desc: 'Đồng ươm tạo, thử nghiệm sản phẩm mẫu (MVP) và kết nối nguồn lực thương mại hóa các dự án tiềm năng.'
   },
   {
     id: 'media',
     num: '06',
     title: 'Hợp tác truyền thông',
-    desc: 'Phối hợp lan tỏa sự kiện công nghệ, diễn đàn đổi mới sáng tạo và cơ hội nghề nghiệp trong cộng đồng sinh viên Bách khoa.',
-    icon: Megaphone
+    desc: 'Phối hợp lan tỏa sự kiện công nghệ, diễn đàn đổi mới sáng tạo và cơ hội nghề nghiệp trong cộng đồng sinh viên Bách khoa.'
   },
   {
     id: 'academic',
     num: '07',
     title: 'Hợp tác học thuật',
-    desc: 'Tổ chức workshop chuyên sâu, hội thảo nghiên cứu khoa học cùng giảng viên, phòng lab và viện nghiên cứu.',
-    icon: GraduationCap
+    desc: 'Tổ chức workshop chuyên sâu, hội thảo nghiên cứu khoa học cùng giảng viên, phòng lab và viện nghiên cứu.'
   }
 ];
 
@@ -78,7 +71,7 @@ export const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> =
                 <span>HÌNH THỨC HỢP TÁC</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-black text-[#0F172A] tracking-tight">
-                7 Phương thức Kết nối cùng BK-IC
+                {vn('7 Phương thức Kết nối cùng BK-IC')}
               </h2>
             </div>
 
@@ -94,36 +87,36 @@ export const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> =
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            {PARTNERSHIP_MODELS.map((model) => {
-              const Icon = model.icon;
-              return (
-                <button
-                  key={model.id}
-                  type="button"
-                  onClick={() =>
-                    setSelectedDetail({
-                      eyebrow: `HÌNH THỨC ${model.num} / 07`,
-                      title: model.title,
-                      description: model.desc,
-                      primaryAction: onRequestClick
-                        ? { label: 'Gửi đề xuất hợp tác', onClick: onRequestClick }
-                        : undefined
-                    })
-                  }
-                  className="group text-left rounded-2xl bg-white border border-slate-200/90 p-5 hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all flex flex-col justify-between space-y-4 cursor-pointer"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-[13px] font-mono font-bold text-[#0284C7]">{model.num}</span>
-                  </div>
+            {PARTNERSHIP_MODELS.map((model) => (
+              <button
+                key={model.id}
+                type="button"
+                onClick={() =>
+                  setSelectedDetail({
+                    eyebrow: `HÌNH THỨC ${model.num} / 07`,
+                    title: model.title,
+                    description: model.desc,
+                    primaryAction: onRequestClick
+                      ? { label: 'Gửi đề xuất hợp tác', onClick: onRequestClick }
+                      : undefined
+                  })
+                }
+                className="group text-left rounded-2xl bg-white border border-slate-200/90 p-5 hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all flex flex-col justify-between space-y-4 cursor-pointer"
+              >
+                <div className="flex items-center justify-between w-full">
+                  <span className="text-[13px] font-mono font-bold text-[#0284C7]">{model.num}</span>
+                  <span aria-hidden="true" className="text-slate-300 group-hover:text-[#0284C7] group-hover:translate-x-0.5 transition-all font-semibold">
+                    →
+                  </span>
+                </div>
 
-                  <div className="flex items-end justify-between gap-2">
-                    <h3 className="text-base sm:text-lg font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
-                      {model.title}
-                    </h3>
-                  </div>
-                </button>
-              );
-            })}
+                <div className="flex items-end justify-between gap-2">
+                  <h3 className="text-base sm:text-lg font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug text-balance">
+                    {vn(model.title)}
+                  </h3>
+                </div>
+              </button>
+            ))}
 
             <button
               type="button"
@@ -149,44 +142,44 @@ export const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> =
               <span>TIÊU CHÍ TIẾP NHẬN</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-black text-[#0F172A] tracking-tight">
-              Tiêu chí Vườn ươm Dự án
+              {vn('Tiêu chí Vườn ươm Dự án')}
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            {COMPANION_CRITERIA.map((criterion) => {
-              const Icon = criterion.icon;
-              return (
-                <button
-                  key={criterion.id}
-                  type="button"
-                  onClick={() =>
-                    setSelectedDetail({
-                      eyebrow: 'TIÊU CHÍ XÉT CHỌN',
-                      badge: criterion.tag,
-                      title: criterion.title,
-                      description: criterion.description,
-                      primaryAction: onRequestClick
-                        ? { label: 'Nộp hồ sơ dự án', onClick: onRequestClick }
-                        : undefined
-                    })
-                  }
-                  className="group text-left flex flex-col justify-between p-5 rounded-2xl bg-white border border-slate-200/90 hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all space-y-4 cursor-pointer"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono font-bold tracking-wider text-[#075985] bg-[#F0F8FF] border border-[#BAE6FD] px-2 py-0.5 rounded uppercase">
-                      {criterion.tag}
-                    </span>
-                  </div>
+            {COMPANION_CRITERIA.map((criterion) => (
+              <button
+                key={criterion.id}
+                type="button"
+                onClick={() =>
+                  setSelectedDetail({
+                    eyebrow: 'TIÊU CHÍ XÉT CHỌN',
+                    badge: criterion.tag,
+                    title: criterion.title,
+                    description: criterion.description,
+                    primaryAction: onRequestClick
+                      ? { label: 'Nộp hồ sơ dự án', onClick: onRequestClick }
+                      : undefined
+                  })
+                }
+                className="group text-left flex flex-col justify-between p-5 rounded-2xl bg-white border border-slate-200/90 hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all space-y-4 cursor-pointer"
+              >
+                <div className="flex items-center justify-between w-full">
+                  <span className="text-xs font-mono font-bold tracking-wider text-[#075985] bg-[#F0F8FF] border border-[#BAE6FD] px-2 py-0.5 rounded uppercase">
+                    {criterion.tag}
+                  </span>
+                  <span aria-hidden="true" className="text-slate-300 group-hover:text-[#0284C7] group-hover:translate-x-0.5 transition-all font-semibold">
+                    →
+                  </span>
+                </div>
 
-                  <div className="flex items-end justify-between gap-2">
-                    <h3 className="text-base sm:text-lg font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
-                      {criterion.title}
-                    </h3>
-                  </div>
-                </button>
-              );
-            })}
+                <div className="flex items-end justify-between gap-2">
+                  <h3 className="text-base sm:text-lg font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug text-balance">
+                    {vn(criterion.title)}
+                  </h3>
+                </div>
+              </button>
+            ))}
           </div>
         </div>
 
@@ -199,32 +192,32 @@ export const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> =
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {COMPANION_FIELDS.map((field) => {
-              const Icon = field.icon;
-              return (
-                <button
-                  key={field.id}
-                  type="button"
-                  onClick={() =>
-                    setSelectedDetail({
-                      eyebrow: 'LĨNH VỰC CÔNG NGHỆ',
-                      title: field.name,
-                      description: field.description,
-                      primaryAction: onRequestClick
-                        ? { label: 'Nộp hồ sơ dự án', onClick: onRequestClick }
-                        : undefined
-                    })
-                  }
-                  className="group text-left p-4 rounded-xl bg-[#F0F8FF]/40 border border-slate-200/80 hover:border-[#0284C7] hover:bg-white transition flex items-center justify-between gap-3 cursor-pointer"
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <h4 className="text-base font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors truncate">
-                      {field.name}
-                    </h4>
-                  </div>
-                </button>
-              );
-            })}
+            {COMPANION_FIELDS.map((field) => (
+              <button
+                key={field.id}
+                type="button"
+                onClick={() =>
+                  setSelectedDetail({
+                    eyebrow: 'LĨNH VỰC CÔNG NGHỆ',
+                    title: field.name,
+                    description: field.description,
+                    primaryAction: onRequestClick
+                      ? { label: 'Nộp hồ sơ dự án', onClick: onRequestClick }
+                      : undefined
+                  })
+                }
+                className="group text-left p-4 rounded-xl bg-[#F0F8FF]/40 border border-slate-200/80 hover:border-[#0284C7] hover:bg-white transition flex items-center justify-between gap-3 cursor-pointer"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <h4 className="text-base font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors truncate">
+                    {field.name}
+                  </h4>
+                </div>
+                <span aria-hidden="true" className="text-slate-300 group-hover:text-[#0284C7] group-hover:translate-x-0.5 transition-all font-semibold shrink-0">
+                  →
+                </span>
+              </button>
+            ))}
 
             <button
               type="button"

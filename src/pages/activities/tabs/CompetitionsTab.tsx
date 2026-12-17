@@ -5,13 +5,14 @@ import { Link } from 'react-router-dom';
 import { ScrollReveal } from '../../../components/effects/ScrollReveal';
 import { ActivityCountdown } from '../../../components/activities/ActivityCountdown';
 import { CompetitionRegisterModal } from '../../../components/activities/CompetitionRegisterModal';
+import { DetailInfoModal, type DetailInfoData } from '../../../components/common/DetailInfoModal';
+import { vn } from '../../../utils/vietnameseTypography';
 import {
   COMPETITIONS_DATA,
   COMPETITION_HALL_OF_FAME,
   type CompetitionDetailItem,
   type CompetitionLevel
 } from '../../../data/activitiesData';
-import { Search } from 'lucide-react';
 
 const LEVEL_BADGE_STYLES: Record<CompetitionLevel, string> = {
   'Quốc Tế': 'bg-purple-50 text-purple-700 border-purple-200',
@@ -27,6 +28,7 @@ export const CompetitionsTab: React.FC = () => {
   const [levelFilter, setLevelFilter] = useState<string>('all');
   const [searchTerm, setSearchTerm] = useState('');
   const [registeringComp, setRegisteringComp] = useState<CompetitionDetailItem | null>(null);
+  const [selectedComp, setSelectedComp] = useState<CompetitionDetailItem | null>(null);
 
   const featuredComp = COMPETITIONS_DATA.find((c) => c.featured) || COMPETITIONS_DATA[0];
 
@@ -68,7 +70,7 @@ export const CompetitionsTab: React.FC = () => {
         <ScrollReveal direction="up" distance={20} duration={0.65}>
           <div className="relative overflow-hidden rounded-3xl border border-sky-200/90 bg-gradient-to-br from-sky-50/60 via-white to-blue-50/50 p-6 sm:p-8 lg:p-10 shadow-md shadow-sky-500/5 hover:border-[#38BDF8] transition-all duration-300">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              {/* Left Column: Image Cover, Prize Tag & Registration Deadline */}
+              {/* Left Column: Clean Cover Image with Single Badge */}
               <div className="lg:col-span-5 relative group overflow-hidden rounded-2xl shadow-sm aspect-16/10 lg:aspect-4/3 bg-slate-100">
                 <img
                   src={featuredComp.coverImage}
@@ -76,61 +78,43 @@ export const CompetitionsTab: React.FC = () => {
                   decoding="async"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute top-3 left-3 flex flex-wrap gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold bg-[#0284C7] text-white shadow-xs">
-                    <span>CUỘC THI TRỌNG ĐIỂM BK-IC</span>
-                  </span>
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-sm font-bold bg-white/95 text-[#075985] shadow-xs">
-                    {featuredComp.level}
-                  </span>
-                </div>
-                <div className="absolute bottom-3 inset-x-3 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-bold bg-white/95 text-slate-700 shadow-xs backdrop-blur-md">
-                    <span>{featuredComp.monthTag}</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-bold bg-[#0284C7]/95 text-white shadow-xs backdrop-blur-md">
-                    <span>{featuredComp.prizePool}</span>
+                <div className="absolute top-3 left-3">
+                  <span className="inline-flex items-center px-3 py-1 rounded-md text-xs font-mono font-bold bg-[#075985]/95 text-white shadow-xs">
+                    CUỘC THI TRỌNG ĐIỂM
                   </span>
                 </div>
               </div>
 
-              {/* Right Column: Title, Field & Actions */}
+              {/* Right Column: Concise Title & Actions */}
               <div className="lg:col-span-7 space-y-4">
-                <div className="flex flex-wrap items-center gap-2 text-sm">
-                  <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold border border-slate-200">
-                    • {featuredComp.status === 'completed' ? 'Đã kết thúc' : featuredComp.status === 'active' ? 'Đang diễn ra' : 'Sắp diễn ra'}
+                <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+                  <span className="px-2.5 py-1 rounded-md bg-white text-[#075985] font-bold border border-[#BAE6FD]">
+                    {featuredComp.level}
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">
-                    • {featuredComp.teamsCount}
+                  <span className="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 font-semibold">
+                    {featuredComp.status === 'completed' ? 'Đã kết thúc' : featuredComp.status === 'active' ? 'Đang diễn ra' : 'Sắp diễn ra'}
+                  </span>
+                  <span className="text-slate-500 font-medium">
+                    {featuredComp.teamsCount}
                   </span>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#10182D] leading-snug">
-                  {featuredComp.title}
+                <h3 className="text-2xl sm:text-3xl font-black text-[#0F172A] leading-snug text-balance">
+                  {vn(featuredComp.title)}
                 </h3>
 
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed line-clamp-2 max-w-2xl text-pretty">
                   {featuredComp.summary}
                 </p>
 
-                <div className="text-sm sm:text-base font-semibold text-[#0284C7] flex flex-wrap items-center gap-1.5">
-                  <span className="text-slate-400 font-normal">Lĩnh vực:</span>
-                  <span className="text-slate-700 font-bold">{featuredComp.field}</span>
-                </div>
-
-                {/* Countdown Timer hoặc Thông báo kết thúc */}
-                <div className="pt-1">
-                  {featuredComp.status === 'completed' ? (
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-600 border border-slate-200">
-                      <span>Mùa giải 2026 đã tổ chức thành công tốt đẹp (60% dự án có giảng viên hướng dẫn)</span>
-                    </div>
-                  ) : (
+                {featuredComp.status !== 'completed' && (
+                  <div className="pt-1">
                     <ActivityCountdown
                       deadlineIso={featuredComp.deadlineIso}
                       label={`Hạn nộp hồ sơ: ${featuredComp.deadline}`}
                     />
-                  )}
-                </div>
+                  </div>
+                )}
 
                 {/* Actions */}
                 <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -176,7 +160,7 @@ export const CompetitionsTab: React.FC = () => {
               <span>Cổng Cơ hội Học thuật &amp; Khởi nghiệp 2026</span>
             </span>
             <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#10182D]">
-              Danh mục Chương trình &amp; Cuộc thi Đổi mới Sáng tạo
+              {vn('Danh mục Chương trình & Cuộc thi Đổi mới Sáng tạo')}
             </h3>
           </div>
 
@@ -221,195 +205,142 @@ export const CompetitionsTab: React.FC = () => {
             </div>
           </div>
 
-          {/* Competition Cards Grid */}
+          {/* Clean 3-Data-Point Competition Cards Grid (Click opens Detail Modal) */}
           {filteredCompetitions.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredCompetitions.map((comp) => (
-                <div
+                <button
                   key={comp.id}
-                  className="group flex flex-col justify-between h-full rounded-3xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs hover:border-[#38BDF8] hover:shadow-xl hover:shadow-sky-500/10 hover:-translate-y-1 transition-all duration-300"
+                  type="button"
+                  onClick={() => setSelectedComp(comp)}
+                  className="group text-left flex flex-col justify-between h-full rounded-2xl border border-slate-200/90 bg-white overflow-hidden hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all duration-200 cursor-pointer"
                 >
-                  <div className="space-y-4">
-                    {/* Cover Image with Status, Level & Deadline Badges */}
-                    <div className="relative aspect-16/9 rounded-2xl overflow-hidden bg-slate-100 shadow-2xs group/img">
+                  <div className="w-full">
+                    {/* Clean 16:9 Image with Single Level Badge */}
+                    <div className="relative aspect-video overflow-hidden bg-slate-100">
                       <img
                         src={comp.coverImage}
                         alt={comp.title}
                         loading="lazy"
                         decoding="async"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-slate-950/20 pointer-events-none" />
-
-                      {/* Top Badges: Month & Club Organized / Level */}
-                      <div className="absolute top-2.5 inset-x-2.5 flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-1.5">
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[13px] font-bold bg-slate-900/80 text-white backdrop-blur-md shadow-xs">
-                            {comp.monthTag}
-                          </span>
-                          {comp.isClubOrganized && (
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[13px] font-bold bg-[#0284C7] text-white shadow-xs">
-                              BK-IC Tổ chức
-                            </span>
-                          )}
-                        </div>
-
+                      <div className="absolute top-3 left-3 flex items-center gap-1.5">
                         <span
-                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[13px] font-bold border shadow-xs ${
+                          className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold border shadow-xs ${
                             LEVEL_BADGE_STYLES[comp.level] || 'bg-white text-slate-700 border-slate-200'
                           }`}
                         >
-                          <span>{comp.level}</span>
+                          {comp.level}
                         </span>
-                      </div>
-
-                      {/* Bottom Badges: Hạn & Giải thưởng */}
-                      <div className="absolute bottom-2.5 inset-x-2.5 flex items-center justify-between gap-1.5">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[13px] font-bold bg-white/95 text-slate-700 shadow-xs backdrop-blur-md">
-                          <span>Hạn: {comp.deadline}</span>
-                        </span>
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[13px] font-bold bg-[#0284C7]/95 text-white shadow-xs backdrop-blur-md truncate max-w-[58%]">
-                          <span className="truncate">{comp.prizePool}</span>
-                        </span>
+                        {comp.isClubOrganized && (
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#075985] text-white shadow-xs">
+                            BK-IC
+                          </span>
+                        )}
                       </div>
                     </div>
 
-                    {/* Title */}
-                    <h4 className="text-lg sm:text-xl font-bold text-[#10182D] leading-snug group-hover:text-[#0284C7] transition">
-                      <Link to={`/activities/competitions/${comp.slug}`}>
-                        {comp.title}
-                      </Link>
-                    </h4>
-
-                    {/* Lĩnh vực */}
-                    <div className="text-sm text-[#0284C7] font-semibold flex flex-wrap items-center gap-1.5">
-                      <span className="text-slate-400 font-normal">Lĩnh vực:</span>
-                      <span className="text-[#075985] font-bold bg-sky-50 px-2.5 py-0.5 rounded-lg border border-sky-100">
-                        {comp.field}
-                      </span>
-                    </div>
-
-                    {/* Sơ bộ về cuộc thi / chương trình */}
-                    <p className="text-sm text-slate-600 leading-relaxed line-clamp-3">
-                      {comp.summary}
-                    </p>
-
-                    {/* Metadata Box: Thời hạn chi tiết & Số lượng */}
-                    <div className="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-100 space-y-2 text-sm text-slate-600">
-                      <div className="flex items-start gap-2">
-                        <div>
-                          <span className="font-semibold text-slate-700">Thông tin thời hạn: </span>
-                          <span>{comp.deadlineDetails}</span>
-                        </div>
+                    {/* Minimal Body: Title Only */}
+                    <div className="p-5 space-y-2">
+                      <div className="text-xs font-mono text-slate-400">
+                        {comp.monthTag}
                       </div>
-                      <div className="flex items-start gap-2">
-                        <div>
-                          <span className="font-semibold text-slate-700">Số lượng / Quy mô: </span>
-                          <span className="font-medium text-slate-800">{comp.teamsCount}</span>
-                        </div>
-                      </div>
+                      <h4 className="text-base sm:text-lg font-extrabold text-[#0F172A] leading-snug group-hover:text-[#0284C7] transition line-clamp-2 text-balance">
+                        {vn(comp.title)}
+                      </h4>
                     </div>
                   </div>
 
-                  {/* Actions Footer: Link thông tin cụ thể, Link đăng ký, Chi tiết */}
-                  <div className="pt-4 mt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-                    <Link
-                      to={`/activities/competitions/${comp.slug}`}
-                      className="inline-flex items-center gap-1 text-sm font-bold text-[#0284C7] hover:text-[#075985] hover:underline"
-                    >
-                      <span>Xem thể lệ &amp; Chi tiết</span>
-                    </Link>
-
-                    <div className="flex flex-wrap items-center gap-2">
-                      {comp.infoUrl && (
-                        <a
-                          href={comp.infoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-50 text-slate-700 hover:text-[#0284C7] text-[13px] font-semibold border border-slate-200/80 transition"
-                          title="Mở link thông tin cụ thể"
-                        >
-                          <span>Thông tin cụ thể</span>
-                        </a>
-                      )}
-
-                      {comp.externalRegUrl && (
-                        <a
-                          href={comp.externalRegUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-[#0284C7] text-[#0284C7] hover:text-white text-[13px] font-bold border border-sky-200 transition"
-                          title="Mở link đăng ký / mẫu hồ sơ"
-                        >
-                          <span>Link đăng ký / Hồ sơ</span>
-                        </a>
-                      )}
-                    </div>
+                  {/* Clean Footer: Deadline + Affordance */}
+                  <div className="w-full px-5 py-3.5 border-t border-slate-100 flex items-center justify-between gap-2 text-sm">
+                    <span className="font-mono text-xs text-slate-500 truncate">
+                      Hạn: {comp.deadline}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#0284C7] shrink-0">
+                      <span>Chi tiết</span>
+                      <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
+                    </span>
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           ) : (
-            <div className="rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-12 text-center space-y-3">
-              <h4 className="text-base font-bold text-slate-700">Không tìm thấy cuộc thi hoặc chương trình phù hợp</h4>
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center space-y-2">
+              <h4 className="text-base font-bold text-slate-700">Không tìm thấy cuộc thi phù hợp</h4>
               <p className="text-sm text-slate-500">
-                Hãy thử chọn đợt tháng hoặc cấp hoạt động khác để xem toàn bộ danh sách.
+                Thử chọn cấp hoạt động khác hoặc đổi từ khóa tìm kiếm.
               </p>
             </div>
           )}
         </div>
       </ScrollReveal>
 
-      {/* SECTION 3: DẤU ẤN CUỘC THI & THÀNH TÍCH (HALL OF FAME) */}
-      <ScrollReveal direction="up" distance={20} delay={0.14} duration={0.6}>
-        <div className="space-y-6">
-          <div className="space-y-1">
-            <span className="text-sm font-bold uppercase text-[#0284C7] tracking-wider">
-              Bảng Vàng Vinh Danh
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
-              Dấu ấn Thành tích Sinh viên Bách khoa
-            </h3>
-          </div>
+      {/* SECTION 3: DẤU ẤN CUỘC THI & THÀNH TÍCH (Only render when verified records exist) */}
+      {COMPETITION_HALL_OF_FAME.length > 0 && (
+        <ScrollReveal direction="up" distance={20} delay={0.14} duration={0.6}>
+          <div className="space-y-6">
+            <div className="space-y-1">
+              <span className="text-sm font-bold uppercase text-[#0284C7] tracking-wider">
+                Bảng Vàng Vinh Danh
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
+                Dấu ấn Thành tích Sinh viên Bách khoa
+              </h3>
+            </div>
 
-          {COMPETITION_HALL_OF_FAME.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {COMPETITION_HALL_OF_FAME.map((fame, idx) => (
                 <div
                   key={idx}
-                  className="p-6 rounded-3xl border border-slate-200/80 bg-white shadow-xs hover:border-[#38BDF8] hover:shadow-md transition space-y-3"
+                  className="p-6 rounded-2xl border border-slate-200/90 bg-white hover:border-[#0284C7] transition space-y-2.5"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold bg-amber-50 text-amber-700 border border-amber-200">
-                      <span>{fame.award}</span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                      {fame.award}
                     </span>
-                    <span className="text-sm font-semibold text-slate-400">{fame.teamName}</span>
+                    <span className="text-xs font-mono text-slate-400">{fame.teamName}</span>
                   </div>
 
-                  <h4 className="text-lg font-bold text-[#075985]">
-                    {fame.project}
-                  </h4>
-
-                  <p className="text-sm text-slate-600">
-                    <span className="font-semibold text-slate-700">Cuộc thi:</span> {fame.contest}
-                  </p>
-
-                  <p className="text-sm text-slate-500 border-t border-slate-100 pt-2">
-                    <span className="font-semibold text-slate-600">Thành viên nòng cốt:</span> {fame.members}
-                  </p>
+                  <h4 className="text-lg font-bold text-[#0F172A]">{fame.project}</h4>
+                  <p className="text-sm text-slate-600">{fame.contest}</p>
                 </div>
               ))}
             </div>
-          ) : (
-            <div className="rounded-3xl border border-dashed border-slate-300 bg-slate-50/70 p-8 sm:p-12 text-center space-y-3">
-              <h4 className="text-base font-bold text-slate-700">Dữ liệu Bảng vàng Thành tích đang được cập nhật</h4>
-              <p className="text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
-                Thông tin vinh danh các đội thi xuất sắc, dự án đạt giải tại các đấu trường khởi nghiệp và đổi mới sáng tạo sẽ được Ban Tổ chức công bố chính thức tại đây.
-              </p>
-            </div>
-          )}
-        </div>
-      </ScrollReveal>
+          </div>
+        </ScrollReveal>
+      )}
+
+      {/* Competition Detail Modal */}
+      <DetailInfoModal
+        data={
+          selectedComp
+            ? ({
+                eyebrow: `${selectedComp.level} • ${selectedComp.field}`,
+                badge: selectedComp.monthTag,
+                title: selectedComp.title,
+                image: selectedComp.coverImage,
+                description: selectedComp.summary,
+                meta: [
+                  { label: 'Thời hạn', value: selectedComp.deadlineDetails || selectedComp.deadline },
+                  { label: 'Quy mô', value: selectedComp.teamsCount },
+                  { label: 'Giải thưởng', value: selectedComp.prizePool },
+                  { label: 'Đơn vị tổ chức', value: selectedComp.organizer }
+                ],
+                primaryAction: {
+                  label: 'Xem thể lệ & Chi tiết',
+                  to: `/activities/competitions/${selectedComp.slug}`
+                },
+                secondaryAction: selectedComp.externalRegUrl
+                  ? { label: 'Link đăng ký / Hồ sơ', href: selectedComp.externalRegUrl }
+                  : selectedComp.infoUrl
+                    ? { label: 'Thông tin chính thức', href: selectedComp.infoUrl }
+                    : undefined
+              } satisfies DetailInfoData)
+            : null
+        }
+        onClose={() => setSelectedComp(null)}
+      />
 
       {/* Competition Register Modal */}
       {registeringComp && (

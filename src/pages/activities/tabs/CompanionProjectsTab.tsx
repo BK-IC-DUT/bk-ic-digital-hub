@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ScrollReveal } from '../../../components/effects/ScrollReveal';
 import { PartnershipRequestModal } from '../../../components/activities/PartnershipRequestModal';
+import { DetailInfoModal, type DetailInfoData } from '../../../components/common/DetailInfoModal';
+import { vn } from '../../../utils/vietnameseTypography';
 import {
   COMPANION_PROJECTS_DATA,
   PARTNERSHIP_MODELS
@@ -18,6 +20,7 @@ export const CompanionProjectsTab: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
   const [selectedPartnerType, setSelectedPartnerType] = useState('expert_mentoring');
+  const [selectedDetail, setSelectedDetail] = useState<DetailInfoData | null>(null);
 
   const filteredProjects = COMPANION_PROJECTS_DATA.filter((p) => {
     const matchStage = stageFilter === 'all' || p.stage.includes(stageFilter);
@@ -44,7 +47,7 @@ export const CompanionProjectsTab: React.FC = () => {
                 <span>Vườn Ươm Dự Án Sinh Viên BK-IC</span>
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[#075985] tracking-tight">
-                Đồng hành cùng Sinh viên Từ Ý tưởng đến Sản phẩm Thực tiễn
+                {vn('Đồng hành cùng Sinh viên Từ Ý tưởng đến Sản phẩm Thực tiễn')}
               </h2>
             </div>
 
@@ -207,7 +210,7 @@ export const CompanionProjectsTab: React.FC = () => {
                   </div>
 
                   <h3 className="text-2xl sm:text-3xl font-extrabold text-[#10182D] leading-snug">
-                    Bạn đang ấp ủ Ý tưởng Công nghệ hay Dự án Khởi nghiệp?
+                    {vn('Bạn đang ấp ủ Ý tưởng Công nghệ hay Dự án Khởi nghiệp?')}
                   </h3>
 
                   <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -274,131 +277,150 @@ export const CompanionProjectsTab: React.FC = () => {
               Quyền Lợi Dành Cho Nhóm Sinh Viên
             </span>
             <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
-              3 Gói Đồng hành &amp; Hỗ trợ Dự án Sinh viên Cùng BK-IC
+              {vn('3 Gói Đồng hành & Hỗ trợ Dự án Sinh viên Cùng BK-IC')}
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
             {PARTNERSHIP_MODELS.map((model, idx) => (
-              <div
+              <button
                 key={idx}
-                className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-xs hover:border-[#38BDF8] hover:shadow-md transition space-y-4 flex flex-col justify-between"
+                type="button"
+                onClick={() =>
+                  setSelectedDetail({
+                    eyebrow: model.badge,
+                    title: model.title,
+                    description: model.desc,
+                    points: model.benefits,
+                    primaryAction: {
+                      label: 'Đăng ký nhận hỗ trợ',
+                      onClick: () => {
+                        setSelectedDetail(null);
+                        openPartnerModal(model.id);
+                      }
+                    }
+                  })
+                }
+                className="group text-left rounded-2xl border border-slate-200/90 bg-white p-6 hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all flex flex-col justify-between space-y-5 cursor-pointer"
               >
-                <div className="space-y-3">
-                  <span className="inline-flex px-2.5 py-0.5 rounded-full text-[13px] font-bold bg-sky-50 text-[#0284C7] border border-sky-100">
+                <div className="flex items-center justify-between w-full">
+                  <span className="text-xs font-mono font-bold bg-[#F0F8FF] text-[#075985] border border-[#BAE6FD] px-2.5 py-0.5 rounded-md">
                     {model.badge}
                   </span>
-                  <h4 className="text-lg font-bold text-[#10182D]">
-                    {model.title}
-                  </h4>
-                  <p className="text-sm text-[#5E6573] leading-relaxed">
-                    {model.desc}
-                  </p>
-
-                  <div className="space-y-1.5 pt-2 border-t border-slate-100 text-sm text-slate-600">
-                    <span className="font-semibold text-slate-700 block">Hỗ trợ trực tiếp cho nhóm sinh viên:</span>
-                    {model.benefits.map((b, bi) => (
-                      <div key={bi} className="flex items-start gap-1.5 text-[13px]">
-                        <span>{b}</span>
-                      </div>
-                    ))}
-                  </div>
+                  <span aria-hidden="true" className="text-slate-300 group-hover:text-[#0284C7] group-hover:translate-x-0.5 transition-all font-semibold">
+                    →
+                  </span>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100">
-                  <button
-                    onClick={() => openPartnerModal(model.id)}
-                    className="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-sky-50 text-[#0284C7] font-bold text-sm border border-slate-200 hover:border-sky-200 transition text-center cursor-pointer"
-                  >
-                    Đăng ký nhận hỗ trợ hạng mục này
-                  </button>
-                </div>
-              </div>
+                <h4 className="text-lg font-extrabold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug text-balance">
+                  {vn(model.title)}
+                </h4>
+              </button>
             ))}
           </div>
         </div>
       </ScrollReveal>
 
-      {/* SECTION 3: 5 LĨNH VỰC ĐỀ TÀI SINH VIÊN ĐƯỢC ƯU TIÊN ƯƠM TẠO */}
+      {/* SECTION 3: 5 LĨNH VỰC ĐỀ TÀI SINH VIÊN ĐƯỢC ƯU TIÊN ƯƠM TẠO (TITLE-ONLY + MODAL) */}
       <ScrollReveal direction="up" distance={20} delay={0.16} duration={0.6}>
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 space-y-6 shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
-            <div>
-              <span className="text-sm font-bold uppercase text-[#0284C7] tracking-wider flex items-center gap-1.5">
-                <span>Định Hướng Đề Tài Sinh Viên</span>
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
-                5 Lĩnh vực Công nghệ Trọng tâm Khuyến khích Sinh viên Đăng ký
-              </h3>
-            </div>
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 space-y-6">
+          <div className="pb-4 border-b border-slate-100 space-y-1">
+            <span className="text-xs font-mono font-bold uppercase text-[#0284C7] tracking-wider">
+              Định Hướng Đề Tài Sinh Viên
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-black text-[#0F172A] text-balance">
+              {vn('5 Lĩnh vực Công nghệ Trọng tâm')}
+            </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {COMPANION_FIELDS.map((field) => {
-              const Icon = field.icon;
-              return (
-                <div
-                  key={field.id}
-                  className="p-5 rounded-2xl border border-slate-100 bg-slate-50/70 hover:bg-white hover:border-[#38BDF8] hover:shadow-sm transition space-y-2.5"
-                >
-                  <div className="flex items-center gap-3">
-                    <h4 className="text-base font-bold text-[#10182D] leading-snug">
-                      {field.name}
-                    </h4>
-                  </div>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {field.description}
-                  </p>
-                </div>
-              );
-            })}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            {COMPANION_FIELDS.map((field) => (
+              <button
+                key={field.id}
+                type="button"
+                onClick={() =>
+                  setSelectedDetail({
+                    eyebrow: 'LĨNH VỰC ƯU TIÊN',
+                    title: field.name,
+                    description: field.description,
+                    primaryAction: {
+                      label: 'Đăng ký dự án sinh viên',
+                      onClick: () => {
+                        setSelectedDetail(null);
+                        openPartnerModal('expert_mentoring');
+                      }
+                    }
+                  })
+                }
+                className="group text-left p-4 sm:p-5 rounded-xl border border-slate-200/80 bg-[#F0F8FF]/40 hover:bg-white hover:border-[#0284C7] transition flex items-center justify-between gap-3 cursor-pointer"
+              >
+                <h4 className="text-base font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
+                  {vn(field.name)}
+                </h4>
+                <span aria-hidden="true" className="text-slate-300 group-hover:text-[#0284C7] group-hover:translate-x-0.5 transition-all font-semibold shrink-0">
+                  →
+                </span>
+              </button>
+            ))}
 
-            <div className="p-5 rounded-2xl border border-dashed border-sky-300 bg-sky-50/30 flex flex-col justify-center items-center text-center space-y-2">
-              <h4 className="text-base font-bold text-[#075985]">Ý tưởng Sáng tạo Liên ngành Khác</h4>
-              <p className="text-sm text-slate-500">
-                Mọi giải pháp công nghệ từ bài toán học tập, đời sống và cộng đồng.
-              </p>
-            </div>
+            <button
+              type="button"
+              onClick={() => openPartnerModal('expert_mentoring')}
+              className="group text-left p-4 sm:p-5 rounded-xl border border-dashed border-[#7DD3FC] bg-[#F0F8FF]/60 hover:border-[#0284C7] transition flex items-center justify-between gap-3 cursor-pointer"
+            >
+              <h4 className="text-base font-bold text-[#075985]">Ý tưởng Sáng tạo Khác</h4>
+              <span aria-hidden="true" className="text-[#0284C7] group-hover:translate-x-0.5 transition-all font-semibold shrink-0">
+                →
+              </span>
+            </button>
           </div>
         </div>
       </ScrollReveal>
 
-      {/* SECTION 4: LỘ TRÌNH 4 BƯỚC ĐỒNG HÀNH CÙNG NHÓM DỰ ÁN SINH VIÊN */}
+      {/* SECTION 4: LỘ TRÌNH 4 BƯỚC ĐỒNG HÀNH (TITLE-ONLY + MODAL) */}
       <ScrollReveal direction="up" distance={20} delay={0.2} duration={0.6}>
         <div className="space-y-6">
           <div className="space-y-1">
-            <span className="text-sm font-bold uppercase text-[#0284C7] tracking-wider">
-              Quy Trình Tiếp Nhận Đơn Giản
+            <span className="text-xs font-mono font-bold uppercase text-[#0284C7] tracking-wider">
+              Quy Trình Tiếp Nhận
             </span>
-            <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
-              Lộ trình 4 Bước Đồng hành Cùng Nhóm Dự án Sinh viên
+            <h3 className="text-2xl sm:text-3xl font-black text-[#0F172A] text-balance">
+              Lộ trình 4 Bước Đồng hành
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {PARTNERSHIP_PROCESS_STEPS.map((step) => (
-              <div
+              <button
                 key={step.step}
-                className="p-6 rounded-3xl border border-slate-200/80 bg-white shadow-xs hover:border-[#38BDF8] hover:shadow-md transition space-y-3 flex flex-col justify-between"
+                type="button"
+                onClick={() =>
+                  setSelectedDetail({
+                    eyebrow: `BƯỚC 0${step.step} / 04`,
+                    title: step.title,
+                    description: step.description
+                  })
+                }
+                className="group text-left p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all flex flex-col justify-between space-y-4 cursor-pointer"
               >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-mono font-bold px-2.5 py-1 rounded-lg bg-sky-50 text-[#0284C7] border border-sky-100">
-                      BƯỚC 0{step.step}
-                    </span>
-                  </div>
-                  <h4 className="text-base sm:text-lg font-bold text-[#10182D]">
-                    {step.title}
-                  </h4>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {step.description}
-                  </p>
+                <div className="flex items-center justify-between w-full">
+                  <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-[#F0F8FF] text-[#0284C7] border border-[#BAE6FD]">
+                    BƯỚC 0{step.step}
+                  </span>
+                  <span aria-hidden="true" className="text-slate-300 group-hover:text-[#0284C7] group-hover:translate-x-0.5 transition-all font-semibold">
+                    →
+                  </span>
                 </div>
-              </div>
+                <h4 className="text-base font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug text-balance">
+                  {vn(step.title)}
+                </h4>
+              </button>
             ))}
           </div>
         </div>
       </ScrollReveal>
+
+      <DetailInfoModal data={selectedDetail} onClose={() => setSelectedDetail(null)} />
 
       {/* Student Companion Project Request Modal */}
       <PartnershipRequestModal

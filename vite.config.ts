@@ -43,13 +43,13 @@ export default defineConfig(() => {
           ? null
           : {
               ignored: [
-                '**/.aistudio/**',
-                '**/.git/**',
-                '**/.originals_imageAVT/**',
-                '**/dist/**',
-                '**/data/**',
-                '**/node_modules/**',
-                '**/public/imageAVT/**',
+                `${path.resolve(import.meta.dirname, '.aistudio')}/**`,
+                `${path.resolve(import.meta.dirname, '.git')}/**`,
+                `${path.resolve(import.meta.dirname, '.originals_imageAVT')}/**`,
+                `${path.resolve(import.meta.dirname, 'dist')}/**`,
+                `${path.resolve(import.meta.dirname, 'data')}/**`,
+                `${path.resolve(import.meta.dirname, 'node_modules')}/**`,
+                `${path.resolve(import.meta.dirname, 'public/imageAVT')}/**`,
               ],
             },
     },

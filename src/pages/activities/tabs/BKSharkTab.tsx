@@ -3,98 +3,97 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ScrollReveal } from '../../../components/effects/ScrollReveal';
-import { GlowingLightTrails } from '../../../components/effects/GlowingLightTrails';
-import { TechGridParticles } from '../../../components/effects/TechGridParticles';
 import { PartnershipRequestModal } from '../../../components/activities/PartnershipRequestModal';
+import { DetailInfoModal, type DetailInfoData } from '../../../components/common/DetailInfoModal';
+import { vn } from '../../../utils/vietnameseTypography';
 import { 
   BK_SHARK_SEASONS, 
   SHARK_STAGES_TIMELINE, 
-  SHARK_MENTORS, 
-  type SharkSeasonItem 
+  SHARK_MENTORS
 } from '../../../data/activitiesData';
 
 export const BKSharkTab: React.FC = () => {
   const [isInvestorModalOpen, setIsInvestorModalOpen] = useState(false);
+  const [selectedDetail, setSelectedDetail] = useState<DetailInfoData | null>(null);
 
   return (
     <div className="space-y-12 sm:space-y-16">
-      {/* SECTION 1: BK SHARK HERO STAGE (COSMIC NAVY SPECIAL ACCENT) */}
+      {/* SECTION 1: BK SHARK HERO STAGE (BRIGHT SKY-WHITE INSTITUTIONAL THEME) */}
       <ScrollReveal direction="up" distance={20} duration={0.65}>
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-[#050814] via-[#0A1432] to-[#070D22] text-white p-8 sm:p-12 lg:p-16 border border-sky-500/20 shadow-2xl">
-          {/* Subtle Tech Grid */}
-          <TechGridParticles density="subtle" showParticles={true} />
-
-          {/* Spotlight & Glowing Trails */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#38BDF8]/25 via-[#0284C7]/15 to-transparent blur-3xl pointer-events-none" />
-          <div className="absolute top-1/2 -translate-y-1/2 inset-x-0 pointer-events-none opacity-45">
-            <GlowingLightTrails variant="hero-flow" />
-          </div>
-
-          <div className="relative z-10 max-w-4xl space-y-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-sm font-bold text-sky-200 backdrop-blur-md shadow-xs">
-              <span>SÂN KHẤU PITCHING & GỌI VỐN ĐỈNH CAO • BK-IC</span>
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#F0F8FF] via-white to-[#E0F2FE]/70 text-[#0F172A] p-7 sm:p-10 lg:p-14 border border-[#BAE6FD] shadow-sm">
+          <div className="relative z-10 max-w-3xl space-y-5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white border border-[#BAE6FD] text-xs font-mono font-bold tracking-[0.12em] text-[#075985] uppercase">
+              <span>SÂN KHẤU PITCHING • BK-IC DUT</span>
             </div>
 
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-white sm:whitespace-nowrap">
-              Ý tưởng lớn.{' '}
-              <span className="bg-gradient-to-r from-[#38BDF8] via-[#BAE6FD] to-white bg-clip-text text-transparent">
-                Sân khấu lớn.
-              </span>{' '}
-              Cơ hội lớn.
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.03em] leading-[1.12] text-[#0F172A] text-balance">
+              <span className="whitespace-nowrap">Ý tưởng lớn.</span>{' '}
+              <span className="text-[#0284C7] whitespace-nowrap">Sân khấu lớn.</span>{' '}
+              <span className="whitespace-nowrap">Cơ hội lớn.</span>
             </h2>
 
-            <p className="text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
-              BK Shark là sự kiện biểu trưng của BK-IC – nơi những công trình nghiên cứu và dự án sinh viên bước ra ánh sáng, trực tiếp đối thoại, phản biện và thuyết phục hội đồng chuyên gia, cựu sinh viên doanh nhân để đón nhận các gói bảo trợ ươm tạo hạt giống.
+            <p className="text-base sm:text-lg text-[#334155] leading-relaxed font-normal max-w-2xl text-pretty">
+              Sự kiện biểu trưng của <span className="whitespace-nowrap">BK-IC</span> — nơi dự án sinh viên đối thoại, phản biện và thuyết phục hội đồng chuyên gia để đón nhận gói bảo trợ ươm tạo.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <Link
                 to="/activities/bk-shark/2026"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#38BDF8] text-white font-bold text-sm hover:opacity-95 transition shadow-lg shadow-sky-500/20"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#075985] hover:bg-[#0284C7] text-white font-bold text-sm sm:text-base transition"
               >
                 <span>Khám phá Mùa giải 2026</span>
+                <span aria-hidden="true">→</span>
               </Link>
               <button
+                type="button"
                 onClick={() => setIsInvestorModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl bg-white/10 border border-white/20 text-slate-200 font-semibold text-sm hover:bg-white/20 hover:text-white transition backdrop-blur-md"
+                className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl bg-white border border-slate-200 hover:border-[#0284C7] text-[#0F172A] hover:text-[#0284C7] font-semibold text-sm sm:text-base transition cursor-pointer"
               >
-                <span>Đăng ký tham gia Hội đồng Shark / Mentor</span>
+                <span>Đăng ký Hội đồng Mentor</span>
               </button>
             </div>
           </div>
         </div>
       </ScrollReveal>
 
-      {/* SECTION 2: HÀNH TRÌNH THAM GIA PITCHING (5 GIAI ĐOẠN) */}
+      {/* SECTION 2: HÀNH TRÌNH THAM GIA PITCHING (5 GIAI ĐOẠN — TITLE-ONLY + MODAL) */}
       <ScrollReveal direction="up" distance={20} delay={0.08} duration={0.6}>
         <div className="space-y-6">
           <div className="space-y-1">
-            <span className="text-sm font-bold uppercase text-[#0284C7] tracking-wider">
+            <span className="text-sm font-mono font-bold uppercase text-[#0284C7] tracking-wider">
               Lộ Trình Sân Khấu
             </span>
-            <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
-              Hành trình Từ Giảng đường đến Vòng Pitching
+            <h3 className="text-2xl sm:text-3xl font-black text-[#0F172A] text-balance">
+              {vn('Hành trình Từ Giảng đường đến Vòng Pitching')}
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
             {SHARK_STAGES_TIMELINE.map((item) => (
-              <div
+              <button
                 key={item.step}
-                className="p-5 rounded-3xl border border-slate-200/80 bg-white shadow-xs hover:border-[#38BDF8] hover:shadow-md transition space-y-2.5 flex flex-col justify-between"
+                type="button"
+                onClick={() =>
+                  setSelectedDetail({
+                    eyebrow: `GIAI ĐOẠN ${item.step} / 05`,
+                    title: item.title,
+                    description: item.desc
+                  })
+                }
+                className="group text-left p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all flex flex-col justify-between space-y-4 cursor-pointer"
               >
-                <div className="space-y-2">
-                  <div className="h-8 w-8 rounded-xl bg-sky-50 text-[#0284C7] flex items-center justify-center font-bold text-sm border border-sky-100">
+                <div className="flex items-center justify-between w-full">
+                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#F0F8FF] text-[#0284C7] border border-[#BAE6FD]">
                     {item.step}
-                  </div>
-                  <h4 className="text-sm sm:text-base font-bold text-[#10182D] leading-snug">
-                    {item.title}
-                  </h4>
-                  <p className="text-[13px] text-[#5E6573] leading-relaxed">
-                    {item.desc}
-                  </p>
+                  </span>
+                  <span aria-hidden="true" className="text-slate-300 group-hover:text-[#0284C7] group-hover:translate-x-0.5 transition-all font-semibold">
+                    →
+                  </span>
                 </div>
-              </div>
+                <h4 className="text-base font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug text-balance">
+                  {vn(item.title)}
+                </h4>
+              </button>
             ))}
           </div>
         </div>
@@ -109,7 +108,7 @@ export const BKSharkTab: React.FC = () => {
                 Hội Đồng Độc Lập
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
-                Hội đồng Chuyên gia & Cố vấn Đồng hành
+                {vn('Hội đồng Chuyên gia & Cố vấn Đồng hành')}
               </h3>
             </div>
             <span className="text-sm text-slate-500">Thẩm định học thuật và mô hình kinh doanh</span>
@@ -148,7 +147,7 @@ export const BKSharkTab: React.FC = () => {
               Lịch Sử Các Mùa Giải
             </span>
             <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
-              Danh mục Các Mùa Sân Khấu BK Shark
+              {vn('Danh mục Các Mùa Sân Khấu BK Shark')}
             </h3>
           </div>
 
@@ -243,6 +242,8 @@ export const BKSharkTab: React.FC = () => {
           </div>
         </div>
       </ScrollReveal>
+
+      <DetailInfoModal data={selectedDetail} onClose={() => setSelectedDetail(null)} />
 
       {/* Investor / Mentor Modal */}
       <PartnershipRequestModal

@@ -4,6 +4,7 @@ import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
+import { vn } from '../../utils/vietnameseTypography';
 
 export interface DetailInfoMeta {
   label: string;
@@ -175,9 +176,9 @@ export const DetailInfoModal: React.FC<DetailInfoModalProps> = ({ data, onClose 
         <div className="p-6 sm:p-7 space-y-5">
           <h3
             id="detail-info-modal-title"
-            className="text-2xl sm:text-3xl font-black text-[#0F172A] tracking-tight leading-snug"
+            className="text-2xl sm:text-3xl font-black text-[#0F172A] tracking-tight leading-snug text-balance"
           >
-            {data.title}
+            {vn(data.title)}
           </h3>
 
           {/* Structured Metadata Table */}

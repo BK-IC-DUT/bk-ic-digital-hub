@@ -3,6 +3,7 @@
 import React from 'react';
 import { ScrollReveal } from '../effects/ScrollReveal';
 import { Breadcrumbs, type BreadcrumbItem } from '../editorial/Breadcrumbs';
+import { vn } from '../../utils/vietnameseTypography';
 
 export interface PageHeroBannerProps {
   eyebrow?: string;
@@ -67,11 +68,11 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
           {/* Large Confident Display Headline */}
           <div className="space-y-4 max-w-4xl">
             <ScrollReveal direction="up" distance={18} delay={0.06} duration={0.55}>
-              <h1 className={`${large ? 'text-5xl sm:text-6xl lg:text-7xl' : 'text-4xl sm:text-5xl lg:text-6xl'} font-black tracking-[-0.03em] leading-[1.08] text-[#0F172A]`}>
-                {title ? <>{title} </> : null}
+              <h1 className={`${large ? 'text-4xl sm:text-5xl lg:text-6xl' : 'text-3xl sm:text-4xl lg:text-5xl'} font-black tracking-[-0.03em] leading-[1.1] text-[#0F172A] text-balance`}>
+                {title ? <>{vn(title)} </> : null}
                 {titleHighlight && (
                   <span className="bg-gradient-to-r from-[#075985] via-[#0284C7] to-[#38BDF8] bg-clip-text text-transparent block sm:inline">
-                    {titleHighlight}
+                    {vn(titleHighlight)}
                   </span>
                 )}
               </h1>
@@ -79,7 +80,7 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
 
             {subtitle && (
               <ScrollReveal direction="up" distance={14} delay={0.12} duration={0.55}>
-                <p className={`${large ? 'text-lg sm:text-xl lg:text-[22px]' : 'text-base sm:text-lg lg:text-[19px]'} text-[#334155] font-normal leading-relaxed max-w-3xl`}>
+                <p className={`${large ? 'text-base sm:text-lg lg:text-xl' : 'text-base sm:text-lg'} text-[#334155] font-normal leading-relaxed max-w-2xl text-pretty`}>
                   {subtitle}
                 </p>
               </ScrollReveal>

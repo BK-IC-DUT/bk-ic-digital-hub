@@ -1,5 +1,6 @@
 // BK-IC Digital Hub — Companion Projects Hero Section
 import React from 'react';
+import { vn } from '../../utils/vietnameseTypography';
 
 interface PartnershipHeroProps {
   onRequestClick: () => void;
@@ -25,16 +26,17 @@ export const PartnershipHero: React.FC<PartnershipHeroProps> = ({
             </div>
 
             {/* Main Heading */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-[#0F172A] tracking-[-0.025em] leading-[1.12]">
-              Kết nối Hệ sinh thái &amp;{' '}
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0F172A] tracking-[-0.025em] leading-[1.14] text-balance">
+              {vn('Kết nối Hệ sinh thái &')}{' '}
               <span className="text-[#0284C7]">
-                Ươm mầm Dự án Sinh viên
+                {vn('Ươm mầm Dự án Sinh viên')}
               </span>
             </h1>
 
             {/* Subheading */}
-            <p className="text-base sm:text-lg md:text-xl text-[#334155] leading-relaxed max-w-2xl font-normal">
-              Cổng kết nối doanh nghiệp, chuyên gia và các nhóm dự án công nghệ sinh viên ĐH Bách khoa – ĐHĐN; cùng hiện thực hóa ý tưởng nghiên cứu thành giải pháp thực tế.
+            <p className="text-base sm:text-lg text-[#334155] leading-relaxed max-w-2xl font-normal text-pretty">
+              Cổng kết nối doanh nghiệp, chuyên gia và các nhóm dự án công nghệ sinh viên{' '}
+              <span className="whitespace-nowrap">ĐH Bách khoa – ĐHĐN;</span> cùng hiện thực hóa ý tưởng nghiên cứu thành giải pháp thực tế.
             </p>
 
             {/* CTAs */}

@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { COMPANION_PROCESS_STEPS } from '../../data/partnershipData';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
+import { vn } from '../../utils/vietnameseTypography';
 
 export const PartnershipProcess: React.FC = () => {
   const [selectedDetail, setSelectedDetail] = useState<DetailInfoData | null>(null);
@@ -16,7 +17,7 @@ export const PartnershipProcess: React.FC = () => {
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0F172A] tracking-tight">
-            Quy trình 4 Bước Đồng hành
+            {vn('Quy trình 4 Bước Đồng hành')}
           </h2>
         </div>
 
@@ -36,14 +37,17 @@ export const PartnershipProcess: React.FC = () => {
               }
               className="group text-left flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200/90 hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all duration-200 space-y-5 cursor-pointer"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between w-full">
                 <div className="h-9 w-9 rounded-xl bg-[#075985] group-hover:bg-[#0284C7] text-white font-black flex items-center justify-center text-sm shrink-0 font-mono transition-colors">
                   0{step.step}
                 </div>
+                <span aria-hidden="true" className="text-slate-300 group-hover:text-[#0284C7] group-hover:translate-x-0.5 transition-all font-semibold">
+                  →
+                </span>
               </div>
 
-              <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
-                {step.title}
+              <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug text-balance">
+                {vn(step.title)}
               </h3>
             </button>
           ))}

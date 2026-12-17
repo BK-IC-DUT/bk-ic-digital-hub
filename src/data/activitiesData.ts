@@ -1191,10 +1191,9 @@ export const CLUB_UNITS_DATA: ClubUnitDetail[] = [
 ];
 
 export const RECRUITMENT_ROADMAP_STEPS = [
-  { step: '01', title: 'Nộp Hồ sơ Ứng tuyển Trực tuyến', desc: 'Ứng viên điền đơn đăng ký qua cổng BK-IC Digital Hub, lựa chọn ban nguyện vọng và trình bày động lực tham gia.' },
-  { step: '02', title: 'Sàng lọc Hồ sơ & Phỏng vấn', desc: 'Ban Tuyển dụng trao đổi trực tiếp để hiểu rõ năng khiếu, mục tiêu phát triển và mức độ cam kết của ứng viên.' },
-  { step: '03', title: 'Thử việc & Onboarding Miniproject', desc: 'Ứng viên tham gia các buổi sinh hoạt thứ Ba, làm quen văn hóa và cùng đồng đội thực hiện 1 miniproject nhỏ.' },
-  { step: '04', title: 'Công nhận Thành viên Chính thức', desc: 'Hội đồng BCN ký quyết định kết nạp, cấp mã định danh thành viên BKIC và phân công ban chuyên trách.' }
+  { step: '01', title: 'Nộp Hồ sơ Trực tuyến', desc: 'Ứng viên điền đơn đăng ký qua cổng BK-IC Digital Hub, lựa chọn ban nguyện vọng và trình bày động lực tham gia.' },
+  { step: '02', title: 'Phỏng vấn', desc: 'Ban Tuyển dụng trao đổi trực tiếp để hiểu rõ năng khiếu, mục tiêu phát triển và mức độ cam kết của ứng viên.' },
+  { step: '03', title: 'Công nhận Thành viên Chính thức', desc: 'Hội đồng BCN ký quyết định kết nạp, cấp mã định danh thành viên BK-IC và phân công ban chuyên trách.' }
 ];
 
 export const RECRUITMENT_FAQS = [

@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { COMPANION_BENEFITS } from '../../data/partnershipData';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
+import { vn } from '../../utils/vietnameseTypography';
 
 export const WhyPartnerSection: React.FC = () => {
   const [selectedDetail, setSelectedDetail] = useState<DetailInfoData | null>(null);
@@ -16,14 +17,13 @@ export const WhyPartnerSection: React.FC = () => {
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0F172A] tracking-tight">
-            Quyền lợi khi Đồng hành cùng BK-IC
+            {vn('Quyền lợi khi Đồng hành cùng BK-IC')}
           </h2>
         </div>
 
         {/* 5 Title-Only Benefit Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {COMPANION_BENEFITS.map((item) => {
-            const Icon = item.icon;
             const isPrimary = item.isPrimary;
 
             return (
@@ -45,8 +45,7 @@ export const WhyPartnerSection: React.FC = () => {
                     : 'bg-white border-slate-200/90 hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5'
                 }`}
               >
-                <div className="flex items-center justify-between">
-
+                <div className="flex items-center justify-between w-full">
                   <span
                     className={`text-xs font-mono font-bold tracking-wider px-2 py-0.5 rounded ${
                       isPrimary
@@ -56,11 +55,14 @@ export const WhyPartnerSection: React.FC = () => {
                   >
                     {item.badge}
                   </span>
+                  <span aria-hidden="true" className="text-slate-300 group-hover:text-[#0284C7] group-hover:translate-x-0.5 transition-all font-semibold">
+                    →
+                  </span>
                 </div>
 
                 <div className="flex items-end justify-between gap-3">
-                  <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
-                    {item.title}
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug text-balance">
+                    {vn(item.title)}
                   </h3>
                 </div>
               </button>

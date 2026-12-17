@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { ImageLightboxModal } from '../common/ImageLightboxModal';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
+import { vn } from '../../utils/vietnameseTypography';
 
 export const AboutHeroSection: React.FC = () => {
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
@@ -22,16 +23,16 @@ export const AboutHeroSection: React.FC = () => {
             </span>
           </div>
 
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-[-0.025em] text-[#0F172A] leading-[1.12]">
-            Nơi ý tưởng được khơi nguồn,{' '}
-            <span className="text-[#0284C7]">công nghệ được kiến tạo.</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.025em] text-[#0F172A] leading-[1.14] text-balance">
+            {vn('Nơi ý tưởng được khơi nguồn,')}{' '}
+            <span className="text-[#0284C7]">{vn('công nghệ được kiến tạo.')}</span>
           </h2>
 
           {/* Verified Metrics Row */}
           <div className="grid grid-cols-3 gap-3 pt-1">
             <div className="p-3.5 rounded-xl bg-[#F0F8FF] border border-[#BAE6FD]/80">
               <span className="text-2xl sm:text-3xl font-black text-[#075985] block font-mono">30</span>
-              <span className="text-xs font-semibold text-slate-600">Thành viên GEN 1</span>
+              <span className="text-xs font-semibold text-slate-600">Thành viên</span>
             </div>
             <div className="p-3.5 rounded-xl bg-[#F0F8FF] border border-[#BAE6FD]/80">
               <span className="text-2xl sm:text-3xl font-black text-[#0284C7] block font-mono">03</span>
@@ -39,7 +40,7 @@ export const AboutHeroSection: React.FC = () => {
             </div>
             <div className="p-3.5 rounded-xl bg-[#F0F8FF] border border-[#BAE6FD]/80">
               <span className="text-2xl sm:text-3xl font-black text-[#0F172A] block font-mono">35</span>
-              <span className="text-xs font-semibold text-slate-600">Đội thi BK SHARK</span>
+              <span className="text-xs font-semibold text-slate-600">Đội thi <span className="whitespace-nowrap">BK SHARK</span></span>
             </div>
           </div>
 

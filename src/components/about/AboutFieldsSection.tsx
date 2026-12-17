@@ -1,8 +1,8 @@
 // BK-IC About Page — Section 04: Minimalist 5 Fields of Activity (Title-Only + Click-to-Open Modal)
 import React, { useState } from 'react';
-import { Lightbulb, Cpu, Rocket, Handshake, BookOpen } from 'lucide-react';
 import { SectionHeading } from '../editorial/SectionHeading';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
+import { vn } from '../../utils/vietnameseTypography';
 
 interface FieldItem {
   id: string;
@@ -13,7 +13,6 @@ interface FieldItem {
   badge: string;
   linkText: string;
   linkTo: string;
-  icon: React.ComponentType<{ className?: string }>;
   colSpanClass: string;
 }
 
@@ -31,7 +30,6 @@ const FIELDS: FieldItem[] = [
     badge: 'KHỞI NGHIỆP & ĐMST',
     linkText: 'Khám phá cuộc thi',
     linkTo: '/activities/cuoc-thi',
-    icon: Lightbulb,
     colSpanClass: 'lg:col-span-2'
   },
   {
@@ -47,7 +45,6 @@ const FIELDS: FieldItem[] = [
     badge: 'NGHIÊN CỨU & CÔNG NGHỆ',
     linkText: 'Dự án công nghệ',
     linkTo: '/activities/du-an',
-    icon: Cpu,
     colSpanClass: 'lg:col-span-2'
   },
   {
@@ -63,7 +60,6 @@ const FIELDS: FieldItem[] = [
     badge: 'ƯƠM TẠO DỰ ÁN',
     linkText: 'Dự án đồng hành',
     linkTo: '/activities/du-an',
-    icon: Rocket,
     colSpanClass: 'lg:col-span-2'
   },
   {
@@ -79,7 +75,6 @@ const FIELDS: FieldItem[] = [
     badge: 'KẾT NỐI DOANH NGHIỆP',
     linkText: 'Cổng kết nối đối tác',
     linkTo: '/partnership',
-    icon: Handshake,
     colSpanClass: 'lg:col-span-3'
   },
   {
@@ -95,7 +90,6 @@ const FIELDS: FieldItem[] = [
     badge: 'ĐÀO TẠO & PHÁT TRIỂN',
     linkText: 'Chuỗi Workshop',
     linkTo: '/activities/workshop',
-    icon: BookOpen,
     colSpanClass: 'lg:col-span-3'
   }
 ];
@@ -111,48 +105,48 @@ export const AboutFieldsSection: React.FC = () => {
       />
 
       <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
-        {FIELDS.map((field) => {
-          const Icon = field.icon;
-          return (
-            <button
-              key={field.id}
-              type="button"
-              onClick={() =>
-                setSelectedDetail({
-                  eyebrow: `LĨNH VỰC ${field.num} / 05`,
-                  badge: field.badge,
-                  title: field.title,
-                  image: field.image,
-                  points: field.points,
-                  primaryAction: { label: field.linkText, to: field.linkTo }
-                })
-              }
-              className={`group text-left rounded-2xl border border-slate-200/90 bg-white p-4 hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all duration-200 flex flex-col justify-between overflow-hidden cursor-pointer ${field.colSpanClass}`}
-            >
-              <div className="relative h-40 w-full rounded-xl overflow-hidden bg-slate-100">
-                <img
-                  src={field.image}
-                  alt={field.title}
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
+        {FIELDS.map((field) => (
+          <button
+            key={field.id}
+            type="button"
+            onClick={() =>
+              setSelectedDetail({
+                eyebrow: `LĨNH VỰC ${field.num} / 05`,
+                badge: field.badge,
+                title: field.title,
+                image: field.image,
+                points: field.points,
+                primaryAction: { label: field.linkText, to: field.linkTo }
+              })
+            }
+            className={`group text-left rounded-2xl border border-slate-200/90 bg-white p-4 hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all duration-200 flex flex-col justify-between overflow-hidden cursor-pointer ${field.colSpanClass}`}
+          >
+            <div className="relative h-40 w-full rounded-xl overflow-hidden bg-slate-100">
+              <img
+                src={field.image}
+                alt={field.title}
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
 
-                <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                  <span className="h-6 w-6 rounded-md bg-slate-950/70 text-[#38BDF8] font-mono text-xs font-bold flex items-center justify-center">
-                    {field.num}
-                  </span>
-                </div>
+              <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                <span className="h-6 w-6 rounded-md bg-slate-950/70 text-[#38BDF8] font-mono text-xs font-bold flex items-center justify-center">
+                  {field.num}
+                </span>
               </div>
+            </div>
 
-              <div className="pt-4 px-1 flex items-center justify-between gap-3">
-                <h3 className="text-lg font-extrabold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
-                  {field.title}
-                </h3>
-              </div>
-            </button>
-          );
-        })}
+            <div className="pt-4 px-1 flex items-center justify-between gap-3">
+              <h3 className="text-lg font-extrabold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug text-balance">
+                {vn(field.title)}
+              </h3>
+              <span aria-hidden="true" className="text-slate-300 group-hover:text-[#0284C7] group-hover:translate-x-0.5 transition-all font-semibold shrink-0">
+                →
+              </span>
+            </div>
+          </button>
+        ))}
       </div>
 
       <DetailInfoModal data={selectedDetail} onClose={() => setSelectedDetail(null)} />

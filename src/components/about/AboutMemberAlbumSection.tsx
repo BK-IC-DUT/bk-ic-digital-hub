@@ -2,9 +2,9 @@
 // Synchronized directly with Official Personnel / Member Management Records
 // Modeled after the DUT AI Club Archive interface with vertical portrait cards and Lightbox inspection
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { Search, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { ImageLightboxModal } from '../common/ImageLightboxModal';
-import { SectionHeading } from '../editorial/SectionHeading';
+import { vn } from '../../utils/vietnameseTypography';
 
 export const DEFAULT_MEMBER_AVATAR = '/imageAVT/defaults.jpg';
 export const AVATAR_VERSION = 'v=20261120c';
@@ -582,7 +582,7 @@ export const AboutMemberAlbumSection: React.FC = () => {
       alt: member.fullName,
       title: member.fullName,
       subtitle: `${member.departmentName} • ${member.position}`,
-      meta: `MSSV: ${member.studentId}${member.classId ? ` • Lớp: ${member.classId}` : ''} • ${member.faculty}${member.memberId ? ` • Mã TV: ${member.memberId}` : ''} • BK-IC`
+      meta: `MSSV: ${member.studentId}${member.classId ? ` • Lớp: ${member.classId}` : ''} • BK-IC`
     });
   }, [getActiveAvatar]);
 
@@ -604,8 +604,8 @@ export const AboutMemberAlbumSection: React.FC = () => {
           </div>
 
           {/* Main Title */}
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight mt-5 sm:mt-6">
-            Tập Thể Thành Viên BK-IC
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight mt-5 sm:mt-6 text-balance">
+            {vn('Tập Thể Thành Viên BK-IC')}
           </h2>
 
           {/* Subtitle */}
@@ -665,7 +665,7 @@ export const AboutMemberAlbumSection: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Tìm theo tên, MSSV, khoa, lớp, ban..."
+              placeholder="Tìm theo tên, MSSV, lớp, ban..."
               className="w-full pl-4 pr-9 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm font-medium text-slate-800 placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#1749B5]/20 focus:border-[#1749B5] transition shadow-2xs"
             />
             {searchQuery && (
@@ -757,7 +757,7 @@ export const AboutMemberAlbumSection: React.FC = () => {
                 <span>TOÀN THỂ THẾ HỆ SÁNG LẬP</span>
               </div>
               <h4 className="text-xl sm:text-2xl font-bold text-slate-900">
-                30 Gương mặt Tiên phong BK-IC
+                {vn('30 Gương mặt Tiên phong BK-IC')}
               </h4>
               <p className="text-sm sm:text-base text-slate-600 max-w-2xl">
                 Đội ngũ nhân sự hội tụ từ các khoa chuyên ngành khác nhau của Trường Đại học Bách khoa (DUT), cùng chung sứ mệnh phát triển hệ sinh thái Đổi mới Sáng tạo.
@@ -883,25 +883,6 @@ export const AboutMemberAlbumSection: React.FC = () => {
                         {member.position}
                       </span>
                     </div>
-                  </div>
-
-                  <div className="pt-2 border-t border-slate-100 space-y-2 text-sm">
-                    {/* Khoa */}
-                    <div className="flex items-center gap-1.5 text-slate-600" title={`Khoa: ${member.faculty}`}>
-                      <span className="line-clamp-1 text-xs font-medium text-slate-700">
-                        {member.faculty}
-                      </span>
-                    </div>
-
-                    {/* Member ID */}
-                    {member.memberId && (
-                      <div className="flex items-center justify-between text-xs font-mono text-slate-400 bg-slate-50 px-2 py-1 rounded-md border border-slate-100">
-                        <span className="text-slate-400 font-sans">Mã TV:</span>
-                        <span className="text-slate-700 font-semibold tracking-wide">
-                          {member.memberId}
-                        </span>
-                      </div>
-                    )}
                   </div>
 
                   {/* Card Bottom Button */}

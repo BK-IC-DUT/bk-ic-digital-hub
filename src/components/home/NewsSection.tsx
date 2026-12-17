@@ -6,6 +6,7 @@ import { motion } from 'motion/react';
 import { GlowingLightTrails } from '../effects/GlowingLightTrails';
 import { HOME_NEWS_DATA, type NewsItem } from '../../data/homeData';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
+import { vn } from '../../utils/vietnameseTypography';
 
 interface NewsSectionProps {
   items?: NewsItem[];
@@ -68,19 +69,20 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ items = HOME_NEWS_DATA
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-14">
         <div className="space-y-3">
-          <span className="text-sm sm:text-base font-mono font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
+          <span className="text-sm font-mono font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
             Bản tin BK-IC
           </span>
-          <h2 className="text-4xl sm:text-6xl font-black tracking-[-0.03em] leading-[1.08] text-[#0F172A]">
+          <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-black tracking-[-0.03em] leading-[1.12] text-[#0F172A] text-balance">
             Tin tức Mới nhất
           </h2>
         </div>
 
         <Link
           to="/news"
-          className="inline-flex items-center gap-1.5 text-base sm:text-lg font-semibold text-[#0F172A] hover:text-[#0284C7] transition group shrink-0 pb-1"
+          className="inline-flex items-center gap-1.5 text-base font-semibold text-[#0F172A] hover:text-[#0284C7] transition group shrink-0 pb-1"
         >
           <span>Xem tất cả bài viết</span>
+          <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
         </Link>
       </div>
 
@@ -109,8 +111,8 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ items = HOME_NEWS_DATA
 
             {/* Large Readable Headline (7 cols) */}
             <div className="md:col-span-7">
-              <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
-                {story.title}
+              <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug text-balance">
+                {vn(story.title)}
               </h3>
             </div>
 

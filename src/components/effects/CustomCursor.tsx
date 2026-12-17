@@ -171,7 +171,7 @@ export const CustomCursor: React.FC = () => {
           borderColor: 'rgba(2, 132, 199, 0.45)',
           backgroundColor: 'rgba(56, 189, 248, 0.08)'
         }}
-        className="fixed top-0 left-0 z-[9998] pointer-events-none rounded-full border-[1.5px] transition-[width,height,background-color,border-color,opacity] duration-200 ease-out will-change-transform hidden lg:block"
+        className="fixed top-0 left-0 z-[99998] pointer-events-none rounded-full border-[1.5px] transition-[width,height,background-color,border-color,opacity] duration-200 ease-out will-change-transform hidden lg:block"
       />
 
       {/* Official BK-IC Club Logo Cursor Emblem */}
@@ -179,7 +179,7 @@ export const CustomCursor: React.FC = () => {
         ref={logoRef}
         aria-hidden="true"
         style={{ opacity: 0 }}
-        className="fixed top-0 left-0 z-[9999] pointer-events-none h-8 w-8 rounded-full bg-white p-0.5 border border-[#0284C7]/70 shadow-[0_4px_14px_rgba(2,132,199,0.32)] transition-opacity duration-150 will-change-transform hidden lg:flex items-center justify-center overflow-hidden"
+        className="fixed top-0 left-0 z-[99999] pointer-events-none h-8 w-8 rounded-full bg-white p-0.5 border border-[#0284C7]/70 shadow-[0_4px_14px_rgba(2,132,199,0.32)] transition-opacity duration-150 will-change-transform hidden lg:flex items-center justify-center overflow-hidden"
       >
         <img
           src="/images/bkic/bkic_logo.jpg"

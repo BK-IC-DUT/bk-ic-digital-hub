@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import type { CompetitionItem } from '../../data/homeData';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
+import { vn } from '../../utils/vietnameseTypography';
 
 interface CompetitionCardProps {
   item: CompetitionItem;
@@ -111,7 +112,7 @@ export const CompetitionCard: React.FC<CompetitionCardProps> = ({ item }) => {
         {/* Minimal Title-Only Body */}
         <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
           <h3 className="text-lg font-extrabold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug line-clamp-2">
-            {item.title}
+            {vn(item.title)}
           </h3>
 
           <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-sm">

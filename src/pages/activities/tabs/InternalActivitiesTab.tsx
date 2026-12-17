@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { useApp } from '../../../context/AppContext';
 import { ScrollReveal } from '../../../components/effects/ScrollReveal';
 import { ImageLightboxModal } from '../../../components/common/ImageLightboxModal';
+import { vn } from '../../../utils/vietnameseTypography';
 import { 
   SESSION_TIMELINE_STEPS, 
   WEEKLY_INTERNAL_SESSIONS,
@@ -47,8 +48,8 @@ export const InternalActivitiesTab: React.FC = () => {
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold bg-sky-50 text-[#0284C7] border border-sky-100 uppercase tracking-wide">
               <span>Văn hóa & Đời sống Nội bộ</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#075985] tracking-tight leading-tight">
-              Cùng nhau học hỏi, gắn kết và phát triển
+            <h2 className="text-3xl sm:text-4xl font-black text-[#0F172A] tracking-tight leading-tight text-balance">
+              {vn('Cùng nhau học hỏi, gắn kết và phát triển')}
             </h2>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
               Buổi sinh hoạt nội bộ là nơi thành viên các ban cùng tổng kết, chia sẻ kiến thức và triển khai định hướng tiếp theo.
@@ -81,7 +82,7 @@ export const InternalActivitiesTab: React.FC = () => {
               Trình tự Hoạt động
             </span>
             <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
-              Quy trình Một Buổi Sinh hoạt Chuẩn mực
+              {vn('Quy trình Một Buổi Sinh hoạt Chuẩn mực')}
             </h3>
           </div>
 
@@ -98,7 +99,7 @@ export const InternalActivitiesTab: React.FC = () => {
                     </span>
                   </div>
                   <h4 className="text-base font-bold text-[#10182D] leading-snug">
-                    {step.title}
+                    {vn(step.title)}
                   </h4>
                 </div>
               </div>
@@ -116,42 +117,39 @@ export const InternalActivitiesTab: React.FC = () => {
                 <span>Hành trình Phát triển &amp; Sự kiện Lớn</span>
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
-                6 Cột mốc Hoạt động &amp; Sự kiện Trọng tâm của CLB BK-IC
+                {vn('6 Cột mốc Hoạt động & Sự kiện Trọng tâm của CLB BK-IC')}
               </h3>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             {CLUB_MILESTONE_ACTIVITIES.map((milestone) => (
-              <div
+              <button
                 key={milestone.id}
+                type="button"
                 onClick={() => setSelectedMilestone(milestone)}
-                className="group cursor-pointer rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xs hover:border-[#38BDF8] hover:shadow-xl hover:shadow-sky-500/10 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-5"
+                className="group text-left cursor-pointer rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all duration-200 flex flex-col justify-between space-y-4"
               >
-                <div className="space-y-3.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold bg-sky-50 text-[#0284C7] border border-sky-200">
-                      <span>{milestone.timeframe}</span>
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-mono font-bold text-[#0284C7] bg-[#F0F8FF] border border-[#BAE6FD] px-2.5 py-0.5 rounded-md">
+                      {milestone.timeframe}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full text-[13px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+                    <span className="text-xs font-medium text-slate-400">
                       {milestone.category}
                     </span>
                   </div>
 
-                  <h4 className="text-lg sm:text-xl font-extrabold text-[#10182D] leading-snug group-hover:text-[#0284C7] transition">
-                    {milestone.title}
+                  <h4 className="text-lg font-extrabold text-[#0F172A] leading-snug group-hover:text-[#0284C7] transition text-balance">
+                    {vn(milestone.title)}
                   </h4>
-
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                    {milestone.summary}
-                  </p>
                 </div>
 
-
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-[#0284C7]">
+                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-[#0284C7]">
                   <span>Xem chi tiết</span>
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -166,7 +164,7 @@ export const InternalActivitiesTab: React.FC = () => {
                 Nhật ký Hoạt động Thực tế
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
-                Nhật ký Sinh hoạt Từng tuần
+                {vn('Nhật ký Sinh hoạt Từng tuần')}
               </h3>
             </div>
           </div>
@@ -176,17 +174,18 @@ export const InternalActivitiesTab: React.FC = () => {
               const isCancelled = week.status === 'cancelled';
 
               return (
-                <div
+                <button
                   key={week.id}
+                  type="button"
                   onClick={() => setSelectedWeek(week)}
-                  className={`group cursor-pointer rounded-3xl border overflow-hidden flex flex-col justify-between transition-all duration-300 ${
+                  className={`group text-left cursor-pointer rounded-2xl border overflow-hidden flex flex-col justify-between transition-all duration-200 ${
                     isCancelled
                       ? 'border-rose-200 bg-rose-50/30 hover:border-rose-300 hover:shadow-md'
-                      : 'border-slate-200/90 bg-white hover:border-[#38BDF8] hover:shadow-xl hover:shadow-sky-500/10 hover:-translate-y-1'
+                      : 'border-slate-200/90 bg-white hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5'
                   }`}
                 >
-                  <div>
-                    {/* Cover Image Thumbnail with Overlay Badge */}
+                  <div className="w-full">
+                    {/* Clean Cover Image with Single Minimal Badge */}
                     <div className="relative aspect-16/10 overflow-hidden bg-slate-100">
                       <img
                         src={week.coverImage}
@@ -195,50 +194,34 @@ export const InternalActivitiesTab: React.FC = () => {
                         decoding="async"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                      <div className="absolute top-3 left-3 flex items-center gap-2">
-                        <span className="px-3 py-1 rounded-full text-sm font-bold bg-white/95 text-[#075985] shadow-xs backdrop-blur-md">
+                      <div className="absolute top-3 left-3">
+                        <span className="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-white/95 text-[#075985] shadow-xs">
                           Tuần {week.weekNumber < 10 ? `0${week.weekNumber}` : week.weekNumber}
                         </span>
-                        {isCancelled ? (
-                          <span className="px-2.5 py-1 rounded-full text-[13px] font-bold bg-rose-500 text-white shadow-xs">
-                            Tạm hoãn
-                          </span>
-                        ) : (
-                          <span className="px-2.5 py-1 rounded-full text-[13px] font-bold bg-emerald-500 text-white shadow-xs">
-                            Đã diễn ra
-                          </span>
-                        )}
                       </div>
-
                     </div>
 
-                    {/* Card Content */}
-                    <div className="p-5 space-y-2.5">
-                      <div className="flex items-center gap-3 text-sm text-slate-400">
-                        <div className="flex items-center gap-1">
-                          <span>{week.date}</span>
-                        </div>
-                        <span>•</span>
-                        <div className="flex items-center gap-1 truncate">
-                          <span className="truncate">{week.location}</span>
-                        </div>
+                    {/* Minimal Card Content: Date + Title */}
+                    <div className="p-5 space-y-2">
+                      <div className="flex items-center justify-between gap-2 text-xs font-mono text-slate-400">
+                        <span>{week.date}</span>
+                        <span className={isCancelled ? 'text-rose-600 font-semibold' : 'text-emerald-600 font-semibold'}>
+                          {isCancelled ? 'Tạm hoãn' : 'Đã diễn ra'}
+                        </span>
                       </div>
 
-                      <h4 className="text-lg font-bold text-[#10182D] group-hover:text-[#0284C7] transition-colors leading-snug line-clamp-2">
-                        {week.title}
+                      <h4 className="text-base sm:text-lg font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug line-clamp-2 text-balance">
+                        {vn(week.title)}
                       </h4>
-
-                      <p className="text-sm text-slate-500 leading-relaxed line-clamp-2">
-                        {week.summary}
-                      </p>
                     </div>
                   </div>
 
                   {/* Card Action Link */}
-                  <div className="px-5 pb-5 pt-1 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-[#0284C7]">
-                    <span>Xem nội dung chi tiết</span>
+                  <div className="w-full px-5 py-3.5 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-[#0284C7]">
+                    <span>Xem chi tiết</span>
+                    <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
@@ -370,9 +353,9 @@ export const InternalActivitiesTab: React.FC = () => {
                 <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-slate-500">
                   <span>Nội dung Chi tiết &amp; Bài viết Recap</span>
                 </div>
-                <div className="space-y-4 text-sm sm:text-[17px] text-slate-700 leading-relaxed font-normal border-l-2 border-[#38BDF8] pl-4 sm:pl-5">
+                <div className="space-y-4 text-base text-slate-700 leading-relaxed font-normal border-l-2 border-[#38BDF8] pl-4 sm:pl-5 max-w-prose">
                   {selectedWeek.fullContent.map((paragraph, idx) => (
-                    <p key={idx} className="text-justify">{paragraph}</p>
+                    <p key={idx} className="text-left text-pretty">{paragraph}</p>
                   ))}
                 </div>
               </div>

@@ -163,7 +163,7 @@ assert.ok(BK_SHARK_SEASONS.length >= 1, 'At least 1 authentic BK Shark season');
 assert.strictEqual(SHARK_STAGES_TIMELINE.length, 5, 'BK Shark roadmap must have 5 stages');
 
 assert.strictEqual(CLUB_UNITS_DATA.length, 3, 'Must have 3 units (BCN, BĐH, BTV)');
-assert.strictEqual(RECRUITMENT_ROADMAP_STEPS.length, 4, 'Recruitment roadmap must have 4 rounds');
+assert.strictEqual(RECRUITMENT_ROADMAP_STEPS.length, 3, 'Recruitment roadmap must have 3 rounds');
 assert.ok(RECRUITMENT_FAQS.length >= 5, 'Recruitment FAQ must have at least 5 questions');
 
 const recruitTabFile = path.resolve('src/pages/activities/tabs/RecruitmentTab.tsx');

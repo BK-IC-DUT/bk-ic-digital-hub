@@ -4,12 +4,15 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ScrollReveal } from '../../../components/effects/ScrollReveal';
 import { WorkshopRegisterModal } from '../../../components/activities/WorkshopRegisterModal';
+import { DetailInfoModal, type DetailInfoData } from '../../../components/common/DetailInfoModal';
+import { vn } from '../../../utils/vietnameseTypography';
 import { WORKSHOPS_DATA, type WorkshopItem } from '../../../data/activitiesData';
 
 export const WorkshopsTab: React.FC = () => {
   const [filter, setFilter] = useState<'all' | 'upcoming' | 'completed'>('all');
   const [searchTerm, setSearchTerm] = useState('');
   const [registeringWorkshop, setRegisteringWorkshop] = useState<WorkshopItem | null>(null);
+  const [selectedWorkshop, setSelectedWorkshop] = useState<WorkshopItem | null>(null);
 
   const featuredWorkshop = WORKSHOPS_DATA[0];
 
@@ -55,25 +58,19 @@ export const WorkshopsTab: React.FC = () => {
                   </span>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#10182D] leading-snug">
-                  {featuredWorkshop.title}
+                <h3 className="text-2xl sm:text-3xl font-black text-[#0F172A] leading-snug text-balance">
+                  {vn(featuredWorkshop.title)}
                 </h3>
 
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                  {featuredWorkshop.fullDesc || featuredWorkshop.summary}
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal line-clamp-2 max-w-2xl text-pretty">
+                  {featuredWorkshop.summary}
                 </p>
 
                 {/* Metadata Details */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-100 text-sm text-slate-600">
-                  <div className="flex items-center gap-2">
-                    <span>{featuredWorkshop.date} ({featuredWorkshop.time})</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-semibold text-slate-800 truncate">{featuredWorkshop.speaker}</span>
-                  </div>
-                  <div className="flex items-center gap-2 sm:col-span-2">
-                    <span className="truncate">{featuredWorkshop.location}</span>
-                  </div>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 border-t border-slate-100 text-sm text-slate-600">
+                  <span className="font-mono text-slate-500">{featuredWorkshop.date}</span>
+                  <span className="text-slate-300">•</span>
+                  <span className="font-semibold text-slate-800">{featuredWorkshop.speaker}</span>
                 </div>
 
                 {/* CTAs */}
@@ -153,76 +150,41 @@ export const WorkshopsTab: React.FC = () => {
           </div>
 
           {filteredWorkshops.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredWorkshops.map((ws) => (
-                <div
+                <button
                   key={ws.id}
-                  className="group flex flex-col justify-between h-full rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs hover:border-[#38BDF8] hover:shadow-xl hover:shadow-sky-500/10 hover:-translate-y-1 transition-all duration-300"
+                  type="button"
+                  onClick={() => setSelectedWorkshop(ws)}
+                  className="group text-left flex flex-col justify-between h-full rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all duration-200 cursor-pointer space-y-5"
                 >
-                  <div className="space-y-4">
-                    {/* Category & Status */}
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[13px] font-semibold bg-sky-50 text-[#0284C7] border border-sky-100">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-mono font-bold text-[#075985] bg-[#F0F8FF] border border-[#BAE6FD] px-2.5 py-0.5 rounded-md">
                         {ws.category}
                       </span>
                       <span
-                        className={`text-[13px] font-semibold ${
+                        className={`text-xs font-semibold ${
                           ws.status === 'upcoming' ? 'text-emerald-600' : 'text-slate-400'
                         }`}
                       >
-                        {ws.status === 'upcoming' ? '• Sắp diễn ra' : '• Đã diễn ra'}
+                        {ws.status === 'upcoming' ? 'Sắp diễn ra' : 'Đã diễn ra'}
                       </span>
                     </div>
 
-                    {/* Title */}
-                    <h4 className="text-lg font-bold text-[#10182D] leading-snug group-hover:text-[#0284C7] transition">
-                      <Link to={`/activities/workshops/${ws.slug}`}>
-                        {ws.title}
-                      </Link>
+                    <h4 className="text-lg font-extrabold text-[#0F172A] leading-snug group-hover:text-[#0284C7] transition line-clamp-2 text-balance">
+                      {vn(ws.title)}
                     </h4>
-
-                    {/* Summary */}
-                    <p className="text-sm text-[#5E6573] leading-relaxed line-clamp-3">
-                      {ws.summary}
-                    </p>
-
-                    {/* Metadata */}
-                    <div className="space-y-1.5 pt-3 border-t border-slate-100 text-sm text-slate-600">
-                      <div className="flex items-center gap-2">
-                        <span>{ws.date}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="truncate">{ws.speaker}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="truncate">{ws.location}</span>
-                      </div>
-                    </div>
                   </div>
 
-                  {/* Actions */}
-                  <div className="pt-5 mt-4 border-t border-slate-100 flex items-center justify-between">
-                    <Link
-                      to={`/activities/workshops/${ws.slug}`}
-                      className="text-sm font-semibold text-[#0284C7] hover:underline"
-                    >
-                      Chi tiết
-                    </Link>
-
-                    {ws.status === 'upcoming' && ws.registrationOpen ? (
-                      <button
-                        onClick={() => setRegisteringWorkshop(ws)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition shadow-xs"
-                      >
-                        <span>Đăng ký</span>
-                      </button>
-                    ) : (
-                      <span className="text-[13px] font-semibold text-slate-400">
-                        Đã diễn ra
-                      </span>
-                    )}
+                  <div className="w-full pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2 text-sm">
+                    <span className="font-mono text-xs text-slate-400">{ws.date}</span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#0284C7]">
+                      <span>Chi tiết</span>
+                      <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
+                    </span>
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           ) : (
@@ -236,30 +198,47 @@ export const WorkshopsTab: React.FC = () => {
         </div>
       </ScrollReveal>
 
-      {/* SECTION 4: TÀI LIỆU & KHO LƯU TRỮ HỌC LIỆU */}
-      <ScrollReveal direction="up" distance={20} delay={0.14} duration={0.6}>
-        <div className="rounded-3xl border border-slate-200/80 bg-slate-50/70 p-6 sm:p-8 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200">
-            <div>
-              <span className="text-sm font-bold uppercase text-[#0284C7] tracking-wider">
-                Kho Lưu trữ Dữ liệu & Học liệu
-              </span>
-              <h4 className="text-xl font-bold text-[#10182D]">
-                Slide Bài giảng & Video Ghi hình Workshop
-              </h4>
-            </div>
-            <span className="text-sm text-slate-500">Dành riêng cho cộng đồng sinh viên DUT</span>
-          </div>
-
-          {/* Trạng thái tạm thời để trống */}
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-8 sm:p-12 text-center space-y-3">
-            <h5 className="text-base font-bold text-slate-700">Kho lưu trữ tài liệu đang được hoàn thiện</h5>
-            <p className="text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
-              Tài liệu bài giảng, slide chuyên đề và video ghi hình các buổi workshop đang được Ban Chuyên môn tổng hợp và sẽ sớm cập nhật tại đây.
-            </p>
-          </div>
-        </div>
-      </ScrollReveal>
+      {/* Workshop Detail Modal */}
+      <DetailInfoModal
+        data={
+          selectedWorkshop
+            ? ({
+                eyebrow: selectedWorkshop.category,
+                badge: selectedWorkshop.status === 'upcoming' ? 'Sắp diễn ra' : 'Đã diễn ra',
+                title: selectedWorkshop.title,
+                image: selectedWorkshop.coverImage,
+                description: selectedWorkshop.fullDesc || selectedWorkshop.summary,
+                meta: [
+                  { label: 'Thời gian', value: `${selectedWorkshop.date}${selectedWorkshop.time ? ` (${selectedWorkshop.time})` : ''}` },
+                  { label: 'Diễn giả', value: selectedWorkshop.speaker },
+                  { label: 'Địa điểm', value: selectedWorkshop.location }
+                ],
+                primaryAction:
+                  selectedWorkshop.status === 'upcoming' && selectedWorkshop.registrationOpen
+                    ? {
+                        label: 'Đăng ký tham gia',
+                        onClick: () => {
+                          const target = selectedWorkshop;
+                          setSelectedWorkshop(null);
+                          setRegisteringWorkshop(target);
+                        }
+                      }
+                    : {
+                        label: 'Mở trang chi tiết',
+                        to: `/activities/workshops/${selectedWorkshop.slug}`
+                      },
+                secondaryAction:
+                  selectedWorkshop.status === 'upcoming' && selectedWorkshop.registrationOpen
+                    ? {
+                        label: 'Xem chi tiết nội dung',
+                        to: `/activities/workshops/${selectedWorkshop.slug}`
+                      }
+                    : undefined
+              } satisfies DetailInfoData)
+            : null
+        }
+        onClose={() => setSelectedWorkshop(null)}
+      />
 
       {/* Workshop Registration Modal */}
       {registeringWorkshop && (

@@ -5,17 +5,19 @@ import { Link } from 'react-router-dom';
 import { useApp } from '../../../context/AppContext';
 import { ScrollReveal } from '../../../components/effects/ScrollReveal';
 import { ActivityCountdown } from '../../../components/activities/ActivityCountdown';
+import { DetailInfoModal, type DetailInfoData } from '../../../components/common/DetailInfoModal';
+import { vn } from '../../../utils/vietnameseTypography';
 import { 
   CLUB_UNITS_DATA, 
   RECRUITMENT_ROADMAP_STEPS, 
-  RECRUITMENT_FAQS, 
-  type ClubUnitDetail 
+  RECRUITMENT_FAQS
 } from '../../../data/activitiesData';
 import { ChevronDown } from 'lucide-react';
 
 export const RecruitmentTab: React.FC = () => {
   const { siteSettings } = useApp();
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+  const [selectedDetail, setSelectedDetail] = useState<DetailInfoData | null>(null);
 
   const todayStr = new Date().toISOString().split('T')[0];
   const isStarted = !siteSettings.recruitmentStartDate || todayStr >= siteSettings.recruitmentStartDate;
@@ -35,7 +37,7 @@ export const RecruitmentTab: React.FC = () => {
               </div>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#10182D] tracking-tight leading-tight">
-                Trở thành một phần của <span className="whitespace-nowrap">BK-IC</span>
+                {vn('Trở thành một phần của BK-IC')}
               </h2>
 
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
@@ -104,24 +106,45 @@ export const RecruitmentTab: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Column: Quick Stats Card */}
-            <div className="lg:col-span-4 p-6 rounded-3xl bg-white border border-slate-200/80 shadow-xs space-y-4">
-              <h4 className="text-base font-bold text-[#10182D]">Quyền lợi Thành viên <span className="whitespace-nowrap">BK-IC</span></h4>
-              <div className="space-y-3 text-sm text-slate-600">
-                <div className="flex items-start gap-2.5">
-                  <span>Quyền làm việc tại Không gian Sáng tạo và phòng lab chế tạo Khu A</span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <span>Hỗ trợ kinh phí mua sắm linh kiện và vật tư chế tạo mẫu thử (prototype)</span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <span>Được đào tạo 1-1 cùng giảng viên cố vấn và chuyên gia doanh nghiệp</span>
-                </div>
-                <div className="flex items-start gap-2.5">
-                  <span>Cộng điểm rèn luyện và cơ hội thực tập tại các doanh nghiệp đối tác</span>
+            {/* Right Column: Minimal Clickable Benefits Card -> Opens Detail Modal */}
+            <button
+              type="button"
+              onClick={() =>
+                setSelectedDetail({
+                  eyebrow: 'QUYỀN LỢI THÀNH VIÊN • BK-IC DUT',
+                  title: 'Quyền lợi Thành viên BK-IC',
+                  description: 'Trở thành thành viên chính thức của BK-IC, sinh viên được tiếp cận hệ sinh thái học thuật, công nghệ và kết nối doanh nghiệp tại Trường ĐH Bách khoa – ĐHĐN.',
+                  points: [
+                    'Quyền làm việc tại Không gian Sáng tạo và phòng lab chế tạo Khu A.',
+                    'Hỗ trợ kinh phí mua sắm linh kiện và vật tư chế tạo mẫu thử (prototype).',
+                    'Được đào tạo 1-1 cùng giảng viên cố vấn và chuyên gia doanh nghiệp.',
+                    'Cộng điểm rèn luyện và cơ hội thực tập tại các doanh nghiệp đối tác.'
+                  ],
+                  primaryAction: isOpen
+                    ? { label: 'Nộp đơn Ứng tuyển Ngay', to: '/join' }
+                    : { label: 'Theo dõi Fanpage BK-IC', href: fanpageUrl }
+                })
+              }
+              className="group lg:col-span-4 text-left p-6 rounded-2xl bg-white border border-slate-200/90 hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all flex flex-col justify-between space-y-6 cursor-pointer"
+            >
+              <div className="flex items-center justify-between w-full">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#F0F8FF] text-[#075985] border border-[#BAE6FD]">
+                  4 Quyền lợi nổi bật
+                </span>
+                <span aria-hidden="true" className="text-slate-300 group-hover:text-[#0284C7] group-hover:translate-x-0.5 transition-all font-semibold">
+                  →
+                </span>
+              </div>
+
+              <div className="space-y-2">
+                <h4 className="text-xl font-extrabold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug text-balance">
+                  Quyền lợi Thành viên <span className="whitespace-nowrap">BK-IC</span>
+                </h4>
+                <div className="text-sm font-semibold text-[#0284C7]">
+                  Bấm để xem chi tiết
                 </div>
               </div>
-            </div>
+            </button>
           </div>
         </div>
       </ScrollReveal>
@@ -134,87 +157,83 @@ export const RecruitmentTab: React.FC = () => {
               Cơ Cấu Tổ Chức
             </span>
             <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
-              Khám phá 3 Ban Chuyên Trách tại <span className="whitespace-nowrap">BK-IC</span>
+              {vn('Khám phá 3 Ban Chuyên Trách tại BK-IC')}
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
             {CLUB_UNITS_DATA.map((unit) => (
-              <div
+              <button
                 key={unit.id}
-                className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-xs hover:border-[#38BDF8] hover:shadow-xl hover:shadow-sky-500/10 hover:-translate-y-1 transition-all duration-300 space-y-4 flex flex-col justify-between"
+                type="button"
+                onClick={() =>
+                  setSelectedDetail({
+                    eyebrow: unit.badge,
+                    title: unit.fullName,
+                    description: unit.roleDescription,
+                    points: unit.keyResponsibilities,
+                    highlight: `Kỹ năng phù hợp: ${unit.idealSkills.join(', ')}`,
+                    primaryAction: { label: 'Ứng tuyển ban này', to: '/join' }
+                  })
+                }
+                className="group text-left rounded-2xl border border-slate-200/90 bg-white p-6 hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all flex flex-col justify-between space-y-5 cursor-pointer"
               >
-                <div className="space-y-3">
-                  <span className="inline-flex px-3 py-1 rounded-full text-[13px] font-bold bg-sky-50 text-[#0284C7] border border-sky-100">
+                <div className="flex items-center justify-between w-full">
+                  <span className="text-xs font-mono font-bold bg-[#F0F8FF] text-[#075985] border border-[#BAE6FD] px-2.5 py-0.5 rounded-md">
                     {unit.badge}
                   </span>
-
-                  <h4 className="text-xl font-bold text-[#10182D]">
-                    {unit.fullName}
-                  </h4>
-
-                  <p className="text-sm text-[#5E6573] leading-relaxed">
-                    {unit.roleDescription}
-                  </p>
-
-                  <div className="space-y-1.5 pt-2 border-t border-slate-100 text-sm">
-                    <span className="font-semibold text-slate-700 block">Nhiệm vụ chính:</span>
-                    {unit.keyResponsibilities.map((resp, ri) => (
-                      <div key={ri} className="flex items-start gap-1.5 text-[13px] text-slate-600">
-                        <span className="text-[#0284C7] font-bold">•</span>
-                        <span>{resp}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="space-y-1 pt-2 border-t border-slate-100 text-[13px] text-slate-500">
-                    <span className="font-semibold text-slate-700 block">Kỹ năng phù hợp:</span>
-                    <p>{unit.idealSkills.join(', ')}</p>
-                  </div>
+                  <span aria-hidden="true" className="text-slate-300 group-hover:text-[#0284C7] group-hover:translate-x-0.5 transition-all font-semibold">
+                    →
+                  </span>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100">
-                  <Link
-                    to="/join"
-                    className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-sky-50 text-[#0284C7] font-bold text-sm border border-slate-200 hover:border-sky-200 transition"
-                  >
-                    <span>Ứng tuyển ban này</span>
-                  </Link>
-                </div>
-              </div>
+                <h4 className="text-xl font-extrabold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug text-balance">
+                  {vn(unit.fullName)}
+                </h4>
+              </button>
             ))}
           </div>
         </div>
       </ScrollReveal>
 
-      {/* SECTION 3: LỘ TRÌNH 4 VÒNG TUYỂN QUÂN */}
+      {/* SECTION 3: LỘ TRÌNH 3 VÒNG TUYỂN QUÂN (TITLE-ONLY + MODAL) */}
       <ScrollReveal direction="up" distance={20} delay={0.12} duration={0.6}>
         <div className="space-y-6">
           <div className="space-y-1">
-            <span className="text-sm font-bold uppercase text-[#0284C7] tracking-wider">
+            <span className="text-xs font-mono font-bold uppercase text-[#0284C7] tracking-wider">
               Lộ Trình Tuyển Dụng
             </span>
-            <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
-              Quy trình Tuyển quân 4 Vòng Chuẩn mực
+            <h3 className="text-2xl sm:text-3xl font-black text-[#0F172A] text-balance">
+              {vn('Quy trình Tuyển quân 3 Vòng')}
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {RECRUITMENT_ROADMAP_STEPS.map((step) => (
-              <div
+              <button
                 key={step.step}
-                className="p-6 rounded-3xl border border-slate-200/80 bg-white shadow-xs hover:border-[#38BDF8] hover:shadow-md transition space-y-3"
+                type="button"
+                onClick={() =>
+                  setSelectedDetail({
+                    eyebrow: `VÒNG ${step.step} / 03`,
+                    title: step.title,
+                    description: step.desc
+                  })
+                }
+                className="group text-left p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all flex flex-col justify-between space-y-4 cursor-pointer"
               >
-                <div className="h-9 w-9 rounded-2xl bg-sky-50 text-[#0284C7] flex items-center justify-center font-bold text-sm border border-sky-100 shadow-2xs">
-                  {step.step}
+                <div className="flex items-center justify-between w-full">
+                  <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-[#F0F8FF] text-[#0284C7] border border-[#BAE6FD]">
+                    {step.step}
+                  </span>
+                  <span aria-hidden="true" className="text-slate-300 group-hover:text-[#0284C7] group-hover:translate-x-0.5 transition-all font-semibold">
+                    →
+                  </span>
                 </div>
-                <h4 className="text-base font-bold text-[#10182D]">
-                  {step.title}
+                <h4 className="text-base font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug text-balance">
+                  {vn(step.title)}
                 </h4>
-                <p className="text-sm text-[#5E6573] leading-relaxed">
-                  {step.desc}
-                </p>
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -228,7 +247,7 @@ export const RecruitmentTab: React.FC = () => {
               Giải Đáp Thắc Mắc
             </span>
             <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
-              Câu hỏi Thường gặp về Tuyển quân <span className="whitespace-nowrap">BK-IC</span>
+              {vn('Câu hỏi Thường gặp về Tuyển quân BK-IC')}
             </h3>
           </div>
 
@@ -268,7 +287,7 @@ export const RecruitmentTab: React.FC = () => {
       <ScrollReveal direction="up" distance={20} delay={0.2} duration={0.6}>
         <div className="rounded-3xl border border-sky-200/80 bg-gradient-to-r from-sky-50 via-white to-blue-50 p-8 sm:p-10 text-center space-y-4 shadow-xs">
           <h3 className="text-2xl sm:text-3xl font-bold text-[#10182D]">
-            Sẵn sàng Đồng hành cùng <span className="whitespace-nowrap">BK-IC?</span>
+            {vn('Sẵn sàng Đồng hành cùng BK-IC?')}
           </h3>
           <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
             Hệ thống nộp đơn và tra cứu hồ sơ chính thức được đồng bộ hoàn toàn qua cổng tuyển quân của CLB.
@@ -283,6 +302,7 @@ export const RecruitmentTab: React.FC = () => {
           </div>
         </div>
       </ScrollReveal>
+      <DetailInfoModal data={selectedDetail} onClose={() => setSelectedDetail(null)} />
     </div>
   );
 };

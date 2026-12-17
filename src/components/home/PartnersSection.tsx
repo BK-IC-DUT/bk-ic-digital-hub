@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { PartnerLogoCard } from './PartnerLogoCard';
 import { HOME_PARTNERS_DATA, type PartnerItem } from '../../data/homeData';
+import { vn } from '../../utils/vietnameseTypography';
 
 interface PartnersSectionProps {
   partners?: PartnerItem[];
@@ -25,10 +26,10 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({
     >
       {/* Clean Minimal Partners Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
-        <span className="text-sm sm:text-base font-mono font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
+        <span className="text-sm font-mono font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
           Hệ sinh thái kết nối
         </span>
-        <h2 className="text-4xl sm:text-6xl font-black tracking-[-0.03em] leading-[1.08] text-[#0F172A]">
+        <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-black tracking-[-0.03em] leading-[1.12] text-[#0F172A] text-balance">
           Mạng lưới Đồng hành
         </h2>
       </div>
@@ -71,8 +72,8 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({
             <span className="text-sm font-mono font-bold uppercase tracking-[0.14em] text-[#0284C7]">
               Dành cho Sinh viên Bách khoa
             </span>
-            <h3 className="text-3xl sm:text-5xl font-black tracking-tight text-[#0F172A] leading-[1.12]">
-              Bắt đầu hành trình sáng tạo cùng BK-IC.
+            <h3 className="text-2xl sm:text-3xl lg:text-[36px] font-black tracking-tight text-[#0F172A] leading-[1.15] text-balance">
+              {vn('Bắt đầu hành trình sáng tạo cùng BK-IC.')}
             </h3>
           </div>
 
@@ -102,8 +103,8 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({
             <span className="text-sm font-mono font-bold uppercase tracking-[0.14em] text-[#BAE6FD]">
               Dành cho Doanh nghiệp &amp; Chuyên gia
             </span>
-            <h3 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-[1.12]">
-              Đồng hành cùng thế hệ kỹ sư trẻ.
+            <h3 className="text-2xl sm:text-3xl lg:text-[36px] font-black tracking-tight text-white leading-[1.15] text-balance">
+              {vn('Đồng hành cùng thế hệ kỹ sư trẻ.')}
             </h3>
           </div>
 

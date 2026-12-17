@@ -5,7 +5,8 @@ import { PageHeroBanner } from '../components/layout/PageHeroBanner';
 import { PageContentCanvas } from '../components/layout/PageContentCanvas';
 import { ScrollReveal } from '../components/effects/ScrollReveal';
 import { DetailInfoModal, type DetailInfoData } from '../components/common/DetailInfoModal';
-import { Search, X } from 'lucide-react';
+import { vn } from '../utils/vietnameseTypography';
+import { X } from 'lucide-react';
 
 export const NewsPage: React.FC = () => {
   const { articles } = useApp();
@@ -136,7 +137,7 @@ export const NewsPage: React.FC = () => {
                     </div>
 
                     <h2 className="text-lg sm:text-xl font-extrabold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug line-clamp-2">
-                      {art.title}
+                      {vn(art.title)}
                     </h2>
                   </div>
 
@@ -146,6 +147,7 @@ export const NewsPage: React.FC = () => {
                     </span>
                     <span className="inline-flex items-center gap-1 font-bold text-[#0284C7] shrink-0">
                       <span>Chi tiết</span>
+                      <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
                     </span>
                   </div>
                 </button>

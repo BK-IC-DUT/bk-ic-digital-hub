@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
+import { vn } from '../../utils/vietnameseTypography';
 
 const NARRATIVE_DOMAINS = [
   {
@@ -93,12 +94,12 @@ export const HubOverviewSection: React.FC = () => {
       className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24"
     >
       {/* Generous Antigravity Section Header */}
-      <div className="max-w-3xl space-y-4 mb-14 sm:mb-18">
-        <span className="text-sm sm:text-base font-mono font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
+      <div className="max-w-3xl space-y-3.5 mb-14 sm:mb-16">
+        <span className="text-sm font-mono font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
           Lĩnh vực hoạt động
         </span>
-        <h2 className="text-4xl sm:text-6xl lg:text-[60px] font-black tracking-[-0.03em] leading-[1.08] text-[#0F172A]">
-          Bốn trụ cột kiến tạo hệ sinh thái đổi mới sáng tạo.
+        <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-black tracking-[-0.03em] leading-[1.12] text-[#0F172A] text-balance">
+          {vn('Bốn trụ cột kiến tạo hệ sinh thái đổi mới sáng tạo.')}
         </h2>
       </div>
 
@@ -147,7 +148,7 @@ export const HubOverviewSection: React.FC = () => {
                         isActive ? 'text-[#0F172A]' : 'text-slate-400 group-hover:text-[#0F172A]'
                       }`}
                     >
-                      {domain.title}
+                      {vn(domain.title)}
                     </h3>
                     {isActive && (
                       <motion.div

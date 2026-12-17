@@ -9,6 +9,7 @@ import { CompetitionSection } from '../components/home/CompetitionSection';
 import { FeaturedActivitiesSection } from '../components/home/FeaturedActivitiesSection';
 import { PartnersSection } from '../components/home/PartnersSection';
 import { HeroToNewsTransition } from '../components/effects/HeroToNewsTransition';
+import { vn } from '../utils/vietnameseTypography';
 
 const HERO_SCENES = [
   {
@@ -82,11 +83,11 @@ export const HomePage: React.FC = () => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="text-6xl sm:text-8xl lg:text-[96px] font-black tracking-[-0.04em] leading-[1.03] text-[#0F172A]"
+            className="text-[clamp(2.5rem,5.4vw,4.75rem)] font-black tracking-[-0.035em] leading-[1.06] text-[#0F172A] text-balance"
           >
-            Khơi nguồn ý tưởng.
+            <span className="block">{vn('Khơi nguồn ý tưởng.')}</span>
             <span className="block bg-gradient-to-r from-[#075985] via-[#0284C7] to-[#38BDF8] bg-clip-text text-transparent pb-1">
-              Kiến tạo tương lai.
+              {vn('Kiến tạo tương lai.')}
             </span>
           </motion.h1>
 
@@ -94,9 +95,11 @@ export const HomePage: React.FC = () => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="text-xl sm:text-2xl text-[#334155] font-normal leading-relaxed max-w-2xl mx-auto"
+            className="text-lg sm:text-xl text-[#334155] font-normal leading-relaxed max-w-2xl mx-auto text-pretty"
           >
-            Hệ sinh thái đổi mới sáng tạo và khởi nghiệp sinh viên Trường Đại học Bách khoa – Đại học Đà Nẵng.
+            Hệ sinh thái đổi mới sáng tạo và khởi nghiệp sinh viên{' '}
+            <span className="whitespace-nowrap">Trường ĐH Bách khoa</span> –{' '}
+            <span className="whitespace-nowrap">Đại học Đà Nẵng.</span>
           </motion.p>
 
           {/* Iconic Antigravity Pill CTAs */}

@@ -1,27 +1,23 @@
 // BK-IC About Page — Section 03: Minimalist Vision & Mission (Title-Only + Click-to-Open Modal)
 import React, { useState } from 'react';
-import { TrendingUp, Users, Rocket, Sparkles } from 'lucide-react';
 import { SectionHeading } from '../editorial/SectionHeading';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
+import { vn } from '../../utils/vietnameseTypography';
 
 const MISSION_PILLARS = [
   {
-    icon: Users,
     title: 'Kết nối (Connect)',
     desc: 'Xây dựng mạng lưới liên kết bền chặt giữa sinh viên, giảng viên, chuyên gia, cựu sinh viên và cộng đồng doanh nghiệp.'
   },
   {
-    icon: Rocket,
     title: 'Ươm tạo (Incubate)',
     desc: 'Bảo trợ, cố vấn và đồng hành phát triển các ý tưởng sáng tạo cùng các dự án khởi nghiệp công nghệ tiềm năng.'
   },
   {
-    icon: TrendingUp,
     title: 'Phát triển (Develop)',
     desc: 'Nâng cao năng lực nghiên cứu khoa học, tư duy đổi mới sáng tạo và kỹ năng khởi nghiệp thực chiến cho sinh viên.'
   },
   {
-    icon: Sparkles,
     title: 'Lan tỏa (Impact)',
     desc: 'Thúc đẩy các giải pháp công nghệ có tính ứng dụng cao, tạo ra giá trị thiết thực và bền vững cho cộng đồng.'
   }
@@ -62,7 +58,7 @@ export const AboutVisionMissionSection: React.FC = () => {
             </div>
 
             <h3 className="text-3xl sm:text-4xl font-black tracking-tight leading-snug">
-              Hệ sinh thái Đổi mới sáng tạo học đường
+              {vn('Hệ sinh thái Đổi mới sáng tạo học đường')}
             </h3>
           </div>
 
@@ -91,35 +87,35 @@ export const AboutVisionMissionSection: React.FC = () => {
                 SỨ MỆNH • 4 TRỤ CỘT
               </span>
               <h3 className="text-xl sm:text-2xl font-black text-[#0F172A]">
-                Kết nối nguồn lực – Đồng hành sáng tạo
+                {vn('Kết nối nguồn lực – Đồng hành sáng tạo')}
               </h3>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            {MISSION_PILLARS.map((p, idx) => {
-              const Icon = p.icon;
-              return (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() =>
-                    setSelectedDetail({
-                      eyebrow: `SỨ MỆNH 0${idx + 1} / 04`,
-                      title: p.title,
-                      description: p.desc
-                    })
-                  }
-                  className="group text-left rounded-xl border border-slate-200/80 bg-[#F0F8FF]/40 p-4 hover:bg-white hover:border-[#0284C7] transition-all flex items-center justify-between gap-3 cursor-pointer"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <h4 className="text-base font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors truncate">
-                      {p.title}
-                    </h4>
-                  </div>
-                </button>
-              );
-            })}
+            {MISSION_PILLARS.map((p, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() =>
+                  setSelectedDetail({
+                    eyebrow: `SỨ MỆNH 0${idx + 1} / 04`,
+                    title: p.title,
+                    description: p.desc
+                  })
+                }
+                className="group text-left rounded-xl border border-slate-200/80 bg-[#F0F8FF]/40 p-4 hover:bg-white hover:border-[#0284C7] transition-all flex items-center justify-between gap-3 cursor-pointer"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <h4 className="text-base font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors truncate">
+                    {p.title}
+                  </h4>
+                </div>
+                <span aria-hidden="true" className="text-slate-300 group-hover:text-[#0284C7] group-hover:translate-x-0.5 transition-all font-semibold shrink-0">
+                  →
+                </span>
+              </button>
+            ))}
           </div>
         </div>
       </div>

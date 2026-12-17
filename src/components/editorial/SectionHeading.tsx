@@ -1,5 +1,6 @@
 // Editorial Section Heading — Bright Sky-White Innovation Hub Typography (Large & Readable)
 import React from 'react';
+import { vn } from '../../utils/vietnameseTypography';
 
 interface SectionHeadingProps {
   eyebrow?: string;
@@ -42,18 +43,18 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       )}
 
       <h2
-        className={`font-black tracking-[-0.025em] leading-[1.12] ${
-          titleClassName || 'text-4xl sm:text-5xl lg:text-[52px]'
+        className={`font-black tracking-[-0.025em] leading-[1.14] text-balance ${
+          titleClassName || 'text-3xl sm:text-4xl lg:text-[44px]'
         } ${dark ? 'text-white' : 'text-[#0F172A]'}`}
       >
-        {title}
+        {typeof title === 'string' ? vn(title) : title}
       </h2>
 
       {subtitle && (
         <p
-          className={`text-lg sm:text-xl leading-relaxed font-normal ${
-            dark ? 'text-sky-100' : 'text-[#334155]'
-          }`}
+          className={`text-base sm:text-lg leading-relaxed font-normal text-pretty max-w-2xl ${
+            isCenter ? 'mx-auto' : ''
+          } ${dark ? 'text-sky-100' : 'text-[#334155]'}`}
         >
           {subtitle}
         </p>

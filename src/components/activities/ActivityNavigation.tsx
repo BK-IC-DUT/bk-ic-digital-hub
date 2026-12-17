@@ -114,7 +114,7 @@ export const ActivityNavigation: React.FC = () => {
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <div
           ref={navContainerRef}
-          className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar scroll-smooth py-2.5"
+          className="flex items-center lg:justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar scroll-smooth py-2.5"
         >
           {ACTIVITY_TABS.map((tab) => {
             const active = isTabActive(tab);
@@ -126,10 +126,10 @@ export const ActivityNavigation: React.FC = () => {
                 to={tab.to}
                 preventScrollReset={true}
                 onClick={scrollToContentStart}
-                className={`relative flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-sm font-bold transition-colors whitespace-nowrap shrink-0 ${
+                className={`relative flex items-center gap-2 px-4 py-2 rounded-full text-base font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   active
                     ? 'text-[#075985]'
-                    : 'text-[#334155] hover:text-[#0284C7] hover:bg-[#F0F8FF]/60'
+                    : 'text-[#475569] hover:text-[#0284C7] hover:bg-[#F0F8FF]'
                 }`}
               >
                 {/* Motion Sliding Pill Indicator */}
@@ -137,7 +137,7 @@ export const ActivityNavigation: React.FC = () => {
                   <motion.div
                     layoutId="activeActivityTab"
                     transition={{ type: 'spring', stiffness: 450, damping: 35 }}
-                    className="absolute inset-0 rounded-xl bg-[#F0F8FF] border border-[#BAE6FD] shadow-2xs -z-10"
+                    className="absolute inset-0 rounded-full bg-[#E0F2FE] border border-[#BAE6FD]/80 -z-10"
                   />
                 )}
 

@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { SectionHeading } from '../editorial/SectionHeading';
 import { ImageLightboxModal } from '../common/ImageLightboxModal';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
+import { vn } from '../../utils/vietnameseTypography';
 
 const FORMATION_MILESTONES = [
   {
@@ -56,10 +57,13 @@ export const AboutStorySection: React.FC = () => {
                     <span className="inline-block text-xs font-mono font-bold text-[#0284C7] bg-[#F0F8FF] px-2 py-0.5 rounded">
                       {item.date}
                     </span>
-                    <h3 className="text-lg font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug">
-                      {item.title}
+                    <h3 className="text-lg font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug text-balance">
+                      {vn(item.title)}
                     </h3>
                   </div>
+                  <span aria-hidden="true" className="text-slate-300 group-hover:text-[#0284C7] group-hover:translate-x-0.5 transition-all text-lg font-semibold shrink-0">
+                    →
+                  </span>
                 </button>
               </div>
             ))}
@@ -82,7 +86,7 @@ export const AboutStorySection: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-[#050C1F]/80 via-transparent to-transparent pointer-events-none" />
 
               <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#050C1F]/75 backdrop-blur-md text-white text-xs font-mono font-bold border border-white/15">
-                <span>BK-IC DUT • GEN 1</span>
+                <span>BK-IC DUT</span>
               </div>
 
               <div className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-900/70 backdrop-blur-md text-white text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity border border-white/15">
