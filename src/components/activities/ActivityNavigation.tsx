@@ -109,12 +109,12 @@ export const ActivityNavigation: React.FC = () => {
       ref={railRef}
       data-tab-rail
       style={{ top: 'calc(4rem + env(safe-area-inset-top, 0px))' }}
-      className="sticky top-16 z-30 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-2xs"
+      className="sticky top-16 z-30 w-full bg-white/95 backdrop-blur-md border-b border-[#BAE6FD]/80"
     >
-      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
           ref={navContainerRef}
-          className="flex items-center lg:justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar scroll-smooth py-2.5"
+          className="relative flex items-center lg:justify-center gap-1 overflow-x-auto no-scrollbar scroll-smooth py-2.5"
         >
           {ACTIVITY_TABS.map((tab) => {
             const active = isTabActive(tab);
@@ -137,11 +137,17 @@ export const ActivityNavigation: React.FC = () => {
                   <motion.div
                     layoutId="activeActivityTab"
                     transition={{ type: 'spring', stiffness: 450, damping: 35 }}
-                    className="absolute inset-0 rounded-full bg-[#E0F2FE] border border-[#BAE6FD]/80 -z-10"
+                    className="absolute inset-0 rounded-full bg-[#E0F2FE] -z-10"
                   />
                 )}
 
                 <span>{tab.label}</span>
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-1/2 -translate-x-1/2 -bottom-[10px] h-[3px] rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] transition-all duration-300 ${
+                    active ? 'w-8 opacity-100' : 'w-0 opacity-0'
+                  }`}
+                />
               </NavLink>
             );
           })}

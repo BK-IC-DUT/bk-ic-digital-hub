@@ -1,6 +1,7 @@
 // BK-IC News & Verified Press Hub (Minimalist Title-Only Archive + Click-to-Open Detail Modal)
 import React, { useState, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
+import { usePublishedNews, parseNewsDate } from '../hooks/usePublishedNews';
 import { PageHeroBanner } from '../components/layout/PageHeroBanner';
 import { PageContentCanvas } from '../components/layout/PageContentCanvas';
 import { ScrollReveal } from '../components/effects/ScrollReveal';
@@ -9,7 +10,27 @@ import { vn } from '../utils/vietnameseTypography';
 import { X } from 'lucide-react';
 
 export const NewsPage: React.FC = () => {
-  const { articles } = useApp();
+  const { articles: pressArticles } = useApp();
+  const news = usePublishedNews();
+
+  // Club news (CMS / fanpage) and press articles share one list, newest first
+  const articles = useMemo(() => {
+    const fromNews = news.map((n) => ({
+      id: n.id,
+      title: n.title,
+      summary: n.description,
+      contentType: n.category as string,
+      publishedAt: n.publishedAt,
+      sourceName: n.source || 'BK-IC',
+      sourceUrl: n.detailUrl || n.sourceUrl || '',
+      keyDetails: undefined as string[] | undefined,
+      image: n.image as string | undefined
+    }));
+    const fromPress = pressArticles.map((a) => ({ ...a, image: undefined as string | undefined }));
+    return [...fromNews, ...fromPress].sort(
+      (a, b) => parseNewsDate(b.publishedAt) - parseNewsDate(a.publishedAt)
+    );
+  }, [news, pressArticles]);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedType, setSelectedType] = useState<string>('all');
   const [selectedDetail, setSelectedDetail] = useState<DetailInfoData | null>(null);
@@ -112,6 +133,7 @@ export const NewsPage: React.FC = () => {
                       eyebrow: art.contentType,
                       badge: art.publishedAt,
                       title: art.title,
+                      image: art.image,
                       description: art.summary,
                       points: art.keyDetails,
                       meta: [

@@ -13,7 +13,7 @@
     "cleanup": "tsx scripts/safeCleanup.ts",
     "cleanup:execute": "tsx scripts/safeCleanup.ts --execute",
     "lint": "tsc --noEmit",
-    "test": "tsx tests/homepageAndClubUpdate.test.ts && tsx tests/emailAuthDeepDebug.test.ts && tsx tests/meetingQRAttendance.test.ts && tsx tests/securityAudit.test.ts && tsx tests/feedbackAndAttendance.test.ts && tsx tests/picMeetingPermissions.test.ts && tsx tests/productionReadiness.test.ts"
+    "test": "tsx tests/homepageAndClubUpdate.test.ts && tsx tests/emailAuthDeepDebug.test.ts && tsx tests/meetingQRAttendance.test.ts && tsx tests/securityAudit.test.ts && tsx tests/feedbackAndAttendance.test.ts && tsx tests/picMeetingPermissions.test.ts && tsx tests/productionReadiness.test.ts && tsx tests/facebookNewsSync.test.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

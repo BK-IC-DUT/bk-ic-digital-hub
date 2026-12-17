@@ -6,9 +6,9 @@ import { ScrollReveal } from '../../../components/effects/ScrollReveal';
 import { PartnershipRequestModal } from '../../../components/activities/PartnershipRequestModal';
 import { DetailInfoModal, type DetailInfoData } from '../../../components/common/DetailInfoModal';
 import { vn } from '../../../utils/vietnameseTypography';
-import { 
-  BK_SHARK_SEASONS, 
-  SHARK_STAGES_TIMELINE, 
+import {
+  BK_SHARK_SEASONS,
+  SHARK_STAGES_TIMELINE,
   SHARK_MENTORS
 } from '../../../data/activitiesData';
 
@@ -18,39 +18,49 @@ export const BKSharkTab: React.FC = () => {
 
   return (
     <div className="space-y-12 sm:space-y-16">
-      {/* SECTION 1: BK SHARK HERO STAGE (BRIGHT SKY-WHITE INSTITUTIONAL THEME) */}
+      {/* SECTION 1: BK SHARK HERO STAGE WITH OFFICIAL FINALS 2026 PHOTO BACKDROP */}
       <ScrollReveal direction="up" distance={20} duration={0.65}>
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#F0F8FF] via-white to-[#E0F2FE]/70 text-[#0F172A] p-7 sm:p-10 lg:p-14 border border-[#BAE6FD] shadow-sm">
-          <div className="relative z-10 max-w-3xl space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white border border-[#BAE6FD] text-xs font-mono font-bold tracking-[0.12em] text-[#075985] uppercase">
-              <span>SÂN KHẤU PITCHING • BK-IC DUT</span>
-            </div>
+        <div className="relative overflow-hidden rounded-3xl border border-[#BAE6FD]/80 shadow-xl shadow-sky-950/15 min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] flex items-center">
+          {/* Full-Bleed Finals Backdrop Photo — framed at 50% 62% to showcase stage LED & finalists */}
+          <img
+            src="/images/bkic/bkshark_finals_2026.jpg"
+            alt="Vòng Chung kết Cuộc thi Khởi nghiệp Sinh viên BK SHARK 2026"
+            loading="eager"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover object-[50%_62%] scale-[1.02] select-none pointer-events-none"
+          />
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.03em] leading-[1.12] text-[#0F172A] text-balance">
-              <span className="whitespace-nowrap">Ý tưởng lớn.</span>{' '}
-              <span className="text-[#0284C7] whitespace-nowrap">Sân khấu lớn.</span>{' '}
-              <span className="whitespace-nowrap">Cơ hội lớn.</span>
-            </h2>
+          {/* Directional BK-IC Deep-Blue Scrim: high contrast on left copy, vibrant open stage on right */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#05233B]/92 via-[#07426B]/72 to-[#075985]/35 lg:bg-gradient-to-r lg:from-[#05233B]/94 lg:via-[#07426B]/74 lg:to-[#075985]/22 pointer-events-none"
+          />
 
-            <p className="text-base sm:text-lg text-[#334155] leading-relaxed font-normal max-w-2xl text-pretty">
-              Sự kiện biểu trưng của <span className="whitespace-nowrap">BK-IC</span> — nơi dự án sinh viên đối thoại, phản biện và thuyết phục hội đồng chuyên gia để đón nhận gói bảo trợ ươm tạo.
-            </p>
+          <div className="relative z-10 w-full p-7 sm:p-10 lg:p-14">
+            <div className="max-w-2xl space-y-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/15 backdrop-blur-md border border-white/25 text-xs font-mono font-bold tracking-[0.12em] text-[#E0F2FE] uppercase">
+                <span>SÂN KHẤU PITCHING • BK-IC DUT</span>
+              </div>
 
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <Link
-                to="/activities/bk-shark/2026"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#075985] hover:bg-[#0284C7] text-white font-bold text-sm sm:text-base transition"
-              >
-                <span>Khám phá Mùa giải 2026</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-              <button
-                type="button"
-                onClick={() => setIsInvestorModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl bg-white border border-slate-200 hover:border-[#0284C7] text-[#0F172A] hover:text-[#0284C7] font-semibold text-sm sm:text-base transition cursor-pointer"
-              >
-                <span>Đăng ký Hội đồng Mentor</span>
-              </button>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.03em] leading-[1.12] text-white text-balance drop-shadow-xs">
+                <span className="whitespace-nowrap">Ý tưởng lớn.</span>{' '}
+                <span className="text-[#7DD3FC] whitespace-nowrap">Sân khấu lớn.</span>{' '}
+                <span className="whitespace-nowrap">Cơ hội lớn.</span>
+              </h2>
+
+              <p className="text-base sm:text-lg text-sky-50/95 leading-relaxed font-normal max-w-xl text-pretty">
+                Sự kiện biểu trưng của <span className="whitespace-nowrap">BK-IC</span> — nơi dự án sinh viên đối thoại, phản biện và thuyết phục hội đồng chuyên gia để đón nhận gói bảo trợ ươm tạo.
+              </p>
+
+              <div className="pt-2 flex flex-wrap items-center gap-3">
+                <Link
+                  to="/activities/bk-shark/2026"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-[#E0F2FE] text-[#075985] font-bold text-sm sm:text-base shadow-md shadow-sky-950/20 transition"
+                >
+                  <span>Khám phá Mùa giải 2026</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
             </div>
           </div>
         </div>

@@ -26,6 +26,7 @@ import { authenticateUser } from './server/middleware/auth.ts';
 import { syncSessionsLifecycle } from './server/timeUtils.ts';
 import { processFeedbackLifecycle } from './server/services/feedbackLifecycle.ts';
 import { pruneAndArchiveOldSessions } from './server/services/sessionArchiveService.ts';
+import { syncFacebookNews, NEWS_IMAGE_DIR, NEWS_IMAGE_ROUTE } from './server/services/facebookNewsSync.ts';
 import { sanitizeSmtpHost, sanitizeSmtpUser, sanitizeSmtpPass } from './server/services/emailService.ts';
 
 dotenv.config();
@@ -150,6 +151,8 @@ async function startServer() {
   const avtMaxAge = process.env.NODE_ENV === 'production' ? '7d' : 0;
   app.use('/imageAVT', express.static(path.resolve(__dirname, 'public/imageAVT'), { maxAge: avtMaxAge, etag: true, lastModified: true }));
   app.use('/images', express.static(path.resolve(__dirname, 'public/images'), { maxAge: '7d', etag: true, lastModified: true }));
+  // Images of news auto-synced from the fanpage live in the persistent data volume
+  app.use(NEWS_IMAGE_ROUTE, express.static(NEWS_IMAGE_DIR, { maxAge: '7d', etag: true, lastModified: true }));
   app.use('/icons', express.static(path.resolve(__dirname, 'public/icons'), { maxAge: '30d', etag: true, lastModified: true }));
 
   // Guard: Any unmatched /api/* route returns clean JSON 404 instead of SPA HTML
@@ -243,10 +246,36 @@ async function startServer() {
     }
   }, 20000);
 
+  // Facebook fanpage → homepage news auto-sync (on boot, then every FACEBOOK_SYNC_INTERVAL_MIN minutes).
+  // Disable with FACEBOOK_SYNC_ENABLED=false.
+  let facebookSyncInterval: NodeJS.Timeout | null = null;
+  if (process.env.FACEBOOK_SYNC_ENABLED !== 'false') {
+    const intervalMin = Math.max(5, parseInt(process.env.FACEBOOK_SYNC_INTERVAL_MIN || '30', 10) || 30);
+    let isSyncingFacebook = false;
+    const runFacebookSync = async () => {
+      if (isSyncingFacebook) return;
+      isSyncingFacebook = true;
+      try {
+        const { added } = await syncFacebookNews(db.get());
+        if (added > 0) {
+          db.save();
+          console.log(`[FacebookNewsSync] Imported ${added} new fanpage post(s).`);
+        }
+      } catch (err: any) {
+        console.warn('[FacebookNewsSync] Sync failed:', err?.message || err);
+      } finally {
+        isSyncingFacebook = false;
+      }
+    };
+    runFacebookSync();
+    facebookSyncInterval = setInterval(runFacebookSync, intervalMin * 60 * 1000);
+  }
+
   // Graceful shutdown
   const shutdown = (signal: string) => {
     console.log(`[BK-IC Server] Received ${signal}. Saving database and shutting down gracefully...`);
     clearInterval(lifecycleInterval);
+    if (facebookSyncInterval) clearInterval(facebookSyncInterval);
     db.save();
     db.createBackup();
     server.close(() => {

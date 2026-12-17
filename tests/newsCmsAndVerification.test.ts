@@ -9,8 +9,8 @@ async function runNewsVerificationTests() {
   console.log('====================================================\n');
 
   // 1. Check exact count of crawl news items
-  assert.strictEqual(HOME_NEWS_DATA.length, 5, 'Must contain exactly 5 crawl news items');
-  console.log('[PASS] Scenario 1: Exactly 5 items present in HOME_NEWS_DATA');
+  assert.strictEqual(HOME_NEWS_DATA.length, 10, 'Must contain exactly 10 crawl news items');
+  console.log('[PASS] Scenario 1: Exactly 10 items present in HOME_NEWS_DATA');
 
   // 2. Requirement 1: Status must default to draft (Chưa tự động xuất bản)
   for (const item of HOME_NEWS_DATA) {
@@ -50,7 +50,7 @@ async function runNewsVerificationTests() {
   console.log('[PASS] Scenario 5: News 05 (First Meeting) is marked as low priority (Chưa ưu tiên xuất bản)');
 
   // 6. Backend INITIAL_NEWS schema sync
-  assert.strictEqual(INITIAL_NEWS.length, 5, 'INITIAL_NEWS in server/db must have 5 items');
+  assert.strictEqual(INITIAL_NEWS.length, 10, 'INITIAL_NEWS in server/db must have 10 items');
   for (const item of INITIAL_NEWS) {
     assert.strictEqual(item.status, 'draft', 'Database default news must be draft');
   }

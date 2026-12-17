@@ -4,35 +4,21 @@ import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { GlowingLightTrails } from '../effects/GlowingLightTrails';
-import { HOME_NEWS_DATA, type NewsItem } from '../../data/homeData';
+import { type NewsItem } from '../../data/homeData';
 import { DetailInfoModal, type DetailInfoData } from '../common/DetailInfoModal';
 import { vn } from '../../utils/vietnameseTypography';
+import { usePublishedNews } from '../../hooks/usePublishedNews';
 
 interface NewsSectionProps {
   items?: NewsItem[];
 }
 
-function parseDateToTimestamp(dateStr: string): number {
-  const parts = dateStr.split('/');
-  if (parts.length === 3) {
-    const day = parseInt(parts[0], 10);
-    const month = parseInt(parts[1], 10) - 1;
-    const year = parseInt(parts[2], 10);
-    const d = new Date(year, month, day);
-    if (!isNaN(d.getTime())) return d.getTime();
-  }
-  return 0;
-}
-
-export const NewsSection: React.FC<NewsSectionProps> = ({ items = HOME_NEWS_DATA }) => {
+export const NewsSection: React.FC<NewsSectionProps> = ({ items: itemsProp }) => {
+  const items = usePublishedNews(itemsProp);
   const [imageErrorMap, setImageErrorMap] = useState<Record<string, boolean>>({});
   const [selectedNews, setSelectedNews] = useState<NewsItem | null>(null);
 
-  const sortedItems = useMemo(() => {
-    return [...items]
-      .sort((a, b) => parseDateToTimestamp(b.publishedAt) - parseDateToTimestamp(a.publishedAt))
-      .slice(0, 5);
-  }, [items]);
+  const sortedItems = useMemo(() => items.slice(0, 5), [items]);
 
   const handleImageError = (id: string) => {
     setImageErrorMap((prev) => ({ ...prev, [id]: true }));

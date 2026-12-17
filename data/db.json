@@ -1244,7 +1244,7 @@
       ],
       "mustChangePassword": false,
       "isRecoverySession": false,
-      "lastLoginAt": "2026-11-23T17:29:33.462Z",
+      "lastLoginAt": "2026-12-17T10:58:37.327Z",
       "resetTokenHash": "7f745d51bc826458289b3acd808a9fa58948843c9f4c9f5672bc8c30e6396837",
       "resetTokenExpiresAt": "2026-10-25T04:41:39.728Z"
     }
@@ -2793,6 +2793,18 @@
   ],
   "exportLogs": [],
   "auditLogs": [
+    {
+      "id": "audit-1797505117328",
+      "timestamp": "2026-12-17T10:58:37.328Z",
+      "actorId": "usr-admin",
+      "actorName": "Quản trị viên Hệ thống (Admin)",
+      "actorRole": "admin",
+      "actorUnit": "BN",
+      "action": "Đăng nhập hệ thống",
+      "targetType": "User",
+      "targetId": "usr-admin",
+      "details": "Đăng nhập thành công với email admin.bkic@dut.udn.vn (Vai trò: admin)"
+    },
     {
       "id": "audit-1797441760256",
       "timestamp": "2026-12-16T17:22:40.256Z",
@@ -12511,6 +12523,91 @@
   "penaltyTickets": [],
   "news": [
     {
+      "id": "news-fb-1797428816",
+      "title": "WORKSHOP: ĐỔI MỚI SÁNG TẠO CÓ HỆ THỐNG VỚI TRIZ APP TÍCH HỢP AI",
+      "description": "8h30–11h30, Thứ Bảy, 26/12/2026 Trường Đại học Bách khoa – Đại học Đà Nẵng, 54 Nguyễn Lương Bằng, Hòa Khánh, Đà Nẵng Miễn phí – số lượng chỗ có hạn Tại workshop, bạn sẽ: Xác định đúng vấn đề theo tư duy thiết kế, từ góc nhìn người dùng Phân tích hệ thống để tìm ra mâu thuẫn bản chất Tìm giải pháp theo các nguyên tắc TRIZ Thực hành trên TRIZ App có trợ lý AI, mang về phương án giải pháp và tài khoản để tiếp tục sử dụng Diễn giả: - TS. Doãn Minh Đăng – nhà nghiên cứu, đào tạo TRIZ; sáng lập TRIZ Studies và ThinkOS - TS. Nguyễn Quang Như Quỳnh – Giám đốc Chương trình Tiên tiến Việt Mỹ (Kỹ thuật…",
+      "category": "Workshop",
+      "publishedAt": "16/12/2026",
+      "image": "/news-images/fb-1797428816.jpg",
+      "detailUrl": "https://www.facebook.com/dut.bkic",
+      "source": "Facebook Fanpage BK-IC",
+      "sourceUrl": "https://www.facebook.com/dut.bkic",
+      "readTime": "1 phút đọc",
+      "status": "published",
+      "priority": "normal",
+      "verificationNotes": "Tự động đồng bộ từ Fanpage (bài chia sẻ lại từ Viện Khoa học & Công nghệ Bách Khoa Đà Nẵng).",
+      "autoSynced": true,
+      "createdAt": "2026-12-17T11:06:41.273Z"
+    },
+    {
+      "id": "news-fb-1797069017",
+      "title": "HỘI THẢO “XÂY DỰNG CƠ SỞ DỮ LIỆU THÚC ĐẨY TĂNG TRƯỞNG DOANH SỐ DOANH NGHIỆP”: DỮ LIỆU TỐT, DOANH NGHIỆP ĐI XA",
+      "description": "Khi nhu cầu đổi mới ngày càng lớn, câu hỏi của nhiều doanh nghiệp không còn là \"có nên đổi mới hay không\" mà là \"bắt đầu từ đâu, tìm giải pháp ở đâu và dựa vào đâu để tăng trưởng\". Câu trả lời nằm ở dữ liệu: một nguồn dữ liệu được xây dựng bài bản sẽ giúp doanh nghiệp hiểu rõ nhu cầu của mình, tìm đúng giải pháp và ra quyết định kinh doanh hiệu quả hơn. Hội thảo lần này quy tụ 3 diễn giả đến từ doanh nghiệp, trung tâm đổi mới sáng tạo và viện nghiên cứu, mang đến góc nhìn toàn diện từ cách xây dựng cơ sở dữ liệu đến cách biến dữ liệu thành cơ hội tăng trưởng: Ông Dương Ngọc Ảnh - CEO &…",
+      "category": "Sự kiện",
+      "publishedAt": "12/12/2026",
+      "image": "/news-images/fb-1797069017.jpg",
+      "detailUrl": "https://www.facebook.com/dut.bkic",
+      "source": "Facebook Fanpage BK-IC",
+      "sourceUrl": "https://www.facebook.com/dut.bkic",
+      "readTime": "2 phút đọc",
+      "status": "published",
+      "priority": "normal",
+      "verificationNotes": "Tự động đồng bộ từ Fanpage.",
+      "autoSynced": true,
+      "createdAt": "2026-12-17T11:06:41.241Z"
+    },
+    {
+      "id": "news-fb-1796389606",
+      "title": "CHÍNH THỨC MỞ CỔNG NỘP HỒ SƠ XÉT CHỌN DANH HIỆU “SINH VIÊN 5 TỐT”, “TẬP THỂ SINH VIÊN 5 TỐT” CẤP THÀNH PHỐ VÀ \"GIẢI THƯỞNG 9/1” NĂM HỌC 2025 - 2026",
+      "description": "Từ ngày 04/12/2026 đến hết ngày 10/12/2026, Hội Sinh viên Việt Nam thành phố Đà Nẵng mở cổng nộp hồ sơ xét chọn danh hiệu “Sinh viên 5 tốt”, \"Tập thể Sinh viên 5 tốt\" cấp thành phố và \"Giải thưởng 9/1\" năm học 2025 - 2026. Danh hiệu “Sinh viên 5 tốt” cấp thành phố là một danh hiệu cao quý dành cho sinh viên đang học tập tại thành phố Đà Nẵng đạt đủ 05 tiêu chí: Đạo đức tốt Học tập tốt Thể lực tốt Tình nguyện tốt Hội nhập tốt. \"Giải thưởng 9/1” là phần thưởng cao quý của Ban Chấp hành Hội Sinh viên Việt Nam thành phố Đà Nẵng nhằm tuyên dương, khen thưởng sinh viên là cán bộ Hội Sinh viên, Đoàn…",
+      "category": "Thông báo",
+      "publishedAt": "04/12/2026",
+      "image": "/news-images/fb-1796389606.jpg",
+      "detailUrl": "https://www.facebook.com/dut.bkic",
+      "source": "Facebook Fanpage BK-IC",
+      "sourceUrl": "https://www.facebook.com/dut.bkic",
+      "readTime": "1 phút đọc",
+      "status": "published",
+      "priority": "normal",
+      "verificationNotes": "Tự động đồng bộ từ Fanpage (bài chia sẻ lại từ Hội Sinh viên Đại học Bách khoa - ĐHĐN).",
+      "autoSynced": true,
+      "createdAt": "2026-12-17T11:06:41.201Z"
+    },
+    {
+      "id": "news-fb-1796033454",
+      "title": "CHÚC MỪNG THÀNH VIÊN BK-IC ĐOÀN HOÀNG THIÊN PHÚ XUẤT SẮC ĐẠT GIẢI BA CUỘC THI SÁNG TẠO TRẺ QUỐC GIA TRONG LĨNH VỰC TRÍ TUỆ NHÂN TẠO NĂM 2026",
+      "description": "Câu lạc bộ Khởi nghiệp và Đổi mới Sáng tạo (BK-IC) xin gửi lời chúc mừng nồng nhiệt nhất đến bạn Đoàn Hoàng Thiên Phú – sinh viên lớp 23T_DT3, thành viên CLB BK-IC đã cùng đội tuyển IT_YOUTH xuất sắc giành Giải Ba (Bảng C) tại Vòng Chung kết Cuộc thi Sáng tạo trẻ Quốc gia trong lĩnh vực Trí tuệ nhân tạo năm 2026 do Trung ương Đoàn TNCS Hồ Chí Minh tổ chức tại Hà Nội từ ngày 27–29/11/2026! Không chỉ ghi dấu ấn mạnh mẽ ở sân chơi trí tuệ cấp Quốc gia, trong suốt năm học qua, Thiên Phú còn sở hữu bảng thành tích \"cực khủng\" khi liên tiếp chinh phục hàng loạt cuộc thi công nghệ, AI và khởi nghiệp…",
+      "category": "Thành tựu",
+      "publishedAt": "30/11/2026",
+      "image": "/news-images/fb-1796033454.jpg",
+      "detailUrl": "https://www.facebook.com/dut.bkic",
+      "source": "Facebook Fanpage BK-IC",
+      "sourceUrl": "https://www.facebook.com/dut.bkic",
+      "readTime": "2 phút đọc",
+      "status": "published",
+      "priority": "normal",
+      "verificationNotes": "Tự động đồng bộ từ Fanpage.",
+      "autoSynced": true,
+      "createdAt": "2026-12-17T11:06:40.878Z"
+    },
+    {
+      "id": "news-fb-1795397403",
+      "title": "DẤU ẤN RỰC RỠ CỦA PHÓ CHỦ NHIỆM NGUYỄN THIỆN QUỐC CÙNG DỰ ÁN RESPIRAI",
+      "description": "Câu lạc bộ Khởi nghiệp và Đổi mới sáng tạo BK-IC xin gửi lời chúc mừng nồng nhiệt đến anh Nguyễn Thiện Quốc – Phó Chủ nhiệm CLB nhiệm kỳ 2025 – 2026, cùng các thành viên nhóm nghiên cứu (Võ Hoàng, Ngô Quang Thắng) dưới sự hướng dẫn của ThS. Nguyễn Quang Tân và TS. Nguyễn Hồ Sĩ Hùng, vì chuỗi thành tích nghiên cứu khoa học và đổi mới sáng tạo đầy tự hào với dự án RespirAI – Ống nghe thông minh tích hợp AI. Ứng dụng AI, IoT và điện toán đám mây để hỗ trợ phát hiện sớm các dấu hiệu bất thường ở phổi, dự án đã đạt độ chính xác vượt trội (92,23%) và khẳng định chất lượng qua 02 công bố khoa học…",
+      "category": "Thành tựu",
+      "publishedAt": "23/11/2026",
+      "image": "/news-images/fb-1795397403.jpg",
+      "detailUrl": "https://www.facebook.com/dut.bkic",
+      "source": "Facebook Fanpage BK-IC",
+      "sourceUrl": "https://www.facebook.com/dut.bkic",
+      "readTime": "2 phút đọc",
+      "status": "published",
+      "priority": "normal",
+      "verificationNotes": "Tự động đồng bộ từ Fanpage.",
+      "autoSynced": true,
+      "createdAt": "2026-12-17T11:06:40.581Z"
+    },
+    {
       "id": "news-01",
       "title": "Chúc mừng thành viên BK-IC xuất sắc nhận học bổng Nitori",
       "description": "BK-IC chúc mừng Nguyễn Hoàng Long – thành viên CLB nhận Học bổng Quốc tế Nitori. Đây là sự ghi nhận cho những nỗ lực học tập, thành tích và tinh thần cống hiến của thành viên.",
@@ -12596,5 +12693,16 @@
       "updatedAt": "2026-11-18T07:36:07.355Z"
     }
   ],
-  "partnershipRequests": []
+  "partnershipRequests": [],
+  "facebookSyncState": {
+    "seenPostIds": [
+      1797428816,
+      1797069017,
+      1796389606,
+      1796033454,
+      1795397403
+    ],
+    "lastRunAt": "2026-12-17T11:06:39.027Z",
+    "lastError": null
+  }
 }

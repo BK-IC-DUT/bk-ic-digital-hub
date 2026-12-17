@@ -117,7 +117,7 @@ export const AboutPage: React.FC = () => {
                   {item.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute left-1/2 -translate-x-1/2 -bottom-[7px] h-[3px] rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] transition-all duration-300 ${
+                    className={`absolute left-1/2 -translate-x-1/2 -bottom-[10px] h-[3px] rounded-full bg-gradient-to-r from-[#0284C7] to-[#38BDF8] transition-all duration-300 ${
                       isActive ? 'w-8 opacity-100' : 'w-0 opacity-0'
                     }`}
                   />
