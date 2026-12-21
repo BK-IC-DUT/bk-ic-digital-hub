@@ -23,7 +23,10 @@ export function getUnitFullName(unitId?: string | null): string {
 }
 
 export function formatMemberPosition(position?: string | null, unitId?: string | null, role?: string | null): string {
-  if (role === 'admin' || role === 'sysadmin') {
+  if (role === 'sysadmin') {
+    return `Quản trị Hệ thống • ${getUnitShortName(unitId)}`;
+  }
+  if (role === 'admin') {
     return 'BCN (Admin)';
   }
   const uShort = getUnitShortName(unitId);

@@ -384,7 +384,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         }
       }
 
-      const isAdminOrBN = activeUser?.role === 'admin' || activeUser?.unit === 'BN';
+      const isAdminOrBN = activeUser?.role === 'admin' || activeUser?.role === 'sysadmin' || activeUser?.unit === 'BN';
 
       await Promise.allSettled([
         reloadMembers(),

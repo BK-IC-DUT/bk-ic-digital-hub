@@ -65,26 +65,26 @@ export const INITIAL_COMMITTEES: Committee[] = [
 
 export const INITIAL_USERS: User[] = [
   {
-    id: 'usr-admin',
-    memberId: 'BKIC-BN-ADMIN01',
-    email: 'admin.bkic@dut.udn.vn',
-    fullName: 'Quản trị viên Hệ thống (Admin)',
-    studentId: 'ADMIN-DUT-2026',
-    faculty: 'Trường Đại học Bách khoa - ĐHĐN',
-    classId: 'Ban Cố vấn & Quản trị',
-    academicYear: 'Quản trị viên',
-    role: 'admin',
-    unit: 'BN',
-    committee: 'BN',
-    position: 'Admin Kỹ thuật & Quản trị Hệ thống',
-    joinDate: '2026-04-04',
+    id: 'usr-1792903694464',
+    memberId: 'BKIC-BTV-102250342',
+    email: 'hoanglong280907@gmail.com',
+    fullName: 'Nguyễn Hoàng Long',
+    studentId: '102250342',
+    faculty: 'Khoa Điện tử và Trí tuệ nhân tạo',
+    classId: '25T_KHDL',
+    academicYear: '25',
+    role: 'sysadmin',
+    unit: 'BTV',
+    committee: 'BTV',
+    position: 'Thành viên Ban Thành viên',
+    joinDate: '2026-10-25',
     status: 'active',
-    statusEffectiveDate: '2026-04-04',
+    statusEffectiveDate: '2026-10-26',
     accountStatus: 'active',
     emailVerified: true,
-    createdAt: '2026-04-04T00:00:00.000Z',
-    lastLoginAt: '2026-04-04T08:00:00.000Z',
-    phone: ''
+    createdAt: '2026-10-25T04:48:14.463Z',
+    lastLoginAt: '2026-11-18T15:53:27.453Z',
+    phone: '0945667379'
   }
 ];
 
@@ -123,10 +123,10 @@ export const INITIAL_AUDIT_LOGS: AuditLog[] = [
   {
     id: 'audit-init-01',
     timestamp: '2026-04-04T08:00:00.000Z',
-    actorId: 'usr-admin',
-    actorName: 'Quản trị viên Hệ thống (Admin)',
-    actorRole: 'admin',
-    actorUnit: 'BN',
+    actorId: 'usr-1792903694464',
+    actorName: 'Nguyễn Hoàng Long',
+    actorRole: 'sysadmin',
+    actorUnit: 'BTV',
     action: 'Khởi tạo hệ thống quản trị',
     targetType: 'System',
     targetId: 'BKIC-Hub-v2',

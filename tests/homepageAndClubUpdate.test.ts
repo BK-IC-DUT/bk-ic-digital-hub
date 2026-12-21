@@ -124,7 +124,7 @@ assert(
 );
 
 // ----------------------------------------------------
-// TEST 4: Database Integrity & 31 Authentic Users
+// TEST 4: Database Integrity & 30 Authentic Users (SysAdmin integrated into Nguyễn Hoàng Long)
 // ----------------------------------------------------
 console.log('\n--- Testing Database Integrity ---');
 const dbPath = path.join(rootDir, 'data', 'db.json');
@@ -132,7 +132,10 @@ const dbRaw = fs.readFileSync(dbPath, 'utf8');
 const db = JSON.parse(dbRaw);
 
 assert(Array.isArray(db.users), 'db.json contains users array');
-assert(db.users.length === 31, `Exact count of 31 authentic club member accounts preserved (found ${db.users.length})`);
+assert(db.users.length === 30, `Exact count of 30 authentic club member accounts preserved (found ${db.users.length})`);
+assert(!db.users.some((u: any) => u.id === 'usr-admin' || u.email === 'admin.bkic@dut.udn.vn'), 'Standalone usr-admin account has been removed');
+const sysAdmin = db.users.find((u: any) => u.id === 'usr-1792903694464');
+assert(Boolean(sysAdmin && sysAdmin.role === 'sysadmin' && sysAdmin.unit === 'BTV'), 'Nguyễn Hoàng Long holds sysadmin role while keeping BTV membership');
 
 // Verify all users belong to one of the 3 official units
 const validUnitKeys = new Set(['BN', 'BDH', 'BTV']);

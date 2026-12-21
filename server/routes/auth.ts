@@ -130,15 +130,8 @@ authRouter.post('/login', (req, res) => {
 
   const trimmedEmail = email.trim().toLowerCase();
   const store = db.get();
-
-  // Support role aliases for testing/convenience
-  const ALIASES: Record<string, string> = {
-    'admin@dut.udn.vn': 'admin.bkic@dut.udn.vn',
-    'admin': 'admin.bkic@dut.udn.vn'
-  };
-  const lookupEmail = ALIASES[trimmedEmail] || trimmedEmail;
   const existing = store.users.find(
-    u => u.email.toLowerCase() === lookupEmail || u.email.toLowerCase() === trimmedEmail
+    u => u.email.toLowerCase() === trimmedEmail
   );
 
   if (!existing) {
@@ -263,18 +256,14 @@ authRouter.post('/login', (req, res) => {
     isPasswordValid = verifyPassword(password, existing.passwordHash, existing.passwordSalt);
   }
 
-  // 3. Backwards-compatibility migration for legacy plain passwords / default admin
-  if (!isPasswordValid) {
-    if (existing.id === 'usr-admin' && password === '123456') {
+  // 3. Backwards-compatibility migration for legacy plain passwords
+  if (!isPasswordValid && existing.password) {
+    if (password === existing.password || (password === '123456' && existing.password === '123456')) {
       isPasswordValid = true;
-    } else if (existing.password) {
-      if (password === existing.password || (password === '123456' && existing.password === '123456')) {
-        isPasswordValid = true;
-        const { hash, salt } = hashPassword(password);
-        existing.passwordHash = hash;
-        existing.passwordSalt = salt;
-        delete existing.password;
-      }
+      const { hash, salt } = hashPassword(password);
+      existing.passwordHash = hash;
+      existing.passwordSalt = salt;
+      delete existing.password;
     }
   }
 
@@ -745,13 +734,8 @@ authRouter.post('/request-temp-password', async (req, res) => {
   }
 
   const store = db.get();
-  const ALIASES: Record<string, string> = {
-    'admin@dut.udn.vn': 'admin.bkic@dut.udn.vn',
-    'admin': 'admin.bkic@dut.udn.vn'
-  };
-  const lookupEmail = ALIASES[trimmedEmail] || trimmedEmail;
   const user = store.users.find(
-    u => u.email.toLowerCase() === lookupEmail || u.email.toLowerCase() === trimmedEmail
+    u => u.email.toLowerCase() === trimmedEmail
   );
 
   // Generic message: do NOT reveal if email exists or not (P0.4 & Requirement 2)
@@ -897,12 +881,7 @@ authRouter.post('/forgot-password', async (req, res) => {
   }
 
   const store = db.get();
-  const ALIASES: Record<string, string> = {
-    'admin@dut.udn.vn': 'admin.bkic@dut.udn.vn',
-    'admin': 'admin.bkic@dut.udn.vn'
-  };
-  const lookupEmail = ALIASES[trimmedEmail] || trimmedEmail;
-  const user = store.users.find(u => u.email.toLowerCase() === lookupEmail || u.email.toLowerCase() === trimmedEmail);
+  const user = store.users.find(u => u.email.toLowerCase() === trimmedEmail);
 
   // Generic message: do NOT reveal if email exists or not
   const genericSuccessMessage =
@@ -1290,7 +1269,7 @@ authRouter.post('/switch-account', requireAuth, requireAdmin, (req, res) => {
     timestamp: new Date().toISOString(),
     actorId: req.user!.id,
     actorName: req.user!.fullName,
-    actorRole: 'admin',
+    actorRole: req.user!.role,
     action: 'Chuyển đổi phiên tài khoản (Admin Switch)',
     targetType: 'User',
     targetId: target.id,

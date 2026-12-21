@@ -267,13 +267,15 @@ export const Navbar: React.FC = () => {
                         {currentUser.fullName}
                       </span>
                       <span className="text-[13px] text-[#0284C7] font-semibold">
-                        {currentRole === 'admin'
-                          ? 'BCN (Admin)'
-                          : currentRole === 'leader'
-                            ? `Trưởng ${getUnitShortName(currentUser.unit)}`
-                            : currentRole === 'member'
-                              ? `Thành viên (${getUnitShortName(currentUser.unit)})`
-                              : 'Ứng viên'}
+                        {currentRole === 'sysadmin'
+                          ? 'Quản trị Hệ thống'
+                          : currentRole === 'admin'
+                            ? 'BCN (Admin)'
+                            : currentRole === 'leader'
+                              ? `Trưởng ${getUnitShortName(currentUser.unit)}`
+                              : currentRole === 'member'
+                                ? `Thành viên (${getUnitShortName(currentUser.unit)})`
+                                : 'Ứng viên'}
                       </span>
                     </div>
 

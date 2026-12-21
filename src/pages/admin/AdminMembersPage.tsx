@@ -336,10 +336,10 @@ export const AdminMembersPage: React.FC = () => {
   };
 
   const handleOpenDelete = (user: User) => {
-    if (user.role === 'admin' && user.email === 'admin.bkic@dut.udn.vn') {
+    if (user.role === 'sysadmin' || user.id === 'usr-1792903694464') {
       setFeedbackToast({
         type: 'error',
-        message: 'Không thể xóa tài khoản Quản trị viên cấp cao của hệ thống!'
+        message: 'Không thể xóa tài khoản Quản trị Hệ thống (SysAdmin)!'
       });
       setTimeout(() => setFeedbackToast(null), 4000);
       return;
@@ -608,6 +608,7 @@ export const AdminMembersPage: React.FC = () => {
             className="rounded-xl border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs text-slate-200 focus:outline-none"
           >
             <option value="all">Tất cả vai trò</option>
+            <option value="sysadmin">Quản trị Hệ thống (SysAdmin)</option>
             <option value="admin">Quản trị viên (Admin)</option>
             <option value="leader">Trưởng ban (Leader)</option>
             <option value="member">Thành viên (Member)</option>
@@ -753,7 +754,9 @@ export const AdminMembersPage: React.FC = () => {
                       {/* Vai trò */}
                       <td className="py-3 px-4">
                         <span className={`px-2 py-0.5 rounded text-[10px] font-semibold uppercase ${
-                          u.role === 'admin'
+                          u.role === 'sysadmin'
+                            ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40'
+                            : u.role === 'admin'
                             ? 'bg-red-500/20 text-red-400 border border-red-500/30'
                             : u.role === 'leader'
                             ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30'
@@ -761,7 +764,7 @@ export const AdminMembersPage: React.FC = () => {
                             ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
                             : 'bg-amber-500/20 text-amber-400'
                         }`}>
-                          {u.role}
+                          {u.role === 'sysadmin' ? 'SysAdmin' : u.role}
                         </span>
                       </td>
 
@@ -781,7 +784,7 @@ export const AdminMembersPage: React.FC = () => {
                         <button
                           onClick={async () => {
                             await switchUser(u.id);
-                            if (u.role === 'admin') navigate('/admin');
+                            if (u.role === 'admin' || u.role === 'sysadmin') navigate('/admin');
                             else if (u.role === 'applicant') navigate('/pending-approval');
                             else navigate('/portal');
                           }}
@@ -981,7 +984,7 @@ export const AdminMembersPage: React.FC = () => {
                 onClick={async () => {
                   await switchUser(createdAccountSuccess.member.id);
                   setCreatedAccountSuccess(null);
-                  if (createdAccountSuccess.member.role === 'admin') navigate('/admin');
+                  if (createdAccountSuccess.member.role === 'admin' || createdAccountSuccess.member.role === 'sysadmin') navigate('/admin');
                   else if (createdAccountSuccess.member.role === 'applicant') navigate('/pending-approval');
                   else navigate('/portal');
                 }}
@@ -1466,6 +1469,7 @@ export const AdminMembersPage: React.FC = () => {
                     <option value="member">Thành viên (Member)</option>
                     <option value="leader">Trưởng ban (Leader)</option>
                     <option value="admin">Quản trị viên (Admin)</option>
+                    <option value="sysadmin">Quản trị Hệ thống (SysAdmin)</option>
                     <option value="applicant">Ứng viên (Applicant)</option>
                   </select>
                 </div>

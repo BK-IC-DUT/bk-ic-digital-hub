@@ -2,7 +2,7 @@
 import { Router } from 'express';
 import { db } from '../db.ts';
 import type { MonthlyEvaluation, EvaluationCriterion } from '../../src/types/index.ts';
-import { requireAuth, requireNormalSession } from '../middleware/auth.ts';
+import { requireAuth, requireNormalSession, isAdminRole } from '../middleware/auth.ts';
 
 export const evaluationsRouter = Router();
 
@@ -62,7 +62,7 @@ evaluationsRouter.post('/', (req, res) => {
   }
 
   // Permission: Leader or BN or Admin
-  if (actor.role !== 'leader' && actor.unit !== 'BN' && actor.role !== 'admin') {
+  if (actor.role !== 'leader' && actor.unit !== 'BN' && !isAdminRole(actor.role)) {
     return res.status(403).json({
       success: false,
       message: 'Chỉ Trưởng ban, Ban Chủ nhiệm hoặc Quản trị viên mới có quyền tạo phiếu đánh giá.'
@@ -91,7 +91,7 @@ evaluationsRouter.post('/', (req, res) => {
   let existing = store.evaluations.find(e => e.memberId === memberId && e.month === month);
 
   if (existing) {
-    if (existing.status === 'approved' && actor.unit !== 'BN' && actor.role !== 'admin') {
+    if (existing.status === 'approved' && actor.unit !== 'BN' && !isAdminRole(actor.role)) {
       return res.status(403).json({
         success: false,
         message: 'Bản đánh giá này đã được Ban Chủ nhiệm phê duyệt chính thức. Cần quy trình khiếu nại để điều chỉnh.'
@@ -166,7 +166,7 @@ evaluationsRouter.post('/', (req, res) => {
 evaluationsRouter.post('/:id/approve', (req, res) => {
   const actor = req.user!;
 
-  if (actor.unit !== 'BN' && actor.role !== 'admin') {
+  if (actor.unit !== 'BN' && !isAdminRole(actor.role)) {
     return res.status(403).json({
       success: false,
       message: 'Chỉ Ban Chủ nhiệm (BN) mới có thẩm quyền phê duyệt đánh giá thành viên cuối cùng.'
@@ -245,7 +245,7 @@ evaluationsRouter.post('/:id/appeal', (req, res) => {
     return res.status(404).json({ success: false, message: 'Không tìm thấy phiếu đánh giá.' });
   }
 
-  if (evaluation.memberId !== actor.id && actor.role !== 'admin') {
+  if (evaluation.memberId !== actor.id && !isAdminRole(actor.role)) {
     return res.status(403).json({ success: false, message: 'Bạn chỉ có quyền khiếu nại bản đánh giá của chính mình.' });
   }
 
@@ -299,7 +299,7 @@ evaluationsRouter.post('/:id/resolve-appeal', (req, res) => {
   const actor = req.user!;
   const { decision, resolutionNotes, updatedCriteria } = req.body;
 
-  if (actor.unit !== 'BN' && actor.role !== 'admin') {
+  if (actor.unit !== 'BN' && !isAdminRole(actor.role)) {
     return res.status(403).json({
       success: false,
       message: 'Chỉ Ban Chủ nhiệm (BN) mới có thẩm quyền giải quyết khiếu nại điểm đánh giá.'

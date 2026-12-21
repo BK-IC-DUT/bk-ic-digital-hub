@@ -58,7 +58,7 @@ export const LoginPage: React.FC = () => {
       const role = currentUser.role || 'member';
       if (from) {
         navigate(from, { replace: true });
-      } else if (role === 'admin') {
+      } else if (role === 'admin' || role === 'sysadmin') {
         navigate('/admin', { replace: true });
       } else if (role === 'applicant') {
         navigate('/pending-approval', { replace: true });
@@ -148,7 +148,7 @@ export const LoginPage: React.FC = () => {
 
       if (from) {
         navigate(from);
-      } else if (role === 'admin') {
+      } else if (role === 'admin' || role === 'sysadmin') {
         navigate('/admin');
       } else if (role === 'applicant') {
         navigate('/pending-approval');

@@ -4,7 +4,7 @@ import type { User, MemberStatus, StatusHistoryEntry, UnitId } from '../../src/t
 import { sanitizeUser, extractAcademicYear } from './auth.ts';
 import { generateSecureResetToken, hashPassword, validatePasswordPolicy, getPublicAppUrl } from '../services/authSecurity.ts';
 import { sendAccountInviteEmail, sendPasswordResetEmail, isValidEmailFormat } from '../services/emailService.ts';
-import { requireAuth, requireNormalSession } from '../middleware/auth.ts';
+import { requireAuth, requireNormalSession, isAdminRole } from '../middleware/auth.ts';
 
 export const membersRouter = Router();
 
@@ -17,7 +17,7 @@ membersRouter.get('/', (req, res) => {
   const actor = req.user!;
   const store = db.get();
 
-  const isBnOrAdmin = actor.unit === 'BN' || actor.role === 'admin';
+  const isBnOrAdmin = actor.unit === 'BN' || isAdminRole(actor.role);
   const isBtv = actor.unit === 'BTV';
 
   // Privacy rules:
@@ -73,7 +73,7 @@ membersRouter.get('/:id', (req, res) => {
     });
   }
 
-  const isBnOrAdmin = actor.unit === 'BN' || actor.role === 'admin';
+  const isBnOrAdmin = actor.unit === 'BN' || isAdminRole(actor.role);
   const isBtv = actor.unit === 'BTV';
 
   if (!isBnOrAdmin && !isBtv && actor.id !== member.id) {
@@ -101,7 +101,7 @@ membersRouter.post('/:id/status-change', (req, res) => {
   }
 
   // Permission check: Only BN or Admin or BTV can request/update status
-  if (actor.unit !== 'BN' && actor.unit !== 'BTV' && actor.role !== 'admin') {
+  if (actor.unit !== 'BN' && actor.unit !== 'BTV' && !isAdminRole(actor.role)) {
     return res.status(403).json({
       success: false,
       message: 'Chỉ Ban Chủ nhiệm và Ban Thành viên mới có quyền cập nhật trạng thái thành viên'
@@ -191,7 +191,7 @@ membersRouter.patch('/:id', (req, res) => {
   }
 
   const isSelf = actor.id === member.id;
-  const isBnOrAdmin = actor.role === 'admin' || actor.unit === 'BN';
+  const isBnOrAdmin = isAdminRole(actor.role) || actor.unit === 'BN';
   const isBtv = actor.unit === 'BTV';
 
   // Permission check: only self, admin, or BN/BTV can edit profile
@@ -209,6 +209,18 @@ membersRouter.patch('/:id', (req, res) => {
     return res.status(403).json({
       success: false,
       message: 'Bạn không có thẩm quyền thay đổi vai trò (Role), đơn vị (Unit), chức vụ (Position) hoặc trạng thái tài khoản.'
+    });
+  }
+
+  // Protect System Administrator account from unauthorized demotion or lock by non-sysadmin
+  if (
+    member.role === 'sysadmin' &&
+    actor.role !== 'sysadmin' &&
+    ((role !== undefined && role !== 'sysadmin') || accountStatus === 'disabled')
+  ) {
+    return res.status(403).json({
+      success: false,
+      message: 'Không thể hạ quyền hoặc vô hiệu hóa tài khoản Quản trị Hệ thống (SysAdmin).'
     });
   }
 
@@ -279,7 +291,7 @@ membersRouter.patch('/:id', (req, res) => {
 // POST /api/members - Admin or BN creates a new member account directly
 membersRouter.post('/', async (req, res) => {
   const actor = req.user!;
-  if (actor.role !== 'admin' && actor.unit !== 'BN') {
+  if (!isAdminRole(actor.role) && actor.unit !== 'BN') {
     return res.status(403).json({
       success: false,
       message: 'Chỉ Ban Chủ nhiệm hoặc Quản trị viên mới có quyền tạo tài khoản trực tiếp.'
@@ -460,7 +472,7 @@ membersRouter.post('/', async (req, res) => {
 // POST /api/members/:id/reset-password - Admin or BN issues a secure reset link / email for member
 membersRouter.post('/:id/reset-password', async (req, res) => {
   const actor = req.user!;
-  if (actor.role !== 'admin' && actor.unit !== 'BN') {
+  if (!isAdminRole(actor.role) && actor.unit !== 'BN') {
     return res.status(403).json({
       success: false,
       message: 'Chỉ Ban Chủ nhiệm hoặc Quản trị viên mới có quyền đặt lại mật khẩu thành viên.'
@@ -536,7 +548,7 @@ membersRouter.post('/:id/reset-password', async (req, res) => {
 // POST /api/members/:id/verify-email - Admin or BN manually marks member email as verified
 membersRouter.post('/:id/verify-email', (req, res) => {
   const actor = req.user!;
-  if (actor.role !== 'admin' && actor.unit !== 'BN') {
+  if (!isAdminRole(actor.role) && actor.unit !== 'BN') {
     return res.status(403).json({
       success: false,
       message: 'Chỉ Ban Chủ nhiệm hoặc Quản trị viên mới có quyền xác thực email thành viên.'
@@ -578,7 +590,7 @@ membersRouter.post('/:id/verify-email', (req, res) => {
 // DELETE /api/members/:id - Admin or BN deletes member
 membersRouter.delete('/:id', (req, res) => {
   const actor = req.user!;
-  if (actor.role !== 'admin' && actor.unit !== 'BN') {
+  if (!isAdminRole(actor.role) && actor.unit !== 'BN') {
     return res.status(403).json({
       success: false,
       message: 'Chỉ Ban Chủ nhiệm hoặc Quản trị viên mới có quyền xóa tài khoản.'
@@ -589,6 +601,13 @@ membersRouter.delete('/:id', (req, res) => {
   const index = store.users.findIndex(u => u.id === req.params.id);
   if (index === -1) {
     return res.status(404).json({ success: false, message: 'Không tìm thấy thành viên.' });
+  }
+
+  if (store.users[index].role === 'sysadmin') {
+    return res.status(403).json({
+      success: false,
+      message: 'Không thể xóa tài khoản Quản trị Hệ thống (SysAdmin)!'
+    });
   }
 
   const removed = store.users.splice(index, 1)[0];

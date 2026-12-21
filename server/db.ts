@@ -289,40 +289,43 @@ export const INITIAL_UNITS: ClubUnit[] = [
   }
 ];
 
-// Single Master Admin User (Retained for account granting and management)
+export const SYSADMIN_USER_ID = 'usr-1792903694464';
+export const SYSADMIN_EMAIL = 'hoanglong280907@gmail.com';
+export const SYSADMIN_STUDENT_ID = '102250342';
+export const SYSADMIN_FULL_NAME = 'Nguyễn Hoàng Long';
+
+// Primary System Admin User (Integrated into Nguyễn Hoàng Long's official club member account)
 export const INITIAL_USERS: User[] = [
   {
-    id: 'usr-admin',
-    memberId: 'BKIC-BN-ADMIN01',
-    email: 'admin.bkic@dut.udn.vn',
-    fullName: 'Quản trị viên Hệ thống (Admin)',
-    studentId: 'ADMIN-DUT-2026',
-    faculty: 'Trường Đại học Bách khoa - ĐHĐN',
-    classId: 'Ban Cố vấn & Quản trị',
-    academicYear: 'Quản trị viên',
-    role: 'admin',
-    unit: 'BN',
-    committee: 'BN',
-    position: 'Admin Kỹ thuật & Quản trị Hệ thống',
-    joinDate: '2026-04-04',
+    id: SYSADMIN_USER_ID,
+    memberId: 'BKIC-BTV-102250342',
+    email: SYSADMIN_EMAIL,
+    fullName: SYSADMIN_FULL_NAME,
+    studentId: SYSADMIN_STUDENT_ID,
+    phone: '0945667379',
+    faculty: 'Khoa Điện tử và Trí tuệ nhân tạo',
+    classId: '25T_KHDL',
+    academicYear: '25',
+    role: 'sysadmin',
+    unit: 'BTV',
+    committee: 'BTV',
+    position: 'Thành viên Ban Thành viên',
+    joinDate: '2026-10-25',
     status: 'active',
-    statusEffectiveDate: '2026-04-04',
-    phone: '',
+    statusEffectiveDate: '2026-10-26',
     accountStatus: 'active',
     emailVerified: true,
-    createdAt: '2026-04-04T08:00:00.000Z',
-    passwordSalt: '1a3372c4cf347ed4431f05522c326179',
-    passwordHash: 'e6b5d48ead8b3b86eb924395a263efc8fa5ffb47a47db926cb2ed1939fb9ee30d1753e0d13c78deae6b9a8e04ddaee583aae386a6296ce1c5c7687f26bfdde74',
+    createdAt: '2026-10-25T04:48:14.463Z',
     statusHistory: [
       {
-        id: 'sh-admin-01',
+        id: 'sh-1792903694464',
         previousStatus: 'active',
         newStatus: 'active',
-        effectiveDate: '2026-04-04',
-        reason: 'Khởi tạo tài khoản Quản trị viên cấp quyền hệ thống',
-        approvedBy: 'Hội đồng Nhà trường',
-        updatedBy: 'Admin',
-        timestamp: '2026-04-04T08:00:00Z'
+        effectiveDate: '2026-10-25',
+        reason: 'Tài khoản thành viên kiêm Quản trị Hệ thống (SysAdmin) BK-IC',
+        approvedBy: 'Ban Chủ nhiệm CLB',
+        updatedBy: SYSADMIN_FULL_NAME,
+        timestamp: '2026-10-25T04:48:14.463Z'
       }
     ]
   }
@@ -415,8 +418,77 @@ class DatabaseManager {
     }
   }
 
-  private normalizeData(data: any): void {
-    if (!data) return;
+  private applySystemAdminMigration(data: any): boolean {
+    if (!data || !Array.isArray(data.users)) return false;
+    let mutated = false;
+
+    // 1. Remove legacy standalone system admin account (usr-admin / admin.bkic@dut.udn.vn)
+    const beforeLen = data.users.length;
+    data.users = data.users.filter((u: any) => {
+      if (!u) return false;
+      const email = typeof u.email === 'string' ? u.email.toLowerCase() : '';
+      return (
+        u.id !== 'usr-admin' &&
+        email !== 'admin.bkic@dut.udn.vn' &&
+        u.studentId !== 'ADMIN-DUT-2026'
+      );
+    });
+    if (data.users.length !== beforeLen) {
+      mutated = true;
+    }
+
+    // 2. Ensure Nguyễn Hoàng Long holds the system administrator (sysadmin) role
+    const sysAdminUser = data.users.find((u: any) => {
+      if (!u) return false;
+      const email = typeof u.email === 'string' ? u.email.toLowerCase() : '';
+      return (
+        u.id === SYSADMIN_USER_ID ||
+        email === SYSADMIN_EMAIL ||
+        u.studentId === SYSADMIN_STUDENT_ID
+      );
+    });
+
+    if (sysAdminUser) {
+      if (sysAdminUser.role !== 'sysadmin') {
+        sysAdminUser.role = 'sysadmin';
+        mutated = true;
+      }
+      if (!sysAdminUser.accountStatus || sysAdminUser.accountStatus === 'disabled') {
+        sysAdminUser.accountStatus = 'active';
+        mutated = true;
+      }
+      if (sysAdminUser.passwordHash && !sysAdminUser.emailVerified) {
+        sysAdminUser.emailVerified = true;
+        mutated = true;
+      }
+    }
+
+    // 3. Reassign legacy usr-admin session PIC & notification ownership to Nguyễn Hoàng Long
+    if (Array.isArray(data.sessions)) {
+      for (const s of data.sessions) {
+        if (s && s.personInChargeId === 'usr-admin') {
+          s.personInChargeId = sysAdminUser?.id || SYSADMIN_USER_ID;
+          s.personInChargeName = sysAdminUser?.fullName || SYSADMIN_FULL_NAME;
+          mutated = true;
+        }
+      }
+    }
+
+    if (Array.isArray(data.notifications)) {
+      for (const n of data.notifications) {
+        if (n && n.recipientId === 'usr-admin') {
+          n.recipientId = sysAdminUser?.id || SYSADMIN_USER_ID;
+          n.recipientEmail = sysAdminUser?.email || SYSADMIN_EMAIL;
+          mutated = true;
+        }
+      }
+    }
+
+    return mutated;
+  }
+
+  private normalizeData(data: any): boolean {
+    if (!data) return false;
     data.units = Array.isArray(data.units) ? data.units : INITIAL_UNITS;
     data.users = Array.isArray(data.users) ? data.users : [];
     data.sessions = Array.isArray(data.sessions) ? data.sessions : [];
@@ -447,6 +519,8 @@ class DatabaseManager {
     data.articles = Array.isArray(data.articles) ? data.articles : [];
     data.news = Array.isArray(data.news) && data.news.length > 0 ? data.news : [...INITIAL_NEWS];
     data.siteSettings = data.siteSettings || INITIAL_SITE_SETTINGS;
+
+    return this.applySystemAdminMigration(data);
   }
 
   private isWriting = false;
@@ -465,12 +539,16 @@ class DatabaseManager {
     }
     const synced = await loadCloudData(this.data!);
     this.data = synced;
-    this.normalizeData(this.data);
+    const migrated = this.normalizeData(this.data);
     try {
       const serialized = JSON.stringify(this.data, null, 2);
       fs.writeFileSync(DB_FILE, serialized, 'utf-8');
     } catch (err) {
       console.error('[DatabaseManager] Failed to cache cloud data locally:', err);
+    }
+    if (migrated) {
+      console.log('[DatabaseManager] Migrated legacy usr-admin -> Nguyễn Hoàng Long (sysadmin) and syncing back to Cloud Firestore.');
+      this.save();
     }
   }
 
@@ -607,8 +685,10 @@ class DatabaseManager {
     const initialUsersCount = data.users.length;
     const initialSessionsCount = data.sessions.length;
 
-    // Keep ONLY master admin
-    data.users = (data.users || []).filter((u: any) => u.id === 'usr-admin' || u.role === 'admin');
+    // Keep ONLY admin and sysadmin accounts
+    data.users = (data.users || []).filter(
+      (u: any) => u.id === SYSADMIN_USER_ID || u.role === 'sysadmin' || u.role === 'admin'
+    );
 
     // Reset sessions and all session-related collections
     data.sessions = [];
@@ -635,10 +715,10 @@ class DatabaseManager {
       {
         id: `audit-clean-${Date.now()}`,
         timestamp: new Date().toISOString(),
-        actorId: 'usr-admin',
-        actorName: 'Quản trị viên Hệ thống (Admin)',
-        actorRole: 'admin',
-        actorUnit: 'BN',
+        actorId: SYSADMIN_USER_ID,
+        actorName: SYSADMIN_FULL_NAME,
+        actorRole: 'sysadmin',
+        actorUnit: 'BTV',
         action: 'Dọn dẹp toàn bộ dữ liệu giả lập',
         targetType: 'System',
         targetId: 'BKIC-Hub-Clean',
@@ -672,10 +752,10 @@ class DatabaseManager {
         {
           id: 'audit-init-01',
           timestamp: '2026-04-04T08:00:00.000Z',
-          actorId: 'usr-admin',
-          actorName: 'Quản trị viên Hệ thống (Admin)',
-          actorRole: 'admin',
-          actorUnit: 'BN',
+          actorId: SYSADMIN_USER_ID,
+          actorName: SYSADMIN_FULL_NAME,
+          actorRole: 'sysadmin',
+          actorUnit: 'BTV',
           action: 'Khởi tạo hệ thống quản trị',
           targetType: 'System',
           targetId: 'BKIC-Hub-v2',

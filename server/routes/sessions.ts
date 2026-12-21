@@ -141,8 +141,8 @@ sessionsRouter.get('/:id', (req, res) => {
 sessionsRouter.post('/', (req, res) => {
   const actor = req.user!;
 
-  // Check role/unit: Only BN or BDH or Admin
-  if (actor.unit !== 'BN' && actor.unit !== 'BDH' && actor.role !== 'admin') {
+  // Check role/unit: Only BN or BDH or Admin/SysAdmin
+  if (actor.unit !== 'BN' && actor.unit !== 'BDH' && actor.role !== 'admin' && actor.role !== 'sysadmin') {
     return res.status(403).json({
       success: false,
       message: 'Chỉ Ban Chủ nhiệm (BN) và Ban Điều hành (BĐH) mới có quyền tạo buổi training.'

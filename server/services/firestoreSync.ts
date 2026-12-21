@@ -122,20 +122,25 @@ export async function loadCloudData(localFallback: DatabaseSchema): Promise<Data
       }
     });
 
-    // Also check root "users" collection to ensure all member profiles are loaded
-    try {
-      const usersSnap = await db.collection('users').get();
-      if (!usersSnap.empty) {
-        const rootUsers: any[] = [];
-        usersSnap.forEach(uDoc => {
-          rootUsers.push(uDoc.data());
-        });
-        if (rootUsers.length > (merged.users?.length || 0)) {
-          merged.users = rootUsers as any;
+    // Fallback to root "users" collection only if bkic_data/users was missing/empty
+    if (!Array.isArray(merged.users) || merged.users.length === 0) {
+      try {
+        const usersSnap = await db.collection('users').get();
+        if (!usersSnap.empty) {
+          const rootUsers: any[] = [];
+          usersSnap.forEach(uDoc => {
+            const uData = uDoc.data();
+            if (uData && uData.id !== 'usr-admin' && uData.studentId !== 'ADMIN-DUT-2026') {
+              rootUsers.push(uData);
+            }
+          });
+          if (rootUsers.length > 0) {
+            merged.users = rootUsers as any;
+          }
         }
+      } catch (uErr) {
+        console.warn('[FirestoreSync] Could not read root users collection:', uErr);
       }
-    } catch (uErr) {
-      console.warn('[FirestoreSync] Could not read root users collection:', uErr);
     }
 
     console.log(`[FirestoreSync] ✓ Successfully loaded and synced ${snapshot.size} collections from Cloud Firestore (users: ${merged.users?.length || 0}).`);
@@ -181,13 +186,25 @@ export async function saveCloudData(data: DatabaseSchema): Promise<void> {
         });
       }
 
-      // Also mirror each user into root "users" collection for immediate visibility in Firebase Console
+      // Also mirror each user into root "users" collection and prune deleted accounts (e.g. legacy usr-admin)
       if (Array.isArray(currentData.users)) {
+        const activeUserIds = new Set<string>();
         for (const u of currentData.users) {
           if (u && u.id) {
+            activeUserIds.add(u.id);
             const userDocRef = db.collection('users').doc(u.id);
             batch.set(userDocRef, JSON.parse(JSON.stringify(u)));
           }
+        }
+        try {
+          const existingRootUsers = await db.collection('users').get();
+          existingRootUsers.forEach(uDoc => {
+            if (!activeUserIds.has(uDoc.id)) {
+              batch.delete(uDoc.ref);
+            }
+          });
+        } catch (pruneErr) {
+          console.warn('[FirestoreSync] Could not prune stale root users docs:', pruneErr);
         }
       }
 

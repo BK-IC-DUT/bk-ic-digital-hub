@@ -107,6 +107,13 @@ export function requireNormalSession(req: Request, res: Response, next: NextFunc
 }
 
 /**
+ * Returns true if the role grants full system/club administrative privileges.
+ */
+export function isAdminRole(role?: string | null): boolean {
+  return role === 'admin' || role === 'sysadmin';
+}
+
+/**
  * Role-based access control middleware.
  */
 export function requireRole(...allowedRoles: UserRole[]) {
@@ -119,7 +126,11 @@ export function requireRole(...allowedRoles: UserRole[]) {
       });
     }
 
-    if (!allowedRoles.includes(req.user.role)) {
+    const allowed =
+      allowedRoles.includes(req.user.role) ||
+      (req.user.role === 'sysadmin' && allowedRoles.includes('admin'));
+
+    if (!allowed) {
       return res.status(403).json({
         success: false,
         code: 'FORBIDDEN',
@@ -143,7 +154,7 @@ export function requireAdmin(req: Request, res: Response, next: NextFunction) {
     });
   }
 
-  if (req.user.role !== 'admin') {
+  if (!isAdminRole(req.user.role)) {
     return res.status(403).json({
       success: false,
       code: 'FORBIDDEN',
@@ -167,7 +178,9 @@ export function requireUnitOrRole(units: UnitId[], roles: UserRole[]) {
       });
     }
 
-    const hasRole = roles.includes(req.user.role);
+    const hasRole =
+      roles.includes(req.user.role) ||
+      (req.user.role === 'sysadmin' && roles.includes('admin'));
     const hasUnit = req.user.unit ? units.includes(req.user.unit) : false;
 
     if (!hasRole && !hasUnit) {

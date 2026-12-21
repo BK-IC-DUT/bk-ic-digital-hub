@@ -1,5 +1,5 @@
 // Recurring Tuesday Schedule Generator for BK-IC Digital Hub
-import type { DatabaseSchema } from '../db.ts';
+import { SYSADMIN_FULL_NAME, SYSADMIN_USER_ID, type DatabaseSchema } from '../db.ts';
 import type { TrainingSession } from '../../src/types/index.ts';
 import { DEFAULT_QR_INTERVAL_SEC, getVNCurrentDateStr, VN_TIMEZONE } from '../timeUtils.ts';
 
@@ -72,6 +72,9 @@ export function syncRecurringTuesdaySessions(store: DatabaseSchema, weeksAhead: 
     if (!existing) {
       const [y, m, d] = dateStr.split('-');
       const formattedDate = `${d}/${m}/${y}`;
+      const defaultPic =
+        store.users?.find(u => u.role === 'sysadmin') ||
+        store.users?.find(u => u.id === SYSADMIN_USER_ID);
       const newSession: TrainingSession = {
         id,
         title: `Sinh hoạt định kỳ CLB BK-IC (Thứ Ba ${formattedDate})`,
@@ -91,8 +94,8 @@ export function syncRecurringTuesdaySessions(store: DatabaseSchema, weeksAhead: 
         category: 'general_meeting',
         createdById: 'system-recurring',
         createdByName: 'Hệ thống BK-IC (Lịch định kỳ)',
-        personInChargeId: 'usr-admin',
-        personInChargeName: 'Quản trị viên Hệ thống (Admin)',
+        personInChargeId: defaultPic?.id || SYSADMIN_USER_ID,
+        personInChargeName: defaultPic?.fullName || SYSADMIN_FULL_NAME,
         feedbackStatus: 'closed',
         cancellationHistory: []
       };

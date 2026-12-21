@@ -2,7 +2,7 @@
 import { Router } from 'express';
 import { db } from '../db.ts';
 import type { ExportLog } from '../../src/types/index.ts';
-import { requireAuth, requireNormalSession } from '../middleware/auth.ts';
+import { requireAuth, requireNormalSession, isAdminRole } from '../middleware/auth.ts';
 
 export const reportsRouter = Router();
 
@@ -14,7 +14,7 @@ reportsRouter.get('/summary', (req, res) => {
   const actor = req.user!;
   const store = db.get();
 
-  const isBnOrAdmin = actor.unit === 'BN' || actor.role === 'admin';
+  const isBnOrAdmin = actor.unit === 'BN' || isAdminRole(actor.role);
   const unitFilter = isBnOrAdmin ? undefined : actor.unit;
 
   // Filter members
@@ -81,7 +81,7 @@ reportsRouter.post('/export', (req, res) => {
   const { type, format, unit, month, sessionId } = req.body;
 
   // Authorization check: Leader, BN, or Admin
-  if (actor.role !== 'leader' && actor.role !== 'admin' && actor.unit !== 'BN') {
+  if (actor.role !== 'leader' && !isAdminRole(actor.role) && actor.unit !== 'BN') {
     return res.status(403).json({
       success: false,
       message: 'Bạn không có quyền xuất báo cáo dữ liệu.'
@@ -89,7 +89,7 @@ reportsRouter.post('/export', (req, res) => {
   }
 
   const store = db.get();
-  const isBnOrAdmin = actor.unit === 'BN' || actor.role === 'admin';
+  const isBnOrAdmin = actor.unit === 'BN' || isAdminRole(actor.role);
   const effectiveUnit = isBnOrAdmin ? unit : actor.unit;
 
   let csvContent = '';
@@ -213,7 +213,7 @@ reportsRouter.get('/export-logs', (req, res) => {
   const actor = req.user!;
   const store = db.get();
 
-  if (actor.role !== 'admin' && actor.unit !== 'BN') {
+  if (!isAdminRole(actor.role) && actor.unit !== 'BN') {
     return res.status(403).json({ success: false, message: 'Chỉ Ban Chủ nhiệm hoặc Quản trị viên mới xem được nhật ký xuất báo cáo.' });
   }
 

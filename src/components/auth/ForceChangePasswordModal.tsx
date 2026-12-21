@@ -119,7 +119,11 @@ export const ForceChangePasswordModal: React.FC = () => {
             <div className="text-right sm:border-l sm:border-slate-700 sm:pl-3">
               <div className="font-mono text-cyan-400 text-[11px] truncate">{currentUser.email}</div>
               <div className="text-[10px] text-slate-400 uppercase tracking-wider">
-                {currentUser.role === 'admin' ? 'Quản trị viên' : `Thành viên - Ban ${currentUser.unit || 'BK-IC'}`}
+                {currentUser.role === 'sysadmin'
+                  ? 'Quản trị Hệ thống'
+                  : currentUser.role === 'admin'
+                    ? 'Quản trị viên'
+                    : `Thành viên - Ban ${currentUser.unit || 'BK-IC'}`}
               </div>
             </div>
           </div>

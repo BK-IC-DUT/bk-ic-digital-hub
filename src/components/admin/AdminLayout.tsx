@@ -116,13 +116,17 @@ export const AdminLayout: React.FC = () => {
                            location.pathname.startsWith('/admin/settings') ||
                            mobileMenuOpen;
 
-  const roleTitle = currentRole === 'admin' || currentUser.role === 'admin'
-    ? 'Quản trị viên Cấp cao'
-    : getUnitFullName(currentUser.unit);
+  const roleTitle = currentRole === 'sysadmin' || currentUser.role === 'sysadmin'
+    ? 'Quản trị Hệ thống'
+    : currentRole === 'admin' || currentUser.role === 'admin'
+      ? 'Quản trị viên Cấp cao'
+      : getUnitFullName(currentUser.unit);
 
-  const roleBadgeShort = currentRole === 'admin' || currentUser.role === 'admin'
-    ? 'Admin'
-    : getUnitShortName(currentUser.unit);
+  const roleBadgeShort = currentRole === 'sysadmin' || currentUser.role === 'sysadmin'
+    ? 'SysAdmin'
+    : currentRole === 'admin' || currentUser.role === 'admin'
+      ? 'Admin'
+      : getUnitShortName(currentUser.unit);
 
   return (
     <div className="min-h-screen md:h-screen bg-slate-950 text-slate-100 flex flex-col md:flex-row md:overflow-hidden">

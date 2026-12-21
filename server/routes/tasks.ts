@@ -2,7 +2,7 @@
 import { Router } from 'express';
 import { db } from '../db.ts';
 import type { Task, TaskStatus, SubTask } from '../../src/types/index.ts';
-import { requireAuth, requireNormalSession } from '../middleware/auth.ts';
+import { requireAuth, requireNormalSession, isAdminRole } from '../middleware/auth.ts';
 
 export const tasksRouter = Router();
 
@@ -106,7 +106,7 @@ tasksRouter.post('/', (req, res) => {
   }
 
   // Permission: Leader or Admin or BN/BDH
-  if (actor.role !== 'leader' && actor.role !== 'admin' && actor.unit !== 'BN' && actor.unit !== 'BDH') {
+  if (actor.role !== 'leader' && !isAdminRole(actor.role) && actor.unit !== 'BN' && actor.unit !== 'BDH') {
     return res.status(403).json({
       success: false,
       message: 'Chỉ Trưởng ban, Ban Điều hành hoặc Ban Chủ nhiệm mới có quyền giao nhiệm vụ.'
@@ -207,7 +207,7 @@ tasksRouter.post('/:id/submit-deliverable', (req, res) => {
   }
 
   const isAssignee = task.assigneeId === actor.id || task.subTasks?.some(st => st.assigneeId === actor.id);
-  if (!isAssignee && actor.role !== 'admin') {
+  if (!isAssignee && !isAdminRole(actor.role)) {
     return res.status(403).json({ success: false, message: 'Bạn không phải là người phụ trách nhiệm vụ này.' });
   }
 
@@ -283,7 +283,7 @@ tasksRouter.post('/:id/review', (req, res) => {
   // Authorization check: Lead assignee, Unit Leader, BN, or Admin
   const isLead = task.leadAssigneeId === actor.id;
   const isUnitLeader = actor.role === 'leader' && (actor.unit === task.assignedUnit || actor.unit === task.primaryUnit);
-  const isManagement = actor.unit === 'BN' || actor.role === 'admin';
+  const isManagement = actor.unit === 'BN' || isAdminRole(actor.role);
 
   if (!isLead && !isUnitLeader && !isManagement) {
     return res.status(403).json({
@@ -351,7 +351,7 @@ tasksRouter.post('/:id/cancel', (req, res) => {
 
   const isLead = task.leadAssigneeId === actor.id;
   const isUnitLeader = actor.role === 'leader' && (actor.unit === task.assignedUnit || actor.unit === task.primaryUnit);
-  const isManagement = actor.unit === 'BN' || actor.role === 'admin';
+  const isManagement = actor.unit === 'BN' || isAdminRole(actor.role);
 
   if (!isLead && !isUnitLeader && !isManagement) {
     return res.status(403).json({

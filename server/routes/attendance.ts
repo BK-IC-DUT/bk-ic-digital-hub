@@ -759,7 +759,7 @@ attendanceRouter.patch('/:id/override', (req, res) => {
   }
 
   // Check authorization: BTV, BN, or Admin
-  if (actor.unit !== 'BTV' && actor.unit !== 'BN' && actor.role !== 'admin') {
+  if (actor.unit !== 'BTV' && actor.unit !== 'BN' && actor.role !== 'admin' && actor.role !== 'sysadmin') {
     return res.status(403).json({
       success: false,
       message: 'Chỉ Ban Thành viên (BTV) hoặc Ban Chủ nhiệm (BN) mới có quyền chỉnh sửa điểm danh sau khi chốt.'
@@ -1018,7 +1018,7 @@ attendanceRouter.post('/requests/:id/decide', (req, res) => {
 
   // Authorization check according to request type:
   // For late submission: BN must approve review permission first
-  if (request.isLateSubmission && !request.bnApprovedForReview && actor.unit !== 'BN' && actor.role !== 'admin') {
+  if (request.isLateSubmission && !request.bnApprovedForReview && actor.unit !== 'BN' && actor.role !== 'admin' && actor.role !== 'sysadmin') {
     return res.status(403).json({
       success: false,
       message: 'Đơn này nộp quá hạn, cần sự phê duyệt cho phép xem xét từ Ban Chủ nhiệm trước.'
