@@ -59,8 +59,8 @@ export const DetailInfoModal: React.FC<DetailInfoModalProps> = ({ data, onClose 
 
   const renderActionButton = (action: DetailInfoAction, isPrimary: boolean) => {
     const className = isPrimary
-      ? 'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#075985] hover:bg-[#0284C7] text-white text-sm sm:text-base font-bold transition cursor-pointer'
-      : 'inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:border-[#0284C7] text-[#075985] text-sm sm:text-base font-semibold transition cursor-pointer';
+      ? 'w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#075985] hover:bg-[#0284C7] text-white text-sm sm:text-base font-bold transition cursor-pointer'
+      : 'w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:border-[#0284C7] text-[#075985] text-sm sm:text-base font-semibold transition cursor-pointer';
 
     if (action.onClick) {
       return (
@@ -113,8 +113,14 @@ export const DetailInfoModal: React.FC<DetailInfoModalProps> = ({ data, onClose 
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full sm:max-w-2xl max-h-[88vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-white border border-slate-200 shadow-2xl animate-in zoom-in-95 slide-in-from-bottom-4 sm:slide-in-from-bottom-0 duration-200"
+        className="relative w-full sm:max-w-2xl max-h-[90dvh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-white border-t sm:border border-slate-200 shadow-2xl animate-in zoom-in-95 slide-in-from-bottom-4 sm:slide-in-from-bottom-0 duration-200"
       >
+        {/* Mobile Bottom-Sheet Drag Indicator */}
+        {!data.image && (
+          <div aria-hidden="true" className="sm:hidden flex justify-center pt-2.5 pb-0.5">
+            <span className="w-10 h-1 rounded-full bg-slate-300" />
+          </div>
+        )}
         {/* Top Close Bar / Cover Image */}
         {data.image ? (
           <div className="relative aspect-[16/9] w-full bg-slate-100 overflow-hidden">
@@ -173,10 +179,13 @@ export const DetailInfoModal: React.FC<DetailInfoModalProps> = ({ data, onClose 
         )}
 
         {/* Body Content */}
-        <div className="p-6 sm:p-7 space-y-5">
+        <div
+          style={{ paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom, 0px))' }}
+          className="p-5 sm:p-7 space-y-4 sm:space-y-5"
+        >
           <h3
             id="detail-info-modal-title"
-            className="text-2xl sm:text-3xl font-black text-[#0F172A] tracking-tight leading-snug text-balance"
+            className="text-xl sm:text-3xl font-black text-[#0F172A] tracking-tight leading-snug text-balance"
           >
             {vn(data.title)}
           </h3>
@@ -236,16 +245,16 @@ export const DetailInfoModal: React.FC<DetailInfoModalProps> = ({ data, onClose 
           )}
 
           {/* Footer Actions */}
-          <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2.5">
-            {data.secondaryAction && renderActionButton(data.secondaryAction, false)}
-            {data.primaryAction && renderActionButton(data.primaryAction, true)}
+          <div className="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:flex-wrap sm:items-center sm:justify-end gap-2.5">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm sm:text-base font-semibold transition cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm sm:text-base font-semibold transition cursor-pointer"
             >
               Đóng
             </button>
+            {data.secondaryAction && renderActionButton(data.secondaryAction, false)}
+            {data.primaryAction && renderActionButton(data.primaryAction, true)}
           </div>
         </div>
       </div>

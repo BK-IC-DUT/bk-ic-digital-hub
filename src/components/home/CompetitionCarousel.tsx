@@ -94,20 +94,20 @@ export const CompetitionCarousel: React.FC<CompetitionCarouselProps> = ({ items 
     >
       {/* Relative Track Container with Integrated Center-Flanking Arrow Controls */}
       <div className="relative">
-        {/* Left Arrow Button (cùng hàng và căn giữa theo chiều dọc với các thẻ cuộc thi) */}
+        {/* Left Arrow Button (Desktop/Tablet flanking control — hidden on mobile so cards stay unobstructed) */}
         {showControls && (
           <button
             type="button"
             onClick={handlePrev}
             disabled={currentIndex === 0}
             aria-label="Cuộc thi trước"
-            className={`absolute left-0 sm:-left-3 lg:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center transition-all duration-200 border shadow-sm ${
+            className={`hidden sm:flex absolute -left-3 lg:-left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-xl items-center justify-center transition-all duration-200 border shadow-sm ${
               currentIndex === 0
-                ? 'opacity-0 pointer-events-none sm:opacity-40 sm:cursor-not-allowed border-slate-200 bg-white/70 text-slate-300 shadow-none'
+                ? 'opacity-40 cursor-not-allowed border-slate-200 bg-white/70 text-slate-300 shadow-none'
                 : 'opacity-100 bg-white border-slate-200 text-[#075985] hover:bg-[#075985] hover:text-white hover:border-[#075985] cursor-pointer'
             }`}
           >
-            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+            <ChevronLeft className="w-6 h-6" />
           </button>
         )}
 
@@ -144,43 +144,73 @@ export const CompetitionCarousel: React.FC<CompetitionCarouselProps> = ({ items 
           </div>
         </div>
 
-        {/* Right Arrow Button (cùng hàng và căn giữa theo chiều dọc với các thẻ cuộc thi) */}
+        {/* Right Arrow Button (Desktop/Tablet flanking control) */}
         {showControls && (
           <button
             type="button"
             onClick={handleNext}
             disabled={currentIndex >= maxIndex}
             aria-label="Cuộc thi kế tiếp"
-            className={`absolute right-0 sm:-right-3 lg:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center transition-all duration-200 border shadow-sm ${
+            className={`hidden sm:flex absolute -right-3 lg:-right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-xl items-center justify-center transition-all duration-200 border shadow-sm ${
               currentIndex >= maxIndex
-                ? 'opacity-0 pointer-events-none sm:opacity-40 sm:cursor-not-allowed border-slate-200 bg-white/70 text-slate-300 shadow-none'
+                ? 'opacity-40 cursor-not-allowed border-slate-200 bg-white/70 text-slate-300 shadow-none'
                 : 'opacity-100 bg-white border-slate-200 text-[#075985] hover:bg-[#075985] hover:text-white hover:border-[#075985] cursor-pointer'
             }`}
           >
-            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+            <ChevronRight className="w-6 h-6" />
           </button>
         )}
       </div>
 
-      {/* Bottom Dot Indicators */}
+      {/* Bottom Controls: Unified Prev / Dots / Next bar on mobile, clean dots on sm+ */}
       {showControls && maxIndex > 0 && (
-        <div className="flex items-center justify-center gap-1.5 mt-5 sm:mt-6" aria-hidden="true">
-          {Array.from({ length: maxIndex + 1 }).map((_, index) => {
-            const isActive = index === currentIndex;
-            return (
-              <button
-                key={index}
-                type="button"
-                onClick={() => setCurrentIndex(index)}
-                aria-label={`Chuyển đến nhóm cuộc thi ${index + 1}`}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  isActive
-                    ? 'w-6 bg-[#0284C7]'
-                    : 'w-2 bg-slate-200 hover:bg-slate-300'
-                }`}
-              />
-            );
-          })}
+        <div className="flex items-center justify-between sm:justify-center gap-3 mt-4 sm:mt-6">
+          <button
+            type="button"
+            onClick={handlePrev}
+            disabled={currentIndex === 0}
+            aria-label="Cuộc thi trước"
+            className={`sm:hidden h-10 w-10 rounded-xl border flex items-center justify-center transition ${
+              currentIndex === 0
+                ? 'border-slate-200/70 bg-white/60 text-slate-300'
+                : 'border-[#BAE6FD] bg-white text-[#075985] active:scale-95'
+            }`}
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+
+          <div className="flex items-center justify-center gap-1.5" aria-hidden="true">
+            {Array.from({ length: maxIndex + 1 }).map((_, index) => {
+              const isActive = index === currentIndex;
+              return (
+                <button
+                  key={index}
+                  type="button"
+                  onClick={() => setCurrentIndex(index)}
+                  aria-label={`Chuyển đến nhóm cuộc thi ${index + 1}`}
+                  className={`h-2 sm:h-1.5 rounded-full transition-all duration-300 ${
+                    isActive
+                      ? 'w-6 bg-[#0284C7]'
+                      : 'w-2 bg-slate-200 hover:bg-slate-300'
+                  }`}
+                />
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleNext}
+            disabled={currentIndex >= maxIndex}
+            aria-label="Cuộc thi kế tiếp"
+            className={`sm:hidden h-10 w-10 rounded-xl border flex items-center justify-center transition ${
+              currentIndex >= maxIndex
+                ? 'border-slate-200/70 bg-white/60 text-slate-300'
+                : 'border-[#BAE6FD] bg-white text-[#075985] active:scale-95'
+            }`}
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
         </div>
       )}
     </div>

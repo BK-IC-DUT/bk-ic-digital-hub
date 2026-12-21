@@ -1251,42 +1251,6 @@
   ],
   "sessions": [
     {
-      "id": "ses-tuesday-2026-11-17",
-      "title": "Sinh hoạt định kỳ CLB BK-IC (Thứ Ba 17/11/2026)",
-      "description": "Buổi sinh hoạt định kỳ thứ Ba hằng tuần của CLB Khởi nghiệp và Đổi mới sáng tạo BK-IC.",
-      "targetAudience": "Toàn thể thành viên chính thức",
-      "targetParticipants": "Toàn thể thành viên chính thức",
-      "date": "2026-11-17",
-      "startTime": "17:30",
-      "endTime": "19:00",
-      "location": "Văn phòng BK-IC / Trường Đại học Bách khoa – ĐHĐN",
-      "status": "cancelled",
-      "attendanceStatus": "closed",
-      "unit": "BDH",
-      "isRecurring": true,
-      "recurrenceRule": "FREQ=WEEKLY;BYDAY=TU;TIME=17:30-19:00;TZ=Asia/Ho_Chi_Minh",
-      "category": "general_meeting",
-      "createdById": "system-recurring",
-      "createdByName": "Hệ thống BK-IC (Lịch định kỳ)",
-      "personInChargeId": "usr-admin",
-      "personInChargeName": "Quản trị viên Hệ thống (Admin)",
-      "feedbackStatus": "closed",
-      "cancellationHistory": [
-        {
-          "cancelledBy": "Quản trị viên Hệ thống (Admin)",
-          "cancelledById": "usr-admin",
-          "cancelledAt": "2026-11-15T04:16:47.389Z",
-          "reason": "Chuẩn bị cho Kiện toàn"
-        }
-      ],
-      "feedbackDeadline": "2026-11-18T12:00:00.000Z",
-      "qrIntervalSec": 60,
-      "cancellationReason": "Chuẩn bị cho Kiện toàn",
-      "cancelledBy": "Quản trị viên Hệ thống (Admin)",
-      "cancelledById": "usr-admin",
-      "cancelledAt": "2026-11-15T04:16:47.389Z"
-    },
-    {
       "id": "ses-tuesday-2026-11-24",
       "title": "Sinh hoạt định kỳ CLB BK-IC (Thứ Ba 24/11/2026)",
       "description": "Buổi sinh hoạt định kỳ thứ Ba hằng tuần của CLB Khởi nghiệp và Đổi mới sáng tạo BK-IC.",
@@ -1382,7 +1346,7 @@
       "createdByName": "Hệ thống BK-IC (Lịch định kỳ)",
       "personInChargeId": "usr-admin",
       "personInChargeName": "Quản trị viên Hệ thống (Admin)",
-      "feedbackStatus": "open",
+      "feedbackStatus": "closed",
       "cancellationHistory": [],
       "feedbackDeadline": "2026-12-17T12:00:00.000Z"
     },
@@ -2793,6 +2757,17 @@
   ],
   "exportLogs": [],
   "auditLogs": [
+    {
+      "id": "audit-archive-1797508804790",
+      "timestamp": "2026-12-17T12:00:04.788Z",
+      "actorId": "system-archive-service",
+      "actorName": "Hệ thống tự động BK-IC",
+      "actorRole": "sysadmin",
+      "action": "Lọc & Lưu trữ meeting quá 1 tháng",
+      "targetType": "TrainingSession",
+      "targetId": "multiple",
+      "details": "Đã tự động lưu trữ và lọc khỏi database hoạt động 1 buổi sinh hoạt diễn ra hơn 30 ngày trước (Sinh hoạt định kỳ CLB BK-IC (Thứ Ba 17/11/2026)) để tránh quá tải database."
+    },
     {
       "id": "audit-1797505117328",
       "timestamp": "2026-12-17T10:58:37.328Z",
@@ -12702,7 +12677,7 @@
       1796033454,
       1795397403
     ],
-    "lastRunAt": "2026-12-17T11:06:39.027Z",
+    "lastRunAt": "2026-12-17T11:54:24.771Z",
     "lastError": null
   }
 }

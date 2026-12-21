@@ -256,11 +256,9 @@ async function startServer() {
       if (isSyncingFacebook) return;
       isSyncingFacebook = true;
       try {
-        const { added } = await syncFacebookNews(db.get());
-        if (added > 0) {
-          db.save();
-          console.log(`[FacebookNewsSync] Imported ${added} new fanpage post(s).`);
-        }
+        const { added, changed } = await syncFacebookNews(db.get());
+        if (changed) db.save();
+        if (added > 0) console.log(`[FacebookNewsSync] Imported ${added} new fanpage post(s).`);
       } catch (err: any) {
         console.warn('[FacebookNewsSync] Sync failed:', err?.message || err);
       } finally {
@@ -271,11 +269,26 @@ async function startServer() {
     facebookSyncInterval = setInterval(runFacebookSync, intervalMin * 60 * 1000);
   }
 
+  // Keep-alive for Render's free plan, which stops the service after ~15 minutes without inbound
+  // traffic. Requesting our own public URL counts as traffic. Render sets RENDER_EXTERNAL_URL
+  // automatically; set KEEP_ALIVE_URL on other hosts, or KEEP_ALIVE_ENABLED=false to turn it off.
+  let keepAliveInterval: NodeJS.Timeout | null = null;
+  const keepAliveBase = (process.env.KEEP_ALIVE_URL || process.env.RENDER_EXTERNAL_URL || '').replace(/\/$/, '');
+  if (keepAliveBase && process.env.KEEP_ALIVE_ENABLED !== 'false') {
+    keepAliveInterval = setInterval(() => {
+      fetch(`${keepAliveBase}/healthz`, { signal: AbortSignal.timeout(20000) }).catch((err) => {
+        console.warn('[KeepAlive] Self-ping failed:', err?.message || err);
+      });
+    }, 10 * 60 * 1000);
+    console.log(`[KeepAlive] Self-ping enabled: ${keepAliveBase}/healthz every 10 minutes.`);
+  }
+
   // Graceful shutdown
   const shutdown = (signal: string) => {
     console.log(`[BK-IC Server] Received ${signal}. Saving database and shutting down gracefully...`);
     clearInterval(lifecycleInterval);
     if (facebookSyncInterval) clearInterval(facebookSyncInterval);
+    if (keepAliveInterval) clearInterval(keepAliveInterval);
     db.save();
     db.createBackup();
     server.close(() => {

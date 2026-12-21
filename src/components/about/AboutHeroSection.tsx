@@ -9,38 +9,38 @@ export const AboutHeroSection: React.FC = () => {
   const [introModal, setIntroModal] = useState<DetailInfoData | null>(null);
 
   return (
-    <section id="intro" className="relative scroll-mt-32 pt-2 pb-12 sm:pb-16 border-b border-slate-200/90">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <section id="intro" className="relative scroll-mt-32 pt-0 sm:pt-2 pb-10 sm:pb-16 border-b border-slate-200/90">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
         {/* Left Column */}
-        <div className="lg:col-span-7 space-y-5">
+        <div className="lg:col-span-7 space-y-4 sm:space-y-5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#F0F8FF] border border-[#BAE6FD] text-xs font-mono font-bold text-[#075985]">
-              <span>ĐOÀN TN – HỘI SV TRƯỜNG ĐH BÁCH KHOA (DUT)</span>
+            <span className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-md bg-[#F0F8FF] border border-[#BAE6FD] text-[11px] sm:text-xs font-mono font-bold text-[#075985]">
+              <span>ĐOÀN TN – HỘI SV ĐH BÁCH KHOA (DUT)</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs font-mono text-slate-500">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-200 text-[11px] sm:text-xs font-mono text-slate-500">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               <span>EST. 01/2026</span>
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.025em] text-[#0F172A] leading-[1.14] text-balance">
+          <h2 className="text-[28px] sm:text-4xl lg:text-5xl font-black tracking-[-0.025em] text-[#0F172A] leading-[1.16] sm:leading-[1.14] text-balance">
             {vn('Nơi ý tưởng được khơi nguồn,')}{' '}
             <span className="text-[#0284C7]">{vn('công nghệ được kiến tạo.')}</span>
           </h2>
 
           {/* Verified Metrics Row */}
-          <div className="grid grid-cols-3 gap-3 pt-1">
-            <div className="p-3.5 rounded-xl bg-[#F0F8FF] border border-[#BAE6FD]/80">
-              <span className="text-2xl sm:text-3xl font-black text-[#075985] block font-mono">30</span>
-              <span className="text-xs font-semibold text-slate-600">Thành viên</span>
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+            <div className="p-2.5 sm:p-3.5 rounded-xl bg-[#F0F8FF] border border-[#BAE6FD]/80 text-center sm:text-left">
+              <span className="text-xl sm:text-3xl font-black text-[#075985] block font-mono">30</span>
+              <span className="text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight block mt-0.5">Thành viên</span>
             </div>
-            <div className="p-3.5 rounded-xl bg-[#F0F8FF] border border-[#BAE6FD]/80">
-              <span className="text-2xl sm:text-3xl font-black text-[#0284C7] block font-mono">03</span>
-              <span className="text-xs font-semibold text-slate-600">Ban chuyên trách</span>
+            <div className="p-2.5 sm:p-3.5 rounded-xl bg-[#F0F8FF] border border-[#BAE6FD]/80 text-center sm:text-left">
+              <span className="text-xl sm:text-3xl font-black text-[#0284C7] block font-mono">03</span>
+              <span className="text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight block mt-0.5">Ban chuyên trách</span>
             </div>
-            <div className="p-3.5 rounded-xl bg-[#F0F8FF] border border-[#BAE6FD]/80">
-              <span className="text-2xl sm:text-3xl font-black text-[#0F172A] block font-mono">35</span>
-              <span className="text-xs font-semibold text-slate-600">Đội thi <span className="whitespace-nowrap">BK SHARK</span></span>
+            <div className="p-2.5 sm:p-3.5 rounded-xl bg-[#F0F8FF] border border-[#BAE6FD]/80 text-center sm:text-left">
+              <span className="text-xl sm:text-3xl font-black text-[#0F172A] block font-mono">35</span>
+              <span className="text-[11px] sm:text-xs font-semibold text-slate-600 leading-tight block mt-0.5">Đội <span className="whitespace-nowrap">BK SHARK</span></span>
             </div>
           </div>
 
@@ -64,9 +64,10 @@ export const AboutHeroSection: React.FC = () => {
                   highlight: 'BK-IC – Nơi ý tưởng được khơi nguồn, công nghệ được kiến tạo và tương lai được định hình.'
                 })
               }
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#075985] hover:bg-[#0284C7] text-white text-sm sm:text-base font-bold transition cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#075985] hover:bg-[#0284C7] text-white text-sm sm:text-base font-bold transition cursor-pointer"
             >
               <span>Xem giới thiệu chi tiết</span>
+              <span aria-hidden="true">→</span>
             </button>
           </div>
         </div>

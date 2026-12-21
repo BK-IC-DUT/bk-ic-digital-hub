@@ -126,7 +126,7 @@ export const ActivityNavigation: React.FC = () => {
                 to={tab.to}
                 preventScrollReset={true}
                 onClick={scrollToContentStart}
-                className={`relative flex items-center gap-2 px-4 py-2 rounded-full text-base font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                className={`relative flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   active
                     ? 'text-[#075985]'
                     : 'text-[#475569] hover:text-[#0284C7] hover:bg-[#F0F8FF]'

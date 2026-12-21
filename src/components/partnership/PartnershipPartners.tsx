@@ -8,26 +8,26 @@ interface PartnershipPartnersProps {
 
 export const PartnershipPartners: React.FC<PartnershipPartnersProps> = ({ onRequestClick }) => {
   return (
-    <section className="py-16 md:py-24 bg-white relative" id="incubator-status">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <section className="py-12 md:py-20 bg-white/35 relative" id="incubator-status">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
         {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-sm font-semibold text-emerald-700">
+        <div className="max-w-3xl mx-auto text-center space-y-3 sm:space-y-4">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-semibold text-emerald-700">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
             <span>TRẠNG THÁI TIẾP NHẬN 2026</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#10182D] tracking-tight">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#0F172A] tracking-tight text-balance">
             Cổng Tiếp nhận &amp; Ươm tạo Dự án Sáng tạo
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+          <p className="text-sm sm:text-lg text-slate-600 leading-relaxed font-normal text-pretty">
             BK-IC đang chính thức mở đơn tiếp nhận các dự án, ý tưởng công nghệ và đề tài nghiên cứu từ sinh viên, nhóm nghiên cứu trẻ Trường ĐH Bách khoa – ĐHĐN để đồng hành và hỗ trợ phát triển.
           </p>
         </div>
 
         {/* Status Callout & Transparent Notice */}
-        <div className="max-w-4xl mx-auto rounded-3xl bg-gradient-to-br from-sky-50 via-white to-blue-50/50 border border-sky-200 p-8 sm:p-10 shadow-sm space-y-6">
+        <div className="max-w-4xl mx-auto rounded-2xl sm:rounded-3xl bg-gradient-to-br from-sky-50 via-white to-blue-50/50 border border-sky-200 p-5 sm:p-8 lg:p-10 shadow-sm space-y-5 sm:space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-sky-100">
             <div className="flex items-center gap-3">
               <div>

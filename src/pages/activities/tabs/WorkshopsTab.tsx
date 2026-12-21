@@ -104,11 +104,11 @@ export const WorkshopsTab: React.FC = () => {
       {/* SECTION 2: DANH SÁCH WORKSHOP VÀ BỘ LỌC */}
       <ScrollReveal direction="up" distance={20} delay={0.08} duration={0.6}>
         <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 pb-4">
-            <div className="flex items-center gap-2">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-slate-200/80 pb-4">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
               <button
                 onClick={() => setFilter('all')}
-                className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
+                className={`px-3.5 sm:px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap shrink-0 transition ${
                   filter === 'all'
                     ? 'bg-[#0284C7] text-white shadow-xs'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -118,7 +118,7 @@ export const WorkshopsTab: React.FC = () => {
               </button>
               <button
                 onClick={() => setFilter('upcoming')}
-                className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
+                className={`px-3.5 sm:px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap shrink-0 transition ${
                   filter === 'upcoming'
                     ? 'bg-[#0284C7] text-white shadow-xs'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -128,7 +128,7 @@ export const WorkshopsTab: React.FC = () => {
               </button>
               <button
                 onClick={() => setFilter('completed')}
-                className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
+                className={`px-3.5 sm:px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap shrink-0 transition ${
                   filter === 'completed'
                     ? 'bg-[#0284C7] text-white shadow-xs'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -138,7 +138,7 @@ export const WorkshopsTab: React.FC = () => {
               </button>
             </div>
 
-            <div className="relative max-w-xs w-full">
+            <div className="relative w-full sm:max-w-xs">
               <input
                 type="text"
                 placeholder="Tìm theo chủ đề, diễn giả..."

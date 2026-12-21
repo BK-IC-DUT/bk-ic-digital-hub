@@ -20,42 +20,42 @@ export const BKSharkTab: React.FC = () => {
     <div className="space-y-12 sm:space-y-16">
       {/* SECTION 1: BK SHARK HERO STAGE WITH OFFICIAL FINALS 2026 PHOTO BACKDROP */}
       <ScrollReveal direction="up" distance={20} duration={0.65}>
-        <div className="relative overflow-hidden rounded-3xl border border-[#BAE6FD]/80 shadow-xl shadow-sky-950/15 min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] flex items-center">
+        <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#BAE6FD]/80 shadow-xl shadow-sky-950/15 min-h-[300px] sm:min-h-[420px] lg:min-h-[460px] flex items-end sm:items-center">
           {/* Full-Bleed Finals Backdrop Photo — framed at 50% 62% to showcase stage LED & finalists */}
           <img
             src="/images/bkic/bkshark_finals_2026.jpg"
             alt="Vòng Chung kết Cuộc thi Khởi nghiệp Sinh viên BK SHARK 2026"
             loading="eager"
             decoding="async"
-            className="absolute inset-0 w-full h-full object-cover object-[50%_62%] scale-[1.02] select-none pointer-events-none"
+            className="absolute inset-0 w-full h-full object-cover object-[50%_58%] sm:object-[50%_62%] scale-[1.02] select-none pointer-events-none"
           />
 
           {/* Directional BK-IC Deep-Blue Scrim: high contrast on left copy, vibrant open stage on right */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#05233B]/92 via-[#07426B]/72 to-[#075985]/35 lg:bg-gradient-to-r lg:from-[#05233B]/94 lg:via-[#07426B]/74 lg:to-[#075985]/22 pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-t from-[#05233B]/95 via-[#07426B]/75 to-[#075985]/30 lg:bg-gradient-to-r lg:from-[#05233B]/94 lg:via-[#07426B]/74 lg:to-[#075985]/22 pointer-events-none"
           />
 
-          <div className="relative z-10 w-full p-7 sm:p-10 lg:p-14">
-            <div className="max-w-2xl space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/15 backdrop-blur-md border border-white/25 text-xs font-mono font-bold tracking-[0.12em] text-[#E0F2FE] uppercase">
+          <div className="relative z-10 w-full p-5 sm:p-10 lg:p-14">
+            <div className="max-w-2xl space-y-3.5 sm:space-y-5">
+              <div className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-md bg-white/15 backdrop-blur-md border border-white/25 text-[11px] sm:text-xs font-mono font-bold tracking-[0.12em] text-[#E0F2FE] uppercase">
                 <span>SÂN KHẤU PITCHING • BK-IC DUT</span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-[-0.03em] leading-[1.12] text-white text-balance drop-shadow-xs">
+              <h2 className="text-[26px] sm:text-4xl lg:text-5xl font-black tracking-[-0.03em] leading-[1.14] sm:leading-[1.12] text-white text-balance drop-shadow-xs">
                 <span className="whitespace-nowrap">Ý tưởng lớn.</span>{' '}
                 <span className="text-[#7DD3FC] whitespace-nowrap">Sân khấu lớn.</span>{' '}
                 <span className="whitespace-nowrap">Cơ hội lớn.</span>
               </h2>
 
-              <p className="text-base sm:text-lg text-sky-50/95 leading-relaxed font-normal max-w-xl text-pretty">
+              <p className="text-sm sm:text-lg text-sky-50/95 leading-relaxed font-normal max-w-xl text-pretty">
                 Sự kiện biểu trưng của <span className="whitespace-nowrap">BK-IC</span> — nơi dự án sinh viên đối thoại, phản biện và thuyết phục hội đồng chuyên gia để đón nhận gói bảo trợ ươm tạo.
               </p>
 
-              <div className="pt-2 flex flex-wrap items-center gap-3">
+              <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <Link
                   to="/activities/bk-shark/2026"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-[#E0F2FE] text-[#075985] font-bold text-sm sm:text-base shadow-md shadow-sky-950/20 transition"
+                  className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-[#E0F2FE] text-[#075985] font-bold text-sm sm:text-base shadow-md shadow-sky-950/20 transition"
                 >
                   <span>Khám phá Mùa giải 2026</span>
                   <span aria-hidden="true">→</span>

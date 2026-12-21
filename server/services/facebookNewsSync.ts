@@ -186,6 +186,11 @@ async function downloadImage(url: string, createdTime: number): Promise<string |
   }
 }
 
+function isMissingLocalImage(image: unknown): boolean {
+  if (typeof image !== 'string' || !image.startsWith(`${NEWS_IMAGE_ROUTE}/`)) return false;
+  return !fs.existsSync(path.join(NEWS_IMAGE_DIR, path.basename(image)));
+}
+
 /**
  * Imports fanpage posts that have not been seen before. Mutates `store`; the caller saves.
  * Seen post ids are remembered so a post an admin deleted is not imported again.
@@ -194,7 +199,7 @@ export async function syncFacebookNews(
   store: DatabaseSchema,
   fetchPosts: () => Promise<FacebookPost[]> = fetchFanpagePosts,
   fetchImage: (url: string, createdTime: number) => Promise<string | null> = downloadImage
-): Promise<{ added: number }> {
+): Promise<{ added: number; changed: boolean }> {
   const state = (store.facebookSyncState = store.facebookSyncState || { seenPostIds: [] });
   state.lastRunAt = new Date().toISOString();
 
@@ -210,14 +215,27 @@ export async function syncFacebookNews(
   store.news = store.news || [];
   const seen = new Set<number>(state.seenPostIds);
   let added = 0;
+  let changed = false;
 
   // Oldest first so the newest post ends up at the top of store.news
   for (const post of [...posts].sort((a, b) => a.createdTime - b.createdTime)) {
-    if (seen.has(post.createdTime)) continue;
     const id = `news-fb-${post.createdTime}`;
+    const photo = post.photoURL || post.attachedStory?.photoURL || post.albumPhotoURLs?.[0];
+
+    // Hosts with an ephemeral disk (e.g. Render free) lose downloaded images on every restart:
+    // fetch them again while the post is still in the feed.
+    const existing = store.news.find((n: any) => n.id === id);
+    if (existing && photo && isMissingLocalImage(existing.image)) {
+      const restored = await fetchImage(photo, post.createdTime);
+      if (restored && restored !== existing.image) {
+        existing.image = restored;
+        changed = true;
+      }
+    }
+
+    if (seen.has(post.createdTime)) continue;
     if (!store.news.some((n: any) => n.id === id)) {
       if (!(post.message || post.attachedStory?.message || '').trim()) continue; // photo-only post: nothing to show
-      const photo = post.photoURL || post.attachedStory?.photoURL || post.albumPhotoURLs?.[0];
       const image = (photo && (await fetchImage(photo, post.createdTime))) || FALLBACK_IMAGE;
       store.news.unshift(buildNewsItem(post, image));
       added++;
@@ -226,5 +244,5 @@ export async function syncFacebookNews(
   }
 
   state.seenPostIds = [...seen].sort((a, b) => b - a).slice(0, MAX_SEEN_IDS);
-  return { added };
+  return { added, changed: changed || added > 0 };
 }

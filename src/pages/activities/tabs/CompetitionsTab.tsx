@@ -117,11 +117,11 @@ export const CompetitionsTab: React.FC = () => {
                 )}
 
                 {/* Actions */}
-                <div className="pt-2 flex flex-wrap items-center gap-3">
+                <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
                   {featuredComp.registrationOpen ? (
                     <button
                       onClick={() => setRegisteringComp(featuredComp)}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition shadow-xs"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition shadow-xs"
                     >
                       <span>Đăng ký Đội thi ngay</span>
                     </button>
@@ -129,7 +129,7 @@ export const CompetitionsTab: React.FC = () => {
 
                   <Link
                     to={`/activities/competitions/${featuredComp.slug}`}
-                    className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition shadow-xs"
+                    className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition shadow-xs"
                   >
                     <span>Xem thể lệ &amp; Kết quả</span>
                   </Link>
@@ -139,7 +139,7 @@ export const CompetitionsTab: React.FC = () => {
                       href={featuredComp.infoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold text-sm hover:border-[#0284C7] hover:text-[#0284C7] transition"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold text-sm hover:border-[#0284C7] hover:text-[#0284C7] transition"
                     >
                       <span>Bài viết chính thức</span>
                     </a>
@@ -169,7 +169,7 @@ export const CompetitionsTab: React.FC = () => {
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
 
               {/* Search Input */}
-              <div className="relative max-w-xs w-full">
+              <div className="relative w-full sm:max-w-xs">
                 <input
                   type="text"
                   placeholder="Tìm tên cuộc thi, AI, STEAM, cấp..."

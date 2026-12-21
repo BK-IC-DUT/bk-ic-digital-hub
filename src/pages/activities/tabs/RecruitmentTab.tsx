@@ -78,11 +78,11 @@ export const RecruitmentTab: React.FC = () => {
               </div>
 
               {/* CTAs */}
-              <div className="pt-2 flex flex-wrap items-center gap-3">
+              <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
                 {isOpen ? (
                   <Link
                     to="/join"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition shadow-xs"
+                    className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition shadow-xs"
                   >
                     <span>Nộp đơn Ứng tuyển Ngay</span>
                   </Link>
@@ -91,7 +91,7 @@ export const RecruitmentTab: React.FC = () => {
                     href={fanpageUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition shadow-xs"
+                    className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition shadow-xs"
                   >
                     <span>Theo dõi Fanpage BK-IC</span>
                   </a>
@@ -99,7 +99,7 @@ export const RecruitmentTab: React.FC = () => {
 
                 <Link
                   to="/join"
-                  className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition"
+                  className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold text-sm hover:bg-slate-50 transition"
                 >
                   <span>Tra cứu trạng thái hồ sơ</span>
                 </Link>

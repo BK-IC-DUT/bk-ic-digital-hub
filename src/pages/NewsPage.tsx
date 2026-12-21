@@ -85,11 +85,11 @@ export const NewsPage: React.FC = () => {
           </div>
 
           {contentTypes.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0 sm:flex-wrap">
               <button
                 type="button"
                 onClick={() => setSelectedType('all')}
-                className={`px-3 py-1.5 rounded-lg text-sm font-bold transition cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-sm font-bold whitespace-nowrap shrink-0 transition cursor-pointer ${
                   selectedType === 'all'
                     ? 'bg-[#075985] text-white'
                     : 'bg-[#F0F8FF] text-[#075985] hover:bg-[#E0F2FE]'
@@ -102,7 +102,7 @@ export const NewsPage: React.FC = () => {
                   key={type}
                   type="button"
                   onClick={() => setSelectedType(type)}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-bold transition cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-sm font-bold whitespace-nowrap shrink-0 transition cursor-pointer ${
                     selectedType === type
                       ? 'bg-[#075985] text-white'
                       : 'bg-[#F0F8FF] text-[#075985] hover:bg-[#E0F2FE]'

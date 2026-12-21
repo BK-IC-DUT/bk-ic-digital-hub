@@ -56,25 +56,25 @@ export const HomePage: React.FC = () => {
       {/* ========================================================================= */}
       <section
         id="hero"
-        className="relative bg-gradient-to-b from-transparent via-transparent to-[#F0F8FF]/45 pt-14 sm:pt-22 lg:pt-28 pb-10 sm:pb-16 overflow-hidden"
+        className="relative bg-gradient-to-b from-transparent via-transparent to-[#F0F8FF]/45 pt-10 sm:pt-22 lg:pt-28 pb-8 sm:pb-16 overflow-hidden"
       >
         {/* Soft Ambient Luminous Halo */}
         <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[780px] h-[420px] bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.14)_0%,rgba(224,242,254,0.08)_50%,transparent_75%)] pointer-events-none z-0" />
 
         {/* Centered Editorial Copy */}
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-7">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5 sm:space-y-7">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-[#BAE6FD] shadow-2xs"
+            className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-[#BAE6FD] shadow-2xs"
           >
             <img
               src="/images/bkic/bkic_logo.jpg"
               alt="BK-IC"
-              className="h-5 w-5 rounded-full object-contain"
+              className="h-4 w-4 sm:h-5 sm:w-5 rounded-full object-contain"
             />
-            <span className="text-sm sm:text-base font-semibold text-[#075985]">
+            <span className="text-xs sm:text-base font-semibold text-[#075985]">
               Bách Khoa Innovation Club • DUT
             </span>
           </motion.div>
@@ -83,7 +83,7 @@ export const HomePage: React.FC = () => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="text-[clamp(2.5rem,5.4vw,4.75rem)] font-black tracking-[-0.035em] leading-[1.06] text-[#0F172A] text-balance"
+            className="text-[clamp(2.25rem,5.4vw,4.75rem)] font-black tracking-[-0.035em] leading-[1.08] sm:leading-[1.06] text-[#0F172A] text-balance"
           >
             <span className="block">{vn('Khơi nguồn ý tưởng.')}</span>
             <span className="block bg-gradient-to-r from-[#075985] via-[#0284C7] to-[#38BDF8] bg-clip-text text-transparent pb-1">
@@ -95,30 +95,30 @@ export const HomePage: React.FC = () => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="text-lg sm:text-xl text-[#334155] font-normal leading-relaxed max-w-2xl mx-auto text-pretty"
+            className="text-base sm:text-xl text-[#334155] font-normal leading-relaxed max-w-2xl mx-auto text-pretty"
           >
             Hệ sinh thái đổi mới sáng tạo và khởi nghiệp sinh viên{' '}
             <span className="whitespace-nowrap">Trường ĐH Bách khoa</span> –{' '}
             <span className="whitespace-nowrap">Đại học Đà Nẵng.</span>
           </motion.p>
 
-          {/* Iconic Antigravity Pill CTAs */}
+          {/* Iconic Antigravity Pill CTAs (Full-width clean stack on phones, inline on sm+) */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-wrap items-center justify-center gap-3.5 pt-2"
+            className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-3.5 pt-1 sm:pt-2 max-w-sm sm:max-w-none mx-auto"
           >
             <Link
               to="/about"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0F172A] hover:bg-[#0284C7] text-white text-base sm:text-lg font-semibold shadow-lg shadow-slate-900/10 transition-all duration-250 group"
+              className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#0F172A] hover:bg-[#0284C7] text-white text-base sm:text-lg font-semibold shadow-lg shadow-slate-900/10 transition-all duration-250 group"
             >
               <span>Tìm hiểu BK-IC</span>
             </Link>
 
             <Link
               to="/activities/tuyen-thanh-vien"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 hover:border-[#0284C7] text-[#0F172A] hover:text-[#0284C7] text-base sm:text-lg font-semibold transition-all duration-250 group"
+              className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 hover:border-[#0284C7] text-[#0F172A] hover:text-[#0284C7] text-base sm:text-lg font-semibold transition-all duration-250 group"
             >
               <span>Tham gia cùng chúng tôi</span>
             </Link>
@@ -128,12 +128,12 @@ export const HomePage: React.FC = () => {
         {/* ===================================================================== */}
         {/* SCROLL-DRIVEN EXPANDING VISUAL SHOWCASE STAGE                         */}
         {/* ===================================================================== */}
-        <div ref={stageRef} className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 sm:mt-18">
+        <div ref={stageRef} className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-9 sm:mt-16">
           <motion.div
             style={{ scale: stageScale, opacity: stageOpacity }}
-            className="rounded-[28px] sm:rounded-[36px] bg-white p-2 sm:p-3 border border-[#BAE6FD]/80 shadow-2xl shadow-sky-900/10"
+            className="rounded-3xl sm:rounded-[36px] bg-white p-1.5 sm:p-3 border border-[#BAE6FD]/80 shadow-xl sm:shadow-2xl shadow-sky-900/10"
           >
-            <div className="relative aspect-[16/9] sm:aspect-[21/10] w-full rounded-[22px] sm:rounded-[28px] overflow-hidden bg-[#F0F8FF]">
+            <div className="relative aspect-[4/3] sm:aspect-[21/10] w-full rounded-[20px] sm:rounded-[28px] overflow-hidden bg-[#F0F8FF]">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={currentScene.id}
@@ -147,20 +147,20 @@ export const HomePage: React.FC = () => {
                 />
               </AnimatePresence>
 
-              <div className="absolute inset-0 bg-gradient-to-t from-[#075985]/80 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#075985]/85 via-[#075985]/20 to-transparent pointer-events-none" />
 
-              {/* Bottom Caption & Scene Switcher Pills */}
-              <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-7 right-4 sm:right-7 flex flex-col md:flex-row md:items-end justify-between gap-4">
+              {/* Bottom Caption & Desktop Scene Switcher Pills */}
+              <div className="absolute bottom-3.5 sm:bottom-6 left-4 sm:left-7 right-4 sm:right-7 flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <Link to={currentScene.to} className="group text-white max-w-xl">
-                  <div className="text-xl sm:text-3xl font-black leading-snug group-hover:text-[#BAE6FD] transition">
+                  <div className="text-lg sm:text-3xl font-black leading-snug group-hover:text-[#BAE6FD] transition">
                     {currentScene.label}
                   </div>
-                  <div className="text-sm sm:text-base text-sky-100/95 mt-0.5">
+                  <div className="text-xs sm:text-base text-sky-100/95 mt-0.5 line-clamp-2">
                     {currentScene.caption}
                   </div>
                 </Link>
 
-                <div className="flex flex-wrap items-center gap-1.5 bg-white/15 backdrop-blur-md p-1.5 rounded-full border border-white/25 w-fit">
+                <div className="hidden md:flex flex-wrap items-center gap-1.5 bg-white/15 backdrop-blur-md p-1.5 rounded-full border border-white/25 w-fit">
                   {HERO_SCENES.map((scene, idx) => (
                     <button
                       key={scene.id}
@@ -178,21 +178,39 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
             </div>
+
+            {/* Mobile Clean Segmented Scene Switcher Below Photo (Keeps photo unobstructed on phones) */}
+            <div className="md:hidden grid grid-cols-3 gap-1 mt-2 p-1 rounded-2xl bg-[#F0F8FF] border border-[#BAE6FD]/70">
+              {HERO_SCENES.map((scene, idx) => (
+                <button
+                  key={scene.id}
+                  type="button"
+                  onClick={() => setActiveSceneIdx(idx)}
+                  className={`min-h-[38px] px-2 py-1.5 rounded-xl text-xs font-bold leading-tight transition cursor-pointer ${
+                    idx === activeSceneIdx
+                      ? 'bg-white text-[#075985] shadow-xs'
+                      : 'text-slate-500 hover:text-[#075985]'
+                  }`}
+                >
+                  {scene.label}
+                </button>
+              ))}
+            </div>
           </motion.div>
 
-          {/* Clean Verified Metrics Row */}
-          <div className="mt-10 grid grid-cols-3 gap-6 max-w-2xl mx-auto text-center">
-            <div>
-              <div className="text-4xl sm:text-5xl font-black text-[#0F172A] font-mono">30</div>
-              <div className="text-sm sm:text-base text-slate-500 mt-1">Thành viên</div>
+          {/* Clean Verified Metrics Row (Frosted compact tiles on mobile, airy open row on desktop) */}
+          <div className="mt-6 sm:mt-10 grid grid-cols-3 gap-2.5 sm:gap-6 max-w-2xl mx-auto text-center">
+            <div className="rounded-2xl sm:rounded-none bg-white/85 sm:bg-transparent border border-[#BAE6FD]/70 sm:border-0 py-3 px-2 sm:p-0 shadow-2xs sm:shadow-none">
+              <div className="text-2xl sm:text-5xl font-black text-[#0F172A] font-mono">30</div>
+              <div className="text-xs sm:text-base text-slate-500 mt-0.5 sm:mt-1 leading-tight">Thành viên</div>
             </div>
-            <div>
-              <div className="text-4xl sm:text-5xl font-black text-[#0284C7] font-mono">35</div>
-              <div className="text-sm sm:text-base text-slate-500 mt-1">Đội thi BK SHARK</div>
+            <div className="rounded-2xl sm:rounded-none bg-white/85 sm:bg-transparent border border-[#BAE6FD]/70 sm:border-0 py-3 px-2 sm:p-0 shadow-2xs sm:shadow-none">
+              <div className="text-2xl sm:text-5xl font-black text-[#0284C7] font-mono">35</div>
+              <div className="text-xs sm:text-base text-slate-500 mt-0.5 sm:mt-1 leading-tight">Đội <span className="whitespace-nowrap">BK SHARK</span></div>
             </div>
-            <div>
-              <div className="text-4xl sm:text-5xl font-black text-[#075985] font-mono">05</div>
-              <div className="text-sm sm:text-base text-slate-500 mt-1">Lĩnh vực trọng tâm</div>
+            <div className="rounded-2xl sm:rounded-none bg-white/85 sm:bg-transparent border border-[#BAE6FD]/70 sm:border-0 py-3 px-2 sm:p-0 shadow-2xs sm:shadow-none">
+              <div className="text-2xl sm:text-5xl font-black text-[#075985] font-mono">05</div>
+              <div className="text-xs sm:text-base text-slate-500 mt-0.5 sm:mt-1 leading-tight">Lĩnh vực</div>
             </div>
           </div>
         </div>

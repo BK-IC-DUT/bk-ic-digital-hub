@@ -35,7 +35,7 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
     <div className="relative">
       <section
         className={`relative bg-gradient-to-b from-[#E0F2FE]/55 via-[#F0F8FF]/40 to-transparent text-[#0F172A] overflow-hidden border-b border-[#BAE6FD]/60 ${
-          compact ? 'pt-14 sm:pt-18 pb-10 sm:pb-12' : 'pt-18 sm:pt-24 pb-12 sm:pb-16'
+          compact ? 'pt-9 pb-7 sm:pt-18 sm:pb-12' : 'pt-11 pb-8 sm:pt-24 sm:pb-16'
         }`}
       >
         {/* Soft Luminous Sky Ambient Halos (Global Antigravity Particles Shine Through) */}
@@ -66,9 +66,9 @@ export const PageHeroBanner: React.FC<PageHeroBannerProps> = ({
           )}
 
           {/* Large Confident Display Headline */}
-          <div className="space-y-4 max-w-4xl">
+          <div className="space-y-3 sm:space-y-4 max-w-4xl">
             <ScrollReveal direction="up" distance={18} delay={0.06} duration={0.55}>
-              <h1 className={`${large ? 'text-4xl sm:text-5xl lg:text-6xl' : 'text-3xl sm:text-4xl lg:text-5xl'} font-black tracking-[-0.03em] leading-[1.1] text-[#0F172A] text-balance`}>
+              <h1 className={`${large ? 'text-[34px] sm:text-5xl lg:text-6xl' : 'text-3xl sm:text-4xl lg:text-5xl'} font-black tracking-[-0.03em] leading-[1.1] text-[#0F172A] text-balance`}>
                 {title ? <>{vn(title)} </> : null}
                 {titleHighlight && (
                   <span className="bg-gradient-to-r from-[#075985] via-[#0284C7] to-[#38BDF8] bg-clip-text text-transparent block sm:inline">

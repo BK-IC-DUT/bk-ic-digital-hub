@@ -91,20 +91,83 @@ export const HubOverviewSection: React.FC = () => {
   return (
     <section
       id="overview"
-      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24"
+      className="relative py-14 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24"
     >
       {/* Generous Antigravity Section Header */}
-      <div className="max-w-3xl space-y-3.5 mb-14 sm:mb-16">
-        <span className="text-sm font-mono font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
+      <div className="max-w-3xl space-y-3 mb-8 sm:mb-14 lg:mb-16">
+        <span className="text-xs sm:text-sm font-mono font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
           Lĩnh vực hoạt động
         </span>
-        <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-black tracking-[-0.03em] leading-[1.12] text-[#0F172A] text-balance">
+        <h2 className="text-2xl sm:text-4xl lg:text-[48px] font-black tracking-[-0.03em] leading-[1.14] sm:leading-[1.12] text-[#0F172A] text-balance">
           {vn('Bốn trụ cột kiến tạo hệ sinh thái đổi mới sáng tạo.')}
         </h2>
       </div>
 
-      {/* Signature Sticky-Visual Narrative Split */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      {/* MOBILE / TABLET (< lg): Purpose-Built Interactive Visual Card + Pill Switcher */}
+      <div className="lg:hidden space-y-4">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          {NARRATIVE_DOMAINS.map((domain, idx) => {
+            const isActive = idx === activeIdx;
+            return (
+              <button
+                key={domain.num}
+                type="button"
+                onClick={() => setActiveIdx(idx)}
+                className={`inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 border transition cursor-pointer ${
+                  isActive
+                    ? 'bg-[#075985] text-white border-[#075985] shadow-xs'
+                    : 'bg-white text-[#334155] border-slate-200/90 hover:border-[#0284C7]'
+                }`}
+              >
+                <span className={`font-mono ${isActive ? 'text-[#7DD3FC]' : 'text-[#0284C7]'}`}>
+                  {domain.num}
+                </span>
+                <span>{domain.tag}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => openModal(activeDomain)}
+          className="group w-full text-left rounded-3xl overflow-hidden bg-white border border-[#BAE6FD]/80 shadow-lg shadow-sky-900/5 cursor-pointer"
+        >
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F0F8FF]">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={activeDomain.num}
+                src={activeDomain.image}
+                alt={activeDomain.title}
+                initial={{ opacity: 0, scale: 1.04 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                className="w-full h-full object-cover"
+              />
+            </AnimatePresence>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#075985]/70 via-transparent to-transparent pointer-events-none" />
+            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/95 text-[#075985] text-xs font-mono font-bold shadow-xs">
+              {activeDomain.num} / {activeDomain.tag}
+            </span>
+          </div>
+
+          <div className="p-5 flex items-end justify-between gap-4">
+            <div className="space-y-1">
+              <h3 className="text-xl font-black text-[#0F172A] leading-snug text-balance">
+                {vn(activeDomain.title)}
+              </h3>
+              <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#0284C7]">
+                <span>Xem chi tiết</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      {/* DESKTOP (>= lg): Signature Sticky-Visual Narrative Split (Unchanged) */}
+      <div className="hidden lg:grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         {/* Left: Interactive Typographic Chapters (5 cols) */}
         <div className="lg:col-span-5 divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
           {NARRATIVE_DOMAINS.map((domain, idx) => {

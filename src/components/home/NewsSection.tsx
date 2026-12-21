@@ -46,33 +46,33 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ items: itemsProp }) =>
   return (
     <section
       id="news"
-      className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24 border-t border-slate-200/70"
+      className="relative py-14 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24 border-t border-slate-200/70"
     >
       <div className="absolute top-1/4 -right-24 w-[600px] pointer-events-none -z-10 opacity-15">
         <GlowingLightTrails variant="section-flow" />
       </div>
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-14">
-        <div className="space-y-3">
-          <span className="text-sm font-mono font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-8 sm:mb-14">
+        <div className="space-y-2 sm:space-y-3">
+          <span className="text-xs sm:text-sm font-mono font-semibold uppercase tracking-[0.14em] text-[#0284C7]">
             Bản tin BK-IC
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-black tracking-[-0.03em] leading-[1.12] text-[#0F172A] text-balance">
+          <h2 className="text-2xl sm:text-4xl lg:text-[48px] font-black tracking-[-0.03em] leading-[1.12] text-[#0F172A] text-balance">
             Tin tức Mới nhất
           </h2>
         </div>
 
         <Link
           to="/news"
-          className="inline-flex items-center gap-1.5 text-base font-semibold text-[#0F172A] hover:text-[#0284C7] transition group shrink-0 pb-1"
+          className="inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-[#0284C7] sm:text-[#0F172A] hover:text-[#0284C7] transition group shrink-0 pb-1"
         >
           <span>Xem tất cả bài viết</span>
           <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
         </Link>
       </div>
 
-      {/* Pure Editorial Hairline List */}
+      {/* Pure Editorial Hairline List (Thumbnail visible on mobile too for rich scannability) */}
       <div className="border-t border-slate-200/90 divide-y divide-slate-200/90">
         {sortedItems.map((story, idx) => (
           <motion.button
@@ -83,28 +83,32 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ items: itemsProp }) =>
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
             onClick={() => setSelectedNews(story)}
-            className="group w-full text-left py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-center hover:bg-[#F0F8FF]/50 px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-2xl transition-colors cursor-pointer"
+            className="group w-full text-left py-4 sm:py-6 md:py-7 flex items-center justify-between gap-3.5 md:grid md:grid-cols-12 md:gap-6 hover:bg-[#F0F8FF]/50 px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-2xl transition-colors cursor-pointer"
           >
-            {/* Meta (3 cols) */}
-            <div className="md:col-span-3 flex items-center md:flex-col md:items-start gap-3 md:gap-1">
-              <span className="text-sm sm:text-base font-mono text-slate-400">
-                {story.publishedAt}
-              </span>
-              <span className="text-sm font-semibold text-[#0284C7]">
-                {story.category}
-              </span>
+            {/* Mobile Left Text Stack / Desktop Columns */}
+            <div className="flex-1 min-w-0 md:contents space-y-1.5 md:space-y-0">
+              {/* Meta (3 cols on md+) */}
+              <div className="md:col-span-3 flex items-center md:flex-col md:items-start gap-2 md:gap-1">
+                <span className="text-xs sm:text-sm md:text-base font-mono text-slate-400">
+                  {story.publishedAt}
+                </span>
+                <span className="text-slate-300 md:hidden">•</span>
+                <span className="text-xs sm:text-sm font-semibold text-[#0284C7] truncate">
+                  {story.category}
+                </span>
+              </div>
+
+              {/* Large Readable Headline (7 cols on md+) */}
+              <div className="md:col-span-7">
+                <h3 className="text-base sm:text-xl lg:text-2xl font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug line-clamp-2 md:line-clamp-none text-balance">
+                  {vn(story.title)}
+                </h3>
+              </div>
             </div>
 
-            {/* Large Readable Headline (7 cols) */}
-            <div className="md:col-span-7">
-              <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors leading-snug text-balance">
-                {vn(story.title)}
-              </h3>
-            </div>
-
-            {/* Thumbnail & Glide Arrow (2 cols) */}
-            <div className="md:col-span-2 flex items-center justify-between md:justify-end gap-4">
-              <div className="w-20 h-14 rounded-xl overflow-hidden bg-[#F0F8FF] shrink-0 hidden sm:block">
+            {/* Thumbnail (visible on mobile & desktop) */}
+            <div className="shrink-0 md:col-span-2 flex items-center justify-end">
+              <div className="w-18 h-14 sm:w-20 sm:h-14 rounded-xl overflow-hidden bg-[#F0F8FF] border border-slate-200/70 shrink-0">
                 {!imageErrorMap[story.id] ? (
                   <img
                     src={story.image}

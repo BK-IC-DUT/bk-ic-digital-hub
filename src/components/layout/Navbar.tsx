@@ -45,6 +45,16 @@ export const Navbar: React.FC = () => {
     setPartnershipDropdown(false);
   }, [location.pathname]);
 
+  // Prevent background page scroll while mobile drawer is open
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileMenuOpen]);
+
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (activitiesRef.current && !activitiesRef.current.contains(event.target as Node)) {
@@ -102,8 +112,8 @@ export const Navbar: React.FC = () => {
         <div
           className={`mx-auto pointer-events-auto flex h-16 items-center transition-[width,border-radius,padding,transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none will-change-[width,border-radius,padding] ${
             scrolled
-              ? 'w-[100%] translate-y-0 rounded-[0px] border border-b-[#BAE6FD]/80 border-t-transparent border-x-transparent bg-white/95 lg:backdrop-blur-xl shadow-xs px-5 sm:px-8 lg:px-12'
-              : 'w-[94%] sm:w-[88%] lg:w-[82%] translate-y-2 rounded-2xl border border-[#BAE6FD]/80 bg-white/90 lg:backdrop-blur-xl shadow-md shadow-sky-900/5 px-5 sm:px-7 lg:px-8'
+              ? 'w-[100%] translate-y-0 rounded-[0px] border border-b-[#BAE6FD]/80 border-t-transparent border-x-transparent bg-white/95 lg:backdrop-blur-xl shadow-xs px-4 sm:px-8 lg:px-12'
+              : 'w-[94%] sm:w-[88%] lg:w-[82%] translate-y-2 rounded-2xl border border-[#BAE6FD]/80 bg-white/90 lg:backdrop-blur-xl shadow-md shadow-sky-900/5 px-4 sm:px-7 lg:px-8'
           }`}
         >
           {/* DESKTOP VIEW (>= 1024px) */}
@@ -336,8 +346,9 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="rounded-xl p-2 text-[#334155] hover:bg-[#F0F8FF] transition cursor-pointer"
+                className="h-10 w-10 rounded-xl flex items-center justify-center text-[#334155] hover:bg-[#F0F8FF] active:scale-95 transition cursor-pointer"
                 aria-label="Mở menu điều hướng"
+                aria-expanded={mobileMenuOpen}
               >
                 {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>
@@ -346,57 +357,66 @@ export const Navbar: React.FC = () => {
         </div>
       </header>
 
-      {/* MOBILE DRAWER */}
+      {/* MOBILE DRAWER (Safe-Area Aware + Backdrop Dismiss + Compact 2-Col Submenu) */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 top-16 z-40 bg-[#075985]/25 backdrop-blur-xs lg:hidden animate-in fade-in duration-200">
+        <div
+          style={{ top: 'calc(4rem + env(safe-area-inset-top, 0px))' }}
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-x-0 bottom-0 z-40 bg-[#051B30]/35 backdrop-blur-xs lg:hidden animate-in fade-in duration-200"
+        >
           <div
+            onClick={(e) => e.stopPropagation()}
             style={{ paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom, 0px))' }}
-            className="h-full max-w-sm ml-auto bg-white p-6 shadow-2xl flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-250 border-l border-[#BAE6FD]"
+            className="h-full w-[88%] max-w-sm ml-auto bg-white p-5 shadow-2xl flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-250 border-l border-[#BAE6FD]/80"
           >
-            <div className="space-y-5">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
-                <span className="text-sm font-bold uppercase tracking-wider text-[#075985]">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <span className="text-xs font-mono font-bold uppercase tracking-[0.14em] text-[#075985]">
                   Điều hướng BK-IC
                 </span>
                 <button
+                  type="button"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:bg-[#F0F8FF] cursor-pointer"
+                  aria-label="Đóng menu"
+                  className="h-9 w-9 rounded-xl flex items-center justify-center text-slate-400 hover:bg-[#F0F8FF] hover:text-[#075985] cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <Link
                   to="/about"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`block p-3 rounded-xl text-lg font-semibold transition ${
-                    isAboutActive ? 'bg-[#F0F8FF] text-[#0284C7]' : 'text-[#0F172A] hover:bg-[#F0F8FF]/60'
+                  className={`flex items-center justify-between min-h-[44px] px-3.5 py-2.5 rounded-xl text-base font-bold transition ${
+                    isAboutActive ? 'bg-[#E0F2FE] text-[#075985]' : 'text-[#0F172A] hover:bg-[#F0F8FF]'
                   }`}
                 >
-                  Về BK-IC
+                  <span>Về BK-IC</span>
+                  <span aria-hidden="true" className="text-slate-300">→</span>
                 </Link>
 
-                <div className="rounded-xl border border-[#E0F2FE] bg-[#F0F8FF]/50 p-2.5 space-y-1">
+                <div className="rounded-2xl border border-[#BAE6FD]/70 bg-[#F0F8FF]/55 p-3 space-y-2">
                   <Link
                     to="/activities"
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`block p-2 rounded-lg text-lg font-semibold ${
+                    className={`flex items-center justify-between px-1.5 py-1 rounded-lg text-base font-bold ${
                       isActivitiesActive ? 'text-[#0284C7]' : 'text-[#0F172A]'
                     }`}
                   >
-                    Hoạt động
+                    <span>Hoạt động</span>
+                    <span className="text-xs font-mono text-[#0284C7]">6 mục</span>
                   </Link>
-                  <div className="pl-2 pt-1 space-y-0.5 border-t border-[#BAE6FD]/60">
+                  <div className="grid grid-cols-2 gap-1.5 pt-1.5 border-t border-[#BAE6FD]/60">
                     {activitySubItems.map((item) => (
                       <Link
                         key={item.to}
                         to={item.to}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`block px-3 py-2 rounded-lg text-base transition ${
+                        className={`flex items-center min-h-[40px] px-2.5 py-2 rounded-xl text-[13px] font-semibold leading-tight transition ${
                           location.pathname === item.to
-                            ? 'bg-[#0284C7] text-white font-semibold'
-                            : 'text-[#334155] hover:bg-white hover:text-[#0284C7]'
+                            ? 'bg-[#0284C7] text-white shadow-2xs'
+                            : 'bg-white/90 text-[#334155] border border-slate-200/70 hover:border-[#0284C7] hover:text-[#0284C7]'
                         }`}
                       >
                         {item.label}
@@ -408,41 +428,44 @@ export const Navbar: React.FC = () => {
                 <Link
                   to="/news"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`block p-3 rounded-xl text-lg font-semibold transition ${
-                    isNewsActive ? 'bg-[#F0F8FF] text-[#0284C7]' : 'text-[#0F172A] hover:bg-[#F0F8FF]/60'
+                  className={`flex items-center justify-between min-h-[44px] px-3.5 py-2.5 rounded-xl text-base font-bold transition ${
+                    isNewsActive ? 'bg-[#E0F2FE] text-[#075985]' : 'text-[#0F172A] hover:bg-[#F0F8FF]'
                   }`}
                 >
-                  Tin tức
+                  <span>Tin tức</span>
+                  <span aria-hidden="true" className="text-slate-300">→</span>
                 </Link>
 
                 <Link
                   to="/partnership"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`block p-3 rounded-xl text-lg font-semibold transition ${
-                    isPartnershipActive ? 'bg-[#F0F8FF] text-[#0284C7]' : 'text-[#0F172A] hover:bg-[#F0F8FF]/60'
+                  className={`flex items-center justify-between min-h-[44px] px-3.5 py-2.5 rounded-xl text-base font-bold transition ${
+                    isPartnershipActive ? 'bg-[#E0F2FE] text-[#075985]' : 'text-[#0F172A] hover:bg-[#F0F8FF]'
                   }`}
                 >
-                  Hợp tác
+                  <span>Hợp tác</span>
+                  <span aria-hidden="true" className="text-slate-300">→</span>
                 </Link>
               </div>
             </div>
 
-            <div className="pt-5 border-t border-slate-100 space-y-2.5">
+            <div className="pt-4 border-t border-slate-100 space-y-2.5">
               {currentUser ? (
                 <>
                   <Link
                     to={currentRole === 'admin' || currentRole === 'sysadmin' ? '/admin' : '/portal'}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block w-full py-3 text-center bg-[#0284C7] text-white rounded-xl text-base font-bold"
+                    className="flex items-center justify-center min-h-[46px] w-full py-3 text-center bg-[#075985] text-white rounded-xl text-base font-bold"
                   >
                     {currentRole === 'admin' || currentRole === 'sysadmin' ? 'Mở Bảng Quản trị' : 'Mở Member Portal'}
                   </Link>
                   <button
+                    type="button"
                     onClick={() => {
                       logout();
                       setMobileMenuOpen(false);
                     }}
-                    className="block w-full py-2.5 text-center border border-slate-200 text-[#334155] rounded-xl text-base font-semibold cursor-pointer"
+                    className="flex items-center justify-center min-h-[44px] w-full py-2.5 text-center border border-slate-200 text-[#334155] rounded-xl text-base font-semibold cursor-pointer"
                   >
                     Đăng xuất
                   </button>
@@ -452,14 +475,14 @@ export const Navbar: React.FC = () => {
                   <Link
                     to="/activities/tuyen-thanh-vien"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block w-full py-3 text-center bg-gradient-to-r from-[#0284C7] to-[#38BDF8] text-white rounded-xl text-base font-bold"
+                    className="flex items-center justify-center min-h-[46px] w-full py-3 text-center bg-gradient-to-r from-[#0284C7] to-[#38BDF8] text-white rounded-xl text-base font-bold shadow-sm shadow-sky-500/20"
                   >
                     Tham gia BK-IC
                   </Link>
                   <Link
                     to="/login"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block w-full py-2.5 text-center border border-[#BAE6FD] bg-[#F0F8FF] text-[#075985] rounded-xl text-base font-semibold"
+                    className="flex items-center justify-center min-h-[44px] w-full py-2.5 text-center border border-[#BAE6FD] bg-[#F0F8FF] text-[#075985] rounded-xl text-base font-semibold"
                   >
                     Đăng nhập Thành viên
                   </Link>
