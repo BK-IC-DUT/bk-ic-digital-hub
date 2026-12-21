@@ -52,27 +52,38 @@ async function startServer() {
   // Trust proxy for secure cookies and reverse proxies (Nginx, Caddy, Cloudflare, Traefik, Cloud Run)
   app.set('trust proxy', 1);
 
-  // CORS Configuration - Restrict origins in production, support APP_URL and CORS_ORIGIN
+  // CORS Configuration - Always allow same-origin requests (required for ES modules & custom domains)
+  // plus explicitly configured APP_URL, RENDER_EXTERNAL_URL, and CORS_ORIGIN origins.
   const allowedOrigins = [
     process.env.APP_URL?.replace(/\/$/, ''),
     process.env.VITE_APP_URL?.replace(/\/$/, ''),
+    process.env.RENDER_EXTERNAL_URL?.replace(/\/$/, ''),
     ...(process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',').map(s => s.trim().replace(/\/$/, '')) : [])
   ].filter(Boolean) as string[];
 
-  app.use(cors({
-    origin: (origin, callback) => {
-      // Allow requests with no origin (mobile apps, curl, server-to-server)
-      if (!origin) return callback(null, true);
-      // In development, allow localhost origins
-      if (!isProduction && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
-        return callback(null, true);
+  app.use(cors((req, callback) => {
+    const origin = req.header('Origin');
+    // Allow requests with no origin (navigation, mobile apps, curl, server-to-server)
+    if (!origin) return callback(null, { origin: true, credentials: true });
+
+    // Always allow same-origin requests (e.g. ES <script type="module"> & API calls on custom domains like bkic.studio)
+    const requestHost = (req.header('X-Forwarded-Host') || req.header('Host') || '').split(',')[0].trim().toLowerCase();
+    try {
+      if (requestHost && new URL(origin).host.toLowerCase() === requestHost) {
+        return callback(null, { origin: true, credentials: true });
       }
-      if (allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-      return callback(new Error(`CORS policy does not allow access from origin ${origin}`));
-    },
-    credentials: true
+    } catch {
+      // Ignore malformed origin URL
+    }
+
+    // In development, allow localhost origins
+    if (!isProduction && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+      return callback(null, { origin: true, credentials: true });
+    }
+    if (allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+      return callback(null, { origin: true, credentials: true });
+    }
+    return callback(new Error(`CORS policy does not allow access from origin ${origin}`));
   }));
 
   // Gzip/Brotli text responses (JS, CSS, HTML, JSON): cuts transfer size ~70% on slow networks
