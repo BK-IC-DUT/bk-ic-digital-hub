@@ -412,10 +412,19 @@ export const AdminApplicationsPage: React.FC = () => {
       'Mã hồ sơ',
       'Họ tên',
       'MSSV',
-      'Email',
-      'SĐT/Zalo',
+      'Giới tính',
+      'Ngày sinh',
+      'Lớp sinh hoạt',
+      'Ngành',
       'Khoa',
-      'Lớp',
+      'Trường',
+      'Địa chỉ',
+      'Email',
+      'SĐT liên lạc',
+      'Facebook',
+      'Kỹ năng mềm',
+      'Dự án nổi bật',
+      'Động lực vào BK-IC',
       'Trạng thái',
       'Lịch phỏng vấn trực tiếp',
       'Ngày nộp'
@@ -437,10 +446,19 @@ export const AdminApplicationsPage: React.FC = () => {
         csvCell(a.id),
         csvCell(a.fullName),
         csvCell(a.studentId),
+        csvCell(a.gender || ''),
+        csvCell(formatVNDateDisplay(a.dateOfBirth)),
+        csvCell(a.classId || ''),
+        csvCell(a.major || ''),
+        csvCell(a.faculty),
+        csvCell(a.school || ''),
+        csvCell(a.address || ''),
         csvCell(a.email),
         csvCell(a.phone || ''),
-        csvCell(a.faculty),
-        csvCell(a.classId || ''),
+        csvCell(a.facebookUrl || ''),
+        csvCell(a.skills || ''),
+        csvCell(a.featuredProject || ''),
+        csvCell(a.motivation || ''),
         csvCell(statusLabel),
         csvCell(scheduleLabel),
         csvCell(new Date(a.submittedAt).toLocaleDateString('vi-VN'))
@@ -1004,39 +1022,83 @@ export const AdminApplicationsPage: React.FC = () => {
               </button>
             </div>
 
-            {/* Profile Info */}
+            {/* Profile Info (All Part 1 Google Form fields) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-800/60 p-4 rounded-2xl border border-slate-700/60">
               <div>
-                <span className="text-slate-400 block">MSSV:</span>
+                <span className="text-slate-400 block">MSSV &amp; Giới tính:</span>
                 <span className="font-mono text-white font-semibold">{selectedApp.studentId}</span>
+                {selectedApp.gender && <span className="text-slate-300"> · {selectedApp.gender}</span>}
+              </div>
+              <div>
+                <span className="text-slate-400 block">Ngày sinh:</span>
+                <span className="text-white">
+                  {selectedApp.dateOfBirth ? formatVNDateDisplay(selectedApp.dateOfBirth) : 'Chưa cung cấp'}
+                </span>
               </div>
               <div>
                 <span className="text-slate-400 block">Email liên hệ:</span>
                 <span className="text-white break-all">{selectedApp.email}</span>
               </div>
               <div>
-                <span className="text-slate-400 block">Điện thoại / Zalo:</span>
+                <span className="text-slate-400 block">Số điện thoại liên lạc:</span>
                 <span className="text-white">{selectedApp.phone || 'Chưa cung cấp'}</span>
               </div>
               <div>
-                <span className="text-slate-400 block">Khoa &amp; Lớp:</span>
+                <span className="text-slate-400 block">Lớp sinh hoạt &amp; Ngành:</span>
                 <span className="text-white">
-                  {selectedApp.faculty} ({selectedApp.classId} · Khóa {selectedApp.academicYear})
+                  {selectedApp.classId} (Khóa {selectedApp.academicYear})
+                  {selectedApp.major ? ` · ${selectedApp.major}` : ''}
                 </span>
               </div>
+              <div>
+                <span className="text-slate-400 block">Khoa &amp; Trường:</span>
+                <span className="text-white">
+                  {selectedApp.faculty}
+                  {selectedApp.school ? ` · ${selectedApp.school}` : ''}
+                </span>
+              </div>
+              {selectedApp.address && (
+                <div className="sm:col-span-2">
+                  <span className="text-slate-400 block">Địa chỉ:</span>
+                  <span className="text-white">{selectedApp.address}</span>
+                </div>
+              )}
+              {selectedApp.facebookUrl && isSafeHttpUrl(selectedApp.facebookUrl) && (
+                <div className="sm:col-span-2 flex items-center justify-between gap-3 pt-1 border-t border-slate-700/60">
+                  <span className="text-slate-400 shrink-0">Link Facebook:</span>
+                  <a
+                    href={selectedApp.facebookUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="text-sky-400 hover:underline flex items-center gap-1 font-mono truncate"
+                  >
+                    <span className="truncate">{selectedApp.facebookUrl}</span>
+                    <ExternalLink className="h-3 w-3 shrink-0" />
+                  </a>
+                </div>
+              )}
             </div>
 
-            {/* Motivation, Skills, Portfolio */}
+            {/* Part 2: Kỹ năng, Thành tựu & Động lực */}
             <div className="space-y-2.5 text-xs">
-              <div className="p-3.5 rounded-xl bg-slate-800/40 border border-slate-700/40">
-                <strong className="text-sky-400 block mb-1">Động lực gia nhập BK-IC:</strong>
-                <p className="text-slate-200 leading-relaxed whitespace-pre-line">{selectedApp.motivation}</p>
-              </div>
-
               {selectedApp.skills && (
                 <div className="p-3.5 rounded-xl bg-slate-800/40 border border-slate-700/40">
-                  <strong className="text-slate-300 block mb-1">Kỹ năng / Thế mạnh:</strong>
-                  <p className="text-slate-300 leading-relaxed">{selectedApp.skills}</p>
+                  <strong className="text-sky-400 block mb-1">Kỹ năng mềm:</strong>
+                  <p className="text-slate-200 leading-relaxed whitespace-pre-line">{selectedApp.skills}</p>
+                </div>
+              )}
+
+              {selectedApp.featuredProject && (
+                <div className="p-3.5 rounded-xl bg-slate-800/40 border border-slate-700/40">
+                  <strong className="text-emerald-400 block mb-1">Dự án thú vị nhất, vai trò &amp; bài học:</strong>
+                  <p className="text-slate-200 leading-relaxed whitespace-pre-line">{selectedApp.featuredProject}</p>
+                </div>
+              )}
+
+              {selectedApp.motivation && (
+                <div className="p-3.5 rounded-xl bg-slate-800/40 border border-slate-700/40">
+                  <strong className="text-slate-300 block mb-1">Điều thúc đẩy đăng ký vào BK-IC:</strong>
+                  <p className="text-slate-200 leading-relaxed whitespace-pre-line">{selectedApp.motivation}</p>
                 </div>
               )}
 

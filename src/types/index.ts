@@ -123,14 +123,21 @@ export interface Application {
   id: string;
   fullName: string;
   studentId: string;
+  gender?: 'Nam' | 'Nữ' | string;
+  dateOfBirth?: string; // YYYY-MM-DD
   email: string;
   phone: string;
+  facebookUrl?: string;
+  address?: string;
+  school?: string;
   faculty: string;
+  major?: string;
   classId: string;
   academicYear: string;
   interestTrack?: string;
-  motivation: string;
-  skills: string;
+  skills: string; // Kỹ năng mềm
+  featuredProject?: string; // Dự án đã từng tham gia thú vị nhất, vai trò & bài học
+  motivation: string; // Điều thúc đẩy đăng ký vào BK-IC
   experience?: string;
   portfolioUrl?: string;
   status: ApplicationStatus;

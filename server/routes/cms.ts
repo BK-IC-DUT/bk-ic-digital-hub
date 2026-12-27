@@ -76,11 +76,22 @@ function getCurrentBatchId(siteSettings: any): string {
   return (siteSettings?.recruitmentBatchId || 'batch-2026-01').trim();
 }
 
+function normalizeSafeUrl(raw?: string): string {
+  if (!raw) return '';
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  // Allow users to paste "facebook.com/..." or "www.facebook.com/..." cleanly while blocking javascript:/data:
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) {
+    return trimmed;
+  }
+  return `https://${trimmed}`;
+}
+
 function isValidHttpUrl(raw?: string): boolean {
   if (!raw) return true;
   try {
     const parsed = new URL(raw);
-    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    return (parsed.protocol === 'http:' || parsed.protocol === 'https:') && Boolean(parsed.hostname.includes('.'));
   } catch {
     return false;
   }
@@ -233,32 +244,74 @@ cmsRouter.post('/applications', async (req, res) => {
   const {
     fullName,
     studentId,
+    gender,
+    dateOfBirth,
     email,
     phone,
+    facebookUrl,
+    address,
+    school,
     faculty,
+    major,
     classId,
     academicYear,
     interestTrack,
     motivation,
     skills,
+    featuredProject,
     experience,
     portfolioUrl
   } = req.body || {};
 
   const trimmedName = typeof fullName === 'string' ? fullName.trim() : '';
   const trimmedStudentId = typeof studentId === 'string' ? studentId.trim() : '';
+  const trimmedGender = typeof gender === 'string' ? gender.trim() : '';
+  const trimmedDob = typeof dateOfBirth === 'string' ? dateOfBirth.trim() : '';
   const trimmedEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
   const trimmedPhone = typeof phone === 'string' ? phone.trim() : '';
+  const normalizedFacebookUrl = typeof facebookUrl === 'string' ? normalizeSafeUrl(facebookUrl) : '';
+  const trimmedAddress = typeof address === 'string' ? address.trim() : '';
+  const trimmedSchool = typeof school === 'string' ? school.trim() : '';
   const trimmedFaculty = typeof faculty === 'string' ? faculty.trim() : '';
+  const trimmedMajor = typeof major === 'string' ? major.trim() : '';
   const trimmedClassId = typeof classId === 'string' ? classId.trim() : '';
-  const trimmedMotivation = typeof motivation === 'string' ? motivation.trim() : '';
   const trimmedSkills = typeof skills === 'string' ? skills.trim() : '';
-  const trimmedPortfolioUrl = typeof portfolioUrl === 'string' ? portfolioUrl.trim() : '';
+  const trimmedFeaturedProject = typeof featuredProject === 'string' ? featuredProject.trim() : '';
+  const trimmedMotivation = typeof motivation === 'string' ? motivation.trim() : '';
+  const normalizedPortfolioUrl = typeof portfolioUrl === 'string' ? normalizeSafeUrl(portfolioUrl) : '';
 
-  if (!trimmedName || !trimmedStudentId || !trimmedEmail || !trimmedPhone || !trimmedFaculty || !trimmedClassId || !trimmedMotivation) {
+  if (
+    !trimmedName ||
+    !trimmedStudentId ||
+    !trimmedGender ||
+    !trimmedClassId ||
+    !trimmedMajor ||
+    !trimmedFaculty ||
+    !trimmedSchool ||
+    !trimmedDob ||
+    !trimmedAddress ||
+    !trimmedEmail ||
+    !trimmedPhone ||
+    !normalizedFacebookUrl ||
+    !trimmedSkills
+  ) {
     return res.status(400).json({
       success: false,
-      message: 'Vui lòng điền đầy đủ các thông tin bắt buộc: Họ tên, MSSV, Email, SĐT, Khoa, Lớp và Lý do muốn gia nhập BK-IC.'
+      message: 'Vui lòng điền đầy đủ tất cả các trường thông tin bắt buộc (*) trong cả Phần 1 và Phần 2.'
+    });
+  }
+
+  if (trimmedGender !== 'Nam' && trimmedGender !== 'Nữ') {
+    return res.status(400).json({
+      success: false,
+      message: 'Vui lòng chọn Giới tính hợp lệ (Nam hoặc Nữ).'
+    });
+  }
+
+  if (!isValidIsoDate(trimmedDob)) {
+    return res.status(400).json({
+      success: false,
+      message: 'Ngày tháng năm sinh không đúng định dạng hợp lệ.'
     });
   }
 
@@ -267,10 +320,15 @@ cmsRouter.post('/applications', async (req, res) => {
     trimmedStudentId.length > 30 ||
     trimmedEmail.length > 150 ||
     trimmedFaculty.length > 150 ||
+    trimmedMajor.length > 150 ||
+    trimmedSchool.length > 180 ||
     trimmedClassId.length > 50 ||
+    trimmedAddress.length > 500 ||
+    normalizedFacebookUrl.length > 500 ||
+    trimmedSkills.length > 2000 ||
+    trimmedFeaturedProject.length > 4000 ||
     trimmedMotivation.length > 3000 ||
-    trimmedSkills.length > 1000 ||
-    trimmedPortfolioUrl.length > 500
+    normalizedPortfolioUrl.length > 500
   ) {
     return res.status(400).json({
       success: false,
@@ -281,11 +339,18 @@ cmsRouter.post('/applications', async (req, res) => {
   if (!/^[0-9+\-\s().]{8,20}$/.test(trimmedPhone)) {
     return res.status(400).json({
       success: false,
-      message: 'Số điện thoại không đúng định dạng hợp lệ (8–20 ký tự số).'
+      message: 'Số điện thoại liên lạc không đúng định dạng hợp lệ (8–20 ký tự số).'
     });
   }
 
-  if (trimmedPortfolioUrl && !isValidHttpUrl(trimmedPortfolioUrl)) {
+  if (!isValidHttpUrl(normalizedFacebookUrl)) {
+    return res.status(400).json({
+      success: false,
+      message: 'Link Facebook không đúng định dạng đường dẫn hợp lệ (vd: https://facebook.com/...).'
+    });
+  }
+
+  if (normalizedPortfolioUrl && !isValidHttpUrl(normalizedPortfolioUrl)) {
     return res.status(400).json({
       success: false,
       message: 'Liên kết CV / Portfolio phải là đường dẫn http:// hoặc https:// hợp lệ.'
@@ -341,19 +406,26 @@ cmsRouter.post('/applications', async (req, res) => {
     id: appCode,
     fullName: trimmedName,
     studentId: trimmedStudentId,
+    gender: trimmedGender,
+    dateOfBirth: trimmedDob,
     email: trimmedEmail,
     phone: trimmedPhone,
+    facebookUrl: normalizedFacebookUrl,
+    address: trimmedAddress,
+    school: trimmedSchool,
     faculty: trimmedFaculty,
+    major: trimmedMajor,
     classId: trimmedClassId,
     academicYear:
       academicYear && typeof academicYear === 'string' && academicYear.trim()
         ? (academicYear.match(/^(?:k|khóa\s*)?(\d{2})/i)?.[1] || extractAcademicYear(trimmedClassId, '24'))
         : extractAcademicYear(trimmedClassId, '24'),
     interestTrack: typeof interestTrack === 'string' && interestTrack.trim() ? interestTrack.trim() : 'Thành viên BK-IC',
-    motivation: trimmedMotivation,
     skills: trimmedSkills,
+    featuredProject: trimmedFeaturedProject || undefined,
+    motivation: trimmedMotivation,
     experience: typeof experience === 'string' ? experience.trim().slice(0, 1000) : undefined,
-    portfolioUrl: trimmedPortfolioUrl || undefined,
+    portfolioUrl: normalizedPortfolioUrl || undefined,
     status: 'pending',
     submittedAt: nowISO,
     recruitmentBatchId: currentBatchId,

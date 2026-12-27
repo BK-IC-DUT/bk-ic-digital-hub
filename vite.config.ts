@@ -3,6 +3,21 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+const ROOT_DIR = path.resolve(import.meta.dirname);
+const escapeRegex = (str: string) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const IGNORED_WATCH_PATTERNS = [
+  '.aistudio',
+  '.git',
+  '.originals_imageAVT',
+  'dist',
+  'data',
+  'node_modules',
+  'public/imageAVT',
+].map((relDir) => {
+  const fullPath = path.join(ROOT_DIR, relDir).replace(/\\/g, '/');
+  return new RegExp(`^${escapeRegex(fullPath)}(?:/|$)`);
+});
+
 export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss()],
@@ -42,15 +57,7 @@ export default defineConfig(() => {
         process.env.DISABLE_HMR === 'true'
           ? null
           : {
-              ignored: [
-                `${path.resolve(import.meta.dirname, '.aistudio')}/**`,
-                `${path.resolve(import.meta.dirname, '.git')}/**`,
-                `${path.resolve(import.meta.dirname, '.originals_imageAVT')}/**`,
-                `${path.resolve(import.meta.dirname, 'dist')}/**`,
-                `${path.resolve(import.meta.dirname, 'data')}/**`,
-                `${path.resolve(import.meta.dirname, 'node_modules')}/**`,
-                `${path.resolve(import.meta.dirname, 'public/imageAVT')}/**`,
-              ],
+              ignored: IGNORED_WATCH_PATTERNS,
             },
     },
   };

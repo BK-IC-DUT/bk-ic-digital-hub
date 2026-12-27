@@ -126,25 +126,33 @@ async function run() {
     let app1Code = '';
     let app2Code = '';
 
-    // 2. Submit unified no-ban application + confirmation email
-    await test('2. POST /api/applications accepts unified no-ban application & sends confirmation email', async () => {
+    // 2. Submit unified no-ban 2-part application matching official Google Form + confirmation email
+    await test('2. POST /api/applications accepts official 2-part CV form & sends confirmation email', async () => {
       activeActor = null;
       clearEmailOutbox();
       const res = await reqJson(baseUrl, 'POST', '/api/applications', {
         fullName: 'Nguyễn Minh An',
         studentId: '102259001',
+        gender: 'Nam',
+        classId: '25T_KHDL',
+        major: 'Khoa học Dữ liệu và Trí tuệ nhân tạo',
+        faculty: 'Khoa Điện tử và Trí tuệ nhân tạo',
+        school: 'Trường Đại học Bách khoa – Đại học Đà Nẵng',
+        dateOfBirth: '2007-05-14',
+        address: '54 Nguyễn Lương Bằng, Liên Chiểu, Đà Nẵng',
         email: 'minhan.test@dut.udn.vn',
         phone: '0905123456',
-        faculty: 'Khoa Điện tử và Trí tuệ nhân tạo',
-        classId: '25T_KHDL',
-        motivation: 'Đam mê công nghệ và khởi nghiệp cùng các bạn sinh viên Bách khoa.',
-        skills: 'Python, React',
-        portfolioUrl: 'https://github.com/minhan'
+        facebookUrl: 'www.facebook.com/minhan.dut',
+        skills: 'Kỹ năng Thuyết trình, Kỹ năng Lãnh đạo, Làm việc nhóm',
+        featuredProject: 'Dự án IoT giám sát môi trường — vai trò lập trình backend, học được cách phối hợp phần cứng và phần mềm.',
+        motivation: 'Đam mê công nghệ và khởi nghiệp cùng các bạn sinh viên Bách khoa.'
       });
       assert.strictEqual(res.status, 200, JSON.stringify(res.data));
       assert.strictEqual(res.data.success, true);
       app1Code = res.data.application.id;
       assert.ok(/^BKIC-\d{2}-[A-Z2-9]{4}$/.test(app1Code), `Unexpected code format: ${app1Code}`);
+      assert.strictEqual(res.data.application.gender, 'Nam');
+      assert.strictEqual(res.data.application.facebookUrl, 'https://www.facebook.com/minhan.dut');
       assert.strictEqual(res.data.application.recruitmentBatchId, 'batch-2026-test');
       assert.strictEqual(res.data.application.status, 'pending');
       assert.ok(getEmailOutbox().some(e => e.type === 'recruitment_confirmation' && e.to === 'minhan.test@dut.udn.vn'));
@@ -157,11 +165,17 @@ async function run() {
       const dupMssv = await reqJson(baseUrl, 'POST', '/api/applications', {
         fullName: 'Nguyễn Minh An 2',
         studentId: '102259001',
+        gender: 'Nam',
+        classId: '25T_KHDL',
+        major: 'CNTT',
+        faculty: 'Khoa Công nghệ Thông tin',
+        school: 'ĐH Bách khoa Đà Nẵng',
+        dateOfBirth: '2007-01-01',
+        address: 'Đà Nẵng',
         email: 'other.test@dut.udn.vn',
         phone: '0905123457',
-        faculty: 'Khoa Công nghệ Thông tin',
-        classId: '25T_KHDL',
-        motivation: 'Test duplicate MSSV'
+        facebookUrl: 'https://facebook.com/other',
+        skills: 'Thuyết trình'
       });
       assert.strictEqual(dupMssv.status, 409);
       assert.strictEqual(dupMssv.data.code, 'DUPLICATE_APPLICATION');
@@ -170,28 +184,40 @@ async function run() {
       const dupMember = await reqJson(baseUrl, 'POST', '/api/applications', {
         fullName: 'Nguyễn Hoàng Long',
         studentId: '102250342',
+        gender: 'Nam',
+        classId: '25T_KHDL',
+        major: 'KHDL',
+        faculty: 'Khoa Điện tử và Trí tuệ nhân tạo',
+        school: 'ĐH Bách khoa Đà Nẵng',
+        dateOfBirth: '2007-09-28',
+        address: 'Đà Nẵng',
         email: 'hoanglong280907@gmail.com',
         phone: '0945667379',
-        faculty: 'Khoa Điện tử và Trí tuệ nhân tạo',
-        classId: '25T_KHDL',
-        motivation: 'Already active member'
+        facebookUrl: 'https://facebook.com/nhlong',
+        skills: 'Lãnh đạo'
       });
       assert.strictEqual(dupMember.status, 409);
     });
 
-    // Submit second applicant for bulk test
-    await test('4. Second distinct applicant succeeds', async () => {
+    // Submit second applicant (with optional featuredProject & motivation empty, matching Google Form)
+    await test('4. Second distinct applicant succeeds with optional Part 2 questions blank', async () => {
       activeActor = null;
       const res = await reqJson(baseUrl, 'POST', '/api/applications', {
         fullName: 'Trần Gia Bảo',
         studentId: '102259002',
+        gender: 'Nữ',
+        classId: '24T_CLC',
+        major: 'Công nghệ Thông tin',
+        faculty: 'Khoa Công nghệ Thông tin',
+        school: 'Trường ĐH Bách khoa – ĐHĐN',
+        dateOfBirth: '2006-03-22',
+        address: 'Hải Châu, Đà Nẵng',
         email: 'giabao.test@dut.udn.vn',
         phone: '0905222333',
-        faculty: 'Khoa Công nghệ Thông tin',
-        classId: '24T_CLC',
-        motivation: 'Muốn rèn luyện kỹ năng phát triển sản phẩm.'
+        facebookUrl: 'https://facebook.com/giabao',
+        skills: 'Giao tiếp, quản lý thời gian'
       });
-      assert.strictEqual(res.status, 200);
+      assert.strictEqual(res.status, 200, JSON.stringify(res.data));
       app2Code = res.data.application.id;
     });
 
@@ -399,18 +425,23 @@ async function run() {
       assert.strictEqual(getEmailOutbox().length, 0);
     });
 
-    // 12. Security regressions: javascript: URL rejected, expired phase preserved on GET /settings, applicant user allowed to apply
-    await test('12. Security regressions: blocks javascript: URL, preserves expired phase & allows role="applicant" user', async () => {
+    // 12. Security regressions: javascript: Facebook URL rejected, expired phase preserved on GET /settings
+    await test('12. Security regressions: blocks javascript: Facebook URL & preserves expired phase', async () => {
       activeActor = null;
       const xssApp = await reqJson(baseUrl, 'POST', '/api/applications', {
         fullName: 'Test XSS',
         studentId: '102259777',
+        gender: 'Nam',
+        classId: '25T1',
+        major: 'CNTT',
+        faculty: 'Khoa CNTT',
+        school: 'ĐH Bách khoa',
+        dateOfBirth: '2007-01-01',
+        address: 'Đà Nẵng',
         email: 'xss.test@dut.udn.vn',
         phone: '0905999888',
-        faculty: 'Khoa CNTT',
-        classId: '25T1',
-        motivation: 'Test XSS portfolio URL',
-        portfolioUrl: 'javascript:alert(1)'
+        facebookUrl: 'javascript:alert(1)',
+        skills: 'Thuyết trình'
       });
       assert.strictEqual(xssApp.status, 400);
 
