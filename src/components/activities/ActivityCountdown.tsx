@@ -5,6 +5,7 @@ import React, { useState, useEffect } from 'react';
 interface ActivityCountdownProps {
   deadlineIso: string;
   label?: string;
+  expiredLabel?: string;
   onExpire?: () => void;
   compact?: boolean;
 }
@@ -20,6 +21,7 @@ interface TimeRemaining {
 export const ActivityCountdown: React.FC<ActivityCountdownProps> = ({
   deadlineIso,
   label = 'Thời gian còn lại để nộp hồ sơ',
+  expiredLabel = 'Đã hết hạn đăng ký',
   onExpire,
   compact = false
 }) => {
@@ -58,7 +60,7 @@ export const ActivityCountdown: React.FC<ActivityCountdownProps> = ({
   if (time.isExpired) {
     return (
       <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-500 border border-slate-200">
-        <span>Đã hết hạn đăng ký</span>
+        <span>{expiredLabel}</span>
       </div>
     );
   }

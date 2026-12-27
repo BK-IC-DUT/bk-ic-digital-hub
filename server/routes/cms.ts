@@ -1,5 +1,6 @@
 // CMS, Applications and System Utility Routes
 import { Router } from 'express';
+import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -7,12 +8,92 @@ import { db } from '../db.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-import type { Application, UnitId, User } from '../../src/types/index.ts';
-import { extractAcademicYear } from './auth.ts';
+import type {
+  Application,
+  ApplicationStatus,
+  RecruitmentWaitlistEntry,
+  UnitId,
+  User
+} from '../../src/types/index.ts';
+import { extractAcademicYear, sanitizeUser } from './auth.ts';
 import { getVNCurrentTimeStr, getVNCurrentDateStr, getNowISO } from '../timeUtils.ts';
-import { requireAuth, requireNormalSession, requireAdmin, requireUnitOrRole } from '../middleware/auth.ts';
-import { checkRateLimit } from '../services/authSecurity.ts';
-import { dispatchEmail, isValidEmailFormat } from '../services/emailService.ts';
+import {
+  requireAuth,
+  requireNormalSession,
+  requireAdmin,
+  requireUnitOrRole,
+  requireRecruitmentAdmin
+} from '../middleware/auth.ts';
+import {
+  checkRateLimit,
+  generateSecureResetToken,
+  getPublicAppUrl
+} from '../services/authSecurity.ts';
+import {
+  dispatchEmail,
+  isValidEmailFormat,
+  sendRecruitmentConfirmationEmail,
+  sendRecruitmentInterviewInviteEmail,
+  sendRecruitmentWelcomeEmail,
+  sendRecruitmentRejectionEmail,
+  sendRecruitmentWaitlistOpenEmail
+} from '../services/emailService.ts';
+import {
+  getRecruitmentPhase,
+  formatVNDateDisplay
+} from '../../src/utils/recruitmentSchedule.ts';
+
+const ONBOARDING_TOKEN_TTL_MS = 72 * 60 * 60 * 1000; // 72 hours for newly onboarded recruits
+const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+function generateApplicationCode(existingIds: Set<string>): string {
+  const yy = getVNCurrentDateStr().slice(2, 4);
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const bytes = crypto.randomBytes(4);
+    let suffix = '';
+    for (let i = 0; i < 4; i++) {
+      suffix += CODE_ALPHABET[bytes[i] % CODE_ALPHABET.length];
+    }
+    const candidate = `BKIC-${yy}-${suffix}`;
+    if (!existingIds.has(candidate)) {
+      return candidate;
+    }
+  }
+  return `BKIC-${yy}-${Date.now().toString(36).slice(-4).toUpperCase()}`;
+}
+
+function normalizeApplicationStatus(status: ApplicationStatus): ApplicationStatus {
+  return status === 'under_review' ? 'interview_invited' : status;
+}
+
+function getUnitDisplayName(unit: UnitId): string {
+  if (unit === 'BN') return 'Ban Chủ nhiệm (BCN)';
+  if (unit === 'BDH') return 'Ban Điều hành (BĐH)';
+  return 'Ban Thành viên (BTV)';
+}
+
+function getCurrentBatchId(siteSettings: any): string {
+  return (siteSettings?.recruitmentBatchId || 'batch-2026-01').trim();
+}
+
+function isValidHttpUrl(raw?: string): boolean {
+  if (!raw) return true;
+  try {
+    const parsed = new URL(raw);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+function isValidIsoDate(raw?: string): boolean {
+  if (!raw) return true;
+  return /^\d{4}-\d{2}-\d{2}$/.test(raw);
+}
+
+function isOutboxOrSmtpSuccess(delivery: any): boolean {
+  return Boolean(delivery && (delivery.success || delivery.deliveryCategory === 'outbox_only'));
+}
 
 export const cmsRouter = Router();
 
@@ -28,42 +109,124 @@ cmsRouter.get('/system/time', (req, res) => {
   });
 });
 
-// GET /api/applications - List recruitment applications (Restricted to BN, BTV, Admin)
-cmsRouter.get('/applications', requireAuth, requireNormalSession, requireUnitOrRole(['BN', 'BTV'], ['admin']), (req, res) => {
+// GET /api/applications - List recruitment applications (Strictly BCN & SysAdmin)
+cmsRouter.get('/applications', requireAuth, requireNormalSession, requireRecruitmentAdmin, (req, res) => {
   const store = db.get();
-  res.json({ success: true, applications: store.applications });
+  const apps = [...(store.applications || [])].sort((a, b) =>
+    (b.submittedAt || '').localeCompare(a.submittedAt || '')
+  );
+
+  const stats = {
+    total: apps.length,
+    pending: apps.filter(a => a.status === 'pending').length,
+    interviewInvited: apps.filter(a => a.status === 'interview_invited' || a.status === 'under_review').length,
+    approved: apps.filter(a => a.status === 'approved').length,
+    rejected: apps.filter(a => a.status === 'rejected').length
+  };
+
+  res.json({ success: true, applications: apps, stats });
 });
 
-// POST /api/applications - Submit new recruitment application (Public)
-cmsRouter.post('/applications', (req, res) => {
+// POST /api/applications/track - Secure public status lookup requiring BOTH studentId & applicationCode
+cmsRouter.post('/applications/track', (req, res) => {
+  const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+  const rate = checkRateLimit(`track-app-ip-${clientIp}`, 20, 15 * 60 * 1000);
+  if (!rate.allowed) {
+    return res.status(429).json({
+      success: false,
+      message: `Bạn đã tra cứu quá nhiều lần. Vui lòng thử lại sau ${Math.ceil((rate.retryAfterSec || 60) / 60)} phút.`
+    });
+  }
+
+  const rawStudentId = typeof req.body?.studentId === 'string' ? req.body.studentId.trim() : '';
+  const rawCode = typeof req.body?.applicationCode === 'string' ? req.body.applicationCode.trim() : '';
+
+  if (!rawStudentId || !rawCode) {
+    return res.status(400).json({
+      success: false,
+      message: 'Vui lòng nhập đầy đủ cả Mã số sinh viên (MSSV) và Mã hồ sơ để tra cứu bảo mật.'
+    });
+  }
+
+  const store = db.get();
+  const matched = (store.applications || []).find(
+    a =>
+      a.studentId.trim().toLowerCase() === rawStudentId.toLowerCase() &&
+      a.id.trim().toLowerCase() === rawCode.toLowerCase()
+  );
+
+  if (!matched) {
+    return res.status(404).json({
+      success: false,
+      message: 'Không tìm thấy hồ sơ khớp với MSSV và Mã hồ sơ bạn đã nhập. Vui lòng kiểm tra lại email xác nhận.'
+    });
+  }
+
+  const normalizedStatus = normalizeApplicationStatus(matched.status);
+
+  // Return strictly sanitized public tracking object (NEVER expose email, phone, or internal reviewNotes)
+  return res.json({
+    success: true,
+    application: {
+      id: matched.id,
+      fullName: matched.fullName,
+      studentId: matched.studentId,
+      faculty: matched.faculty,
+      classId: matched.classId,
+      status: normalizedStatus,
+      submittedAt: matched.submittedAt,
+      recruitmentBatch: matched.recruitmentBatch,
+      interview: matched.interview
+        ? {
+            date: matched.interview.date,
+            time: matched.interview.time,
+            location: matched.interview.location,
+            notes: matched.interview.notes
+          }
+        : null
+    }
+  });
+});
+
+// POST /api/applications - Submit new unified recruitment application (Public, no ban selection)
+cmsRouter.post('/applications', async (req, res) => {
   const store = db.get();
   const settings = store.siteSettings;
-  const todayVN = getVNCurrentDateStr();
+  const { phase } = getRecruitmentPhase(settings);
 
-  // 1. Check if recruitment is explicitly closed
-  if (settings.recruitmentStatus !== 'open') {
+  // 1. Enforce 4-phase Vietnam-time recruitment window
+  if (phase === 'closed') {
     return res.status(403).json({
       success: false,
-      message: 'Hiện tại chưa đến thời gian tuyển thành viên mới. Hãy theo dõi Fanpage chính thức của BK-IC để cập nhật thông tin về đợt tuyển tiếp theo!'
+      code: 'RECRUITMENT_CLOSED',
+      message: 'Hiện tại chưa đến thời gian tuyển thành viên mới. Bạn có thể đăng ký nhận thông báo sớm hoặc theo dõi Fanpage chính thức của BK-IC!'
     });
   }
 
-  // 2. Check if recruitment has not started yet
-  if (settings.recruitmentStartDate && todayVN < settings.recruitmentStartDate) {
+  if (phase === 'scheduled') {
+    const startDisplay = formatVNDateDisplay(settings.recruitmentStartDate);
     return res.status(403).json({
       success: false,
-      message: 'Hiện tại chưa đến thời gian tuyển thành viên mới. Hãy theo dõi Fanpage chính thức của BK-IC để cập nhật thông tin về đợt tuyển tiếp theo!'
+      code: 'RECRUITMENT_SCHEDULED',
+      message: `Đợt tuyển thành viên mới sắp mở vào ngày ${startDisplay}. Bạn hãy để lại email nhận thông báo sớm để không bỏ lỡ nhé!`
     });
   }
 
-  // 3. Check if recruitment has ended
-  if (settings.recruitmentDeadline && todayVN > settings.recruitmentDeadline) {
-    // Automatically close status
-    settings.recruitmentStatus = 'closed';
-    db.save();
+  if (phase === 'expired') {
     return res.status(403).json({
       success: false,
-      message: 'Đợt tuyển thành viên mới đã kết thúc. Hãy theo dõi Fanpage chính thức của BK-IC để cập nhật thông tin về đợt tuyển tiếp theo!'
+      code: 'RECRUITMENT_EXPIRED',
+      message: 'Đợt tuyển thành viên mới đã kết thúc. Bạn có thể đăng ký nhận thông báo cho đợt tuyển tiếp theo!'
+    });
+  }
+
+  // 2. Rate-limit open submission attempts (5 requests / 15 min per IP)
+  const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+  const rate = checkRateLimit(`submit-app-ip-${clientIp}`, 5, 15 * 60 * 1000);
+  if (!rate.allowed) {
+    return res.status(429).json({
+      success: false,
+      message: `Bạn đã gửi quá nhiều yêu cầu nộp đơn từ thiết bị này. Vui lòng thử lại sau ${Math.ceil((rate.retryAfterSec || 60) / 60)} phút.`
     });
   }
 
@@ -80,94 +243,547 @@ cmsRouter.post('/applications', (req, res) => {
     skills,
     experience,
     portfolioUrl
-  } = req.body;
+  } = req.body || {};
 
-  if (!fullName || !studentId || !email || !phone || !interestTrack) {
+  const trimmedName = typeof fullName === 'string' ? fullName.trim() : '';
+  const trimmedStudentId = typeof studentId === 'string' ? studentId.trim() : '';
+  const trimmedEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
+  const trimmedPhone = typeof phone === 'string' ? phone.trim() : '';
+  const trimmedFaculty = typeof faculty === 'string' ? faculty.trim() : '';
+  const trimmedClassId = typeof classId === 'string' ? classId.trim() : '';
+  const trimmedMotivation = typeof motivation === 'string' ? motivation.trim() : '';
+  const trimmedSkills = typeof skills === 'string' ? skills.trim() : '';
+  const trimmedPortfolioUrl = typeof portfolioUrl === 'string' ? portfolioUrl.trim() : '';
+
+  if (!trimmedName || !trimmedStudentId || !trimmedEmail || !trimmedPhone || !trimmedFaculty || !trimmedClassId || !trimmedMotivation) {
     return res.status(400).json({
       success: false,
-      message: 'Vui lòng điền đầy đủ các trường thông tin bắt buộc trong đơn đăng ký.'
+      message: 'Vui lòng điền đầy đủ các thông tin bắt buộc: Họ tên, MSSV, Email, SĐT, Khoa, Lớp và Lý do muốn gia nhập BK-IC.'
     });
   }
+
+  if (
+    trimmedName.length > 120 ||
+    trimmedStudentId.length > 30 ||
+    trimmedEmail.length > 150 ||
+    trimmedFaculty.length > 150 ||
+    trimmedClassId.length > 50 ||
+    trimmedMotivation.length > 3000 ||
+    trimmedSkills.length > 1000 ||
+    trimmedPortfolioUrl.length > 500
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: 'Một số trường thông tin vượt quá độ dài tối đa cho phép. Vui lòng rút gọn và thử lại.'
+    });
+  }
+
+  if (!/^[0-9+\-\s().]{8,20}$/.test(trimmedPhone)) {
+    return res.status(400).json({
+      success: false,
+      message: 'Số điện thoại không đúng định dạng hợp lệ (8–20 ký tự số).'
+    });
+  }
+
+  if (trimmedPortfolioUrl && !isValidHttpUrl(trimmedPortfolioUrl)) {
+    return res.status(400).json({
+      success: false,
+      message: 'Liên kết CV / Portfolio phải là đường dẫn http:// hoặc https:// hợp lệ.'
+    });
+  }
+
+  if (!isValidEmailFormat(trimmedEmail)) {
+    return res.status(400).json({
+      success: false,
+      message: 'Địa chỉ email không đúng định dạng hợp lệ. Vui lòng kiểm tra lại.'
+    });
+  }
+
+  const currentBatchId = getCurrentBatchId(settings);
+
+  // 3. Duplicate prevention: active club members (excluding guest/applicant accounts) OR existing active application in current recruitmentBatchId
+  const existingActiveMember = (store.users || []).find(
+    u =>
+      u.status === 'active' &&
+      u.role !== 'applicant' &&
+      u.role !== 'guest' &&
+      (u.email.toLowerCase() === trimmedEmail || u.studentId.trim().toLowerCase() === trimmedStudentId.toLowerCase())
+  );
+  if (existingActiveMember) {
+    return res.status(409).json({
+      success: false,
+      code: 'ALREADY_MEMBER',
+      message: 'MSSV hoặc email này đã thuộc về một thành viên đang hoạt động tại BK-IC.'
+    });
+  }
+
+  const duplicateApp = (store.applications || []).find(a => {
+    const sameBatch = (a.recruitmentBatchId || 'batch-2026-01') === currentBatchId;
+    const isActiveApplication = a.status !== 'rejected';
+    const matchesIdentity =
+      a.studentId.trim().toLowerCase() === trimmedStudentId.toLowerCase() ||
+      a.email.trim().toLowerCase() === trimmedEmail;
+    return sameBatch && isActiveApplication && matchesIdentity;
+  });
+  if (duplicateApp) {
+    return res.status(409).json({
+      success: false,
+      code: 'DUPLICATE_APPLICATION',
+      message: 'MSSV hoặc email này đã nộp đơn trong đợt tuyển hiện tại. Vui lòng kiểm tra hộp thư xác nhận để lấy Mã hồ sơ và tra cứu tiến độ.'
+    });
+  }
+
+  const existingIds = new Set((store.applications || []).map(a => a.id));
+  const appCode = generateApplicationCode(existingIds);
+  const nowISO = new Date().toISOString();
+
   const newApp: Application = {
-    id: `app-${Date.now()}`,
-    fullName: fullName.trim(),
-    studentId: studentId.trim(),
-    email: email.trim().toLowerCase(),
-    phone: phone.trim(),
-    faculty: faculty || 'Khoa Công nghệ Thông tin',
-    classId: classId || 'DUT-2026',
-    academicYear: academicYear && academicYear !== 'K24'
-      ? (academicYear.match(/^(?:k|khóa\s*)?(\d{2})/i)?.[1] || academicYear)
-      : extractAcademicYear(classId, '24'),
-    interestTrack,
-    motivation: motivation || '',
-    skills: skills || '',
-    experience,
-    portfolioUrl,
+    id: appCode,
+    fullName: trimmedName,
+    studentId: trimmedStudentId,
+    email: trimmedEmail,
+    phone: trimmedPhone,
+    faculty: trimmedFaculty,
+    classId: trimmedClassId,
+    academicYear:
+      academicYear && typeof academicYear === 'string' && academicYear.trim()
+        ? (academicYear.match(/^(?:k|khóa\s*)?(\d{2})/i)?.[1] || extractAcademicYear(trimmedClassId, '24'))
+        : extractAcademicYear(trimmedClassId, '24'),
+    interestTrack: typeof interestTrack === 'string' && interestTrack.trim() ? interestTrack.trim() : 'Thành viên BK-IC',
+    motivation: trimmedMotivation,
+    skills: trimmedSkills,
+    experience: typeof experience === 'string' ? experience.trim().slice(0, 1000) : undefined,
+    portfolioUrl: trimmedPortfolioUrl || undefined,
     status: 'pending',
-    submittedAt: new Date().toISOString()
+    submittedAt: nowISO,
+    recruitmentBatchId: currentBatchId,
+    recruitmentBatch: settings.recruitmentTitle || 'Đợt tuyển thành viên BK-IC',
+    emailHistory: []
   };
 
   store.applications.unshift(newApp);
 
+  // Send confirmation email gracefully (never abort submission if SMTP is unconfigured)
+  const host = getPublicAppUrl(req);
+  const trackingUrl = `${host}/join?tab=track&code=${encodeURIComponent(newApp.id)}&mssv=${encodeURIComponent(newApp.studentId)}`;
+  let emailDelivery: any = null;
+  try {
+    emailDelivery = await sendRecruitmentConfirmationEmail({
+      to: newApp.email,
+      fullName: newApp.fullName,
+      applicationCode: newApp.id,
+      studentId: newApp.studentId,
+      trackingUrl,
+      batchName: newApp.recruitmentBatch
+    });
+    newApp.emailHistory!.unshift({
+      type: 'confirmation',
+      sentAt: new Date().toISOString(),
+      success: Boolean(emailDelivery.success),
+      deliveryMethod: emailDelivery.deliveryMethod,
+      note: 'Email xác nhận tiếp nhận hồ sơ kèm mã tra cứu'
+    });
+  } catch (err) {
+    console.error('[Recruitment] Failed to send confirmation email:', err);
+  }
+
   store.auditLogs.unshift({
     id: `audit-${Date.now()}`,
-    timestamp: new Date().toISOString(),
+    timestamp: nowISO,
     actorId: 'guest-applicant',
     actorName: newApp.fullName,
     actorRole: 'applicant',
     action: 'Nộp đơn tuyển dụng thành viên mới',
     targetType: 'Application',
     targetId: newApp.id,
-    details: `Ứng viên ${newApp.fullName} (${newApp.studentId}) đăng ký vào mảng ${newApp.interestTrack}`
+    details: `Ứng viên ${newApp.fullName} (${newApp.studentId}) nộp hồ sơ đợt "${newApp.recruitmentBatch}"`
   });
 
   db.save();
 
-  res.json({
+  return res.json({
     success: true,
-    message: 'Nộp đơn ứng tuyển thành công! Hội đồng tuyển dụng BK-IC sẽ liên hệ với bạn.',
-    application: newApp
+    message: 'Nộp đơn ứng tuyển thành công! Chúng mình đã gửi email xác nhận kèm mã hồ sơ của bạn.',
+    application: newApp,
+    emailDelivery: emailDelivery
+      ? {
+          success: emailDelivery.success,
+          deliveryMethod: emailDelivery.deliveryMethod,
+          message: emailDelivery.message
+        }
+      : null
   });
 });
 
-// POST /api/applications/:id/convert-to-member - Convert approved applicant into official member
-cmsRouter.post(
-  '/applications/:id/convert-to-member',
+// PATCH /api/applications/:id - Persist status, review notes, in-person interview schedule & optional email (BCN & SysAdmin)
+cmsRouter.patch(
+  '/applications/:id',
   requireAuth,
   requireNormalSession,
-  requireUnitOrRole(['BN', 'BTV'], ['admin']),
-  (req, res) => {
+  requireRecruitmentAdmin,
+  async (req, res) => {
     const actor = req.user!;
-    const { unit, position } = req.body;
-
     const store = db.get();
-    const app = store.applications.find(a => a.id === req.params.id);
+    const app = (store.applications || []).find(a => a.id === req.params.id);
 
     if (!app) {
       return res.status(404).json({ success: false, message: 'Không tìm thấy hồ sơ ứng viên.' });
     }
 
-    const targetUnit: UnitId = unit || 'BDH';
+    const { status, reviewNotes, interview, sendEmail, resendInterviewEmail } = req.body || {};
+    const nowISO = new Date().toISOString();
+    if (!Array.isArray(app.emailHistory)) app.emailHistory = [];
 
-    let targetUser: User;
-    const existingUser = store.users.find(
-      u => u.email.toLowerCase() === app.email.toLowerCase() || u.studentId === app.studentId
+    if (typeof reviewNotes === 'string') {
+      app.reviewNotes = reviewNotes.trim();
+    }
+
+    const targetStatus: ApplicationStatus | undefined = status
+      ? normalizeApplicationStatus(status)
+      : undefined;
+
+    if (targetStatus && !['pending', 'interview_invited', 'approved', 'rejected'].includes(targetStatus)) {
+      return res.status(400).json({ success: false, message: 'Trạng thái hồ sơ không hợp lệ.' });
+    }
+
+    let emailDelivery: any = null;
+    const host = getPublicAppUrl(req);
+    const trackingUrl = `${host}/join?tab=track&code=${encodeURIComponent(app.id)}&mssv=${encodeURIComponent(app.studentId)}`;
+
+    // Handle Round 2: Approve for in-person interview or update/resend interview schedule
+    const isInterviewAction =
+      targetStatus === 'interview_invited' ||
+      Boolean(resendInterviewEmail) ||
+      (interview && normalizeApplicationStatus(app.status) === 'interview_invited');
+
+    if (isInterviewAction) {
+      if (app.status === 'approved') {
+        return res.status(400).json({
+          success: false,
+          message: 'Hồ sơ này đã được kết nạp thành viên chính thức, không thể chuyển lại trạng thái phỏng vấn.'
+        });
+      }
+      const nextDate = typeof interview?.date === 'string' ? interview.date.trim() : (app.interview?.date || '');
+      const nextTime = typeof interview?.time === 'string' ? interview.time.trim() : (app.interview?.time || '');
+      const nextLocation = typeof interview?.location === 'string' ? interview.location.trim() : (app.interview?.location || '');
+      const nextNotes =
+        interview && interview.notes !== undefined
+          ? String(interview.notes).trim()
+          : (app.interview?.notes || '');
+
+      if (!nextDate || !nextTime || !nextLocation) {
+        return res.status(400).json({
+          success: false,
+          message: 'Vui lòng nhập đầy đủ Ngày, Giờ và Địa điểm phỏng vấn trực tiếp trước khi duyệt mời phỏng vấn.'
+        });
+      }
+
+      app.status = 'interview_invited';
+      app.reviewedBy = actor.fullName;
+      app.reviewedAt = nowISO;
+      app.interview = {
+        date: nextDate,
+        time: nextTime,
+        location: nextLocation,
+        notes: nextNotes || undefined,
+        invitedAt: nowISO,
+        invitedBy: actor.fullName,
+        emailSent: false
+      };
+
+      if (sendEmail !== false) {
+        try {
+          emailDelivery = await sendRecruitmentInterviewInviteEmail({
+            to: app.email,
+            fullName: app.fullName,
+            applicationCode: app.id,
+            date: nextDate,
+            time: nextTime,
+            location: nextLocation,
+            notes: nextNotes || undefined,
+            trackingUrl
+          });
+          app.interview.emailSent = Boolean(emailDelivery.success);
+          app.interview.deliveryMethod = emailDelivery.deliveryMethod;
+          app.emailHistory.unshift({
+            type: 'interview_invite',
+            sentAt: new Date().toISOString(),
+            success: Boolean(emailDelivery.success),
+            deliveryMethod: emailDelivery.deliveryMethod,
+            note: `Lịch PV trực tiếp: ${formatVNDateDisplay(nextDate)} ${nextTime} tại ${nextLocation}`
+          });
+        } catch (err) {
+          console.error('[Recruitment] Failed to send interview invite email:', err);
+        }
+      }
+
+      store.auditLogs.unshift({
+        id: `audit-${Date.now()}`,
+        timestamp: nowISO,
+        actorId: actor.id,
+        actorName: actor.fullName,
+        actorRole: actor.role,
+        actorUnit: actor.unit,
+        action: 'Duyệt & mời phỏng vấn trực tiếp',
+        targetType: 'Application',
+        targetId: app.id,
+        details: `${actor.fullName} duyệt hồ sơ ${app.fullName} (${app.id}) vào phỏng vấn trực tiếp: ${formatVNDateDisplay(nextDate)} ${nextTime} tại ${nextLocation}.`
+      });
+    } else if (targetStatus) {
+      app.status = targetStatus;
+      app.reviewedBy = actor.fullName;
+      app.reviewedAt = nowISO;
+
+      if (targetStatus === 'rejected' && sendEmail === true) {
+        const fanpageUrl = store.siteSettings?.recruitmentFanpageUrl || 'https://www.facebook.com/dut.bkic';
+        try {
+          emailDelivery = await sendRecruitmentRejectionEmail({
+            to: app.email,
+            fullName: app.fullName,
+            applicationCode: app.id,
+            fanpageUrl
+          });
+          app.emailHistory.unshift({
+            type: 'rejection',
+            sentAt: new Date().toISOString(),
+            success: Boolean(emailDelivery.success),
+            deliveryMethod: emailDelivery.deliveryMethod,
+            note: 'Thư cảm ơn sau đợt tuyển thành viên'
+          });
+        } catch (err) {
+          console.error('[Recruitment] Failed to send rejection email:', err);
+        }
+      }
+
+      store.auditLogs.unshift({
+        id: `audit-${Date.now()}`,
+        timestamp: nowISO,
+        actorId: actor.id,
+        actorName: actor.fullName,
+        actorRole: actor.role,
+        actorUnit: actor.unit,
+        action: 'Cập nhật trạng thái hồ sơ tuyển dụng',
+        targetType: 'Application',
+        targetId: app.id,
+        newValue: targetStatus,
+        details: `${actor.fullName} cập nhật hồ sơ ${app.fullName} (${app.id}) sang trạng thái "${targetStatus}".`
+      });
+    } else {
+      // Saving review notes only
+      app.reviewedBy = actor.fullName;
+      app.reviewedAt = nowISO;
+    }
+
+    db.save();
+
+    return res.json({
+      success: true,
+      message: isInterviewAction
+        ? emailDelivery?.deliveryMethod === 'smtp' && emailDelivery?.success
+          ? `Đã duyệt và gửi email mời phỏng vấn trực tiếp tới ${app.email}!`
+          : sendEmail === false
+            ? `Đã lưu lịch phỏng vấn trực tiếp cho ${app.fullName}.`
+            : `Đã lưu lịch phỏng vấn cho ${app.fullName} (thư mời đã lưu trong Hộp thư Quản trị).`
+        : 'Đã lưu cập nhật hồ sơ thành công.',
+      application: app,
+      emailDelivery: emailDelivery
+        ? {
+            success: emailDelivery.success,
+            deliveryMethod: emailDelivery.deliveryMethod,
+            message: emailDelivery.message
+          }
+        : null
+    });
+  }
+);
+
+// POST /api/applications/bulk-invite-interview - Bulk approve & email in-person interview invites (BCN & SysAdmin)
+cmsRouter.post(
+  '/applications/bulk-invite-interview',
+  requireAuth,
+  requireNormalSession,
+  requireRecruitmentAdmin,
+  async (req, res) => {
+    const actor = req.user!;
+    const { applicationIds, interview, sendEmail = true } = req.body || {};
+
+    if (!Array.isArray(applicationIds) || applicationIds.length === 0) {
+      return res.status(400).json({ success: false, message: 'Vui lòng chọn ít nhất 01 hồ sơ để mời phỏng vấn.' });
+    }
+
+    const date = typeof interview?.date === 'string' ? interview.date.trim() : '';
+    const time = typeof interview?.time === 'string' ? interview.time.trim() : '';
+    const location = typeof interview?.location === 'string' ? interview.location.trim() : '';
+    const notes = typeof interview?.notes === 'string' ? interview.notes.trim() : '';
+
+    if (!date || !time || !location) {
+      return res.status(400).json({
+        success: false,
+        message: 'Vui lòng nhập đầy đủ Ngày, Giờ và Địa điểm phỏng vấn trực tiếp.'
+      });
+    }
+
+    const store = db.get();
+    const nowISO = new Date().toISOString();
+    const host = getPublicAppUrl(req);
+    const idSet = new Set<string>(applicationIds.map(String));
+
+    let invitedCount = 0;
+    let skippedCount = 0;
+    let emailedCount = 0;
+    const failedEmails: string[] = [];
+
+    for (const app of store.applications || []) {
+      if (!idSet.has(app.id)) continue;
+
+      if (app.status === 'approved') {
+        skippedCount++;
+        continue;
+      }
+
+      if (!Array.isArray(app.emailHistory)) app.emailHistory = [];
+      app.status = 'interview_invited';
+      app.reviewedBy = actor.fullName;
+      app.reviewedAt = nowISO;
+      app.interview = {
+        date,
+        time,
+        location,
+        notes: notes || undefined,
+        invitedAt: nowISO,
+        invitedBy: actor.fullName,
+        emailSent: false
+      };
+      invitedCount++;
+
+      if (sendEmail !== false) {
+        const trackingUrl = `${host}/join?tab=track&code=${encodeURIComponent(app.id)}&mssv=${encodeURIComponent(app.studentId)}`;
+        try {
+          const delivery = await sendRecruitmentInterviewInviteEmail({
+            to: app.email,
+            fullName: app.fullName,
+            applicationCode: app.id,
+            date,
+            time,
+            location,
+            notes: notes || undefined,
+            trackingUrl
+          });
+          app.interview.emailSent = Boolean(delivery.success);
+          app.interview.deliveryMethod = delivery.deliveryMethod;
+          app.emailHistory.unshift({
+            type: 'interview_invite',
+            sentAt: new Date().toISOString(),
+            success: Boolean(delivery.success),
+            deliveryMethod: delivery.deliveryMethod,
+            note: `Mời PV hàng loạt: ${formatVNDateDisplay(date)} ${time} tại ${location}`
+          });
+          if (isOutboxOrSmtpSuccess(delivery)) {
+            emailedCount++;
+          } else {
+            failedEmails.push(app.email);
+          }
+        } catch {
+          failedEmails.push(app.email);
+        }
+      }
+    }
+
+    store.auditLogs.unshift({
+      id: `audit-${Date.now()}`,
+      timestamp: nowISO,
+      actorId: actor.id,
+      actorName: actor.fullName,
+      actorRole: actor.role,
+      actorUnit: actor.unit,
+      action: 'Mời phỏng vấn trực tiếp hàng loạt',
+      targetType: 'Application',
+      targetId: 'bulk-invite',
+      details: `${actor.fullName} duyệt & mời phỏng vấn trực tiếp ${invitedCount} hồ sơ (${formatVNDateDisplay(date)} ${time}, ${location}). Bỏ qua ${skippedCount} hồ sơ đã kết nạp.`
+    });
+
+    db.save();
+
+    return res.json({
+      success: true,
+      message: `Đã duyệt & xếp lịch phỏng vấn trực tiếp cho ${invitedCount} hồ sơ${sendEmail !== false ? ` (đã phát hành ${emailedCount} email mời phỏng vấn)` : ''}.`,
+      invitedCount,
+      skippedCount,
+      emailedCount,
+      failedEmails
+    });
+  }
+);
+
+// POST /api/applications/:id/convert-to-member - Onboard approved applicant into official member (BCN & SysAdmin)
+cmsRouter.post(
+  '/applications/:id/convert-to-member',
+  requireAuth,
+  requireNormalSession,
+  requireRecruitmentAdmin,
+  async (req, res) => {
+    const actor = req.user!;
+    const { unit, position, sendEmail = true } = req.body || {};
+
+    const store = db.get();
+    const app = (store.applications || []).find(a => a.id === req.params.id);
+
+    if (!app) {
+      return res.status(404).json({ success: false, message: 'Không tìm thấy hồ sơ ứng viên.' });
+    }
+
+    const allowedUnits: UnitId[] = ['BTV', 'BDH', 'BN'];
+    const targetUnit: UnitId = allowedUnits.includes(unit) ? unit : 'BTV';
+    const unitDisplayName = getUnitDisplayName(targetUnit);
+
+    const existingUser = (store.users || []).find(
+      u =>
+        (app.convertedUserId && u.id === app.convertedUserId) ||
+        u.email.toLowerCase() === app.email.toLowerCase() ||
+        u.studentId.trim().toLowerCase() === app.studentId.trim().toLowerCase()
     );
 
     const nowISO = new Date().toISOString();
+    const host = getPublicAppUrl(req);
+    const loginUrl = `${host}/login`;
+    let inviteLink: string | undefined;
+    let activationExpiresAt: string | undefined;
+
+    let targetUser: User;
     if (existingUser) {
-      existingUser.role = 'member';
-      existingUser.unit = targetUnit;
-      existingUser.committee = targetUnit;
-      existingUser.position = position || `Thành viên ${targetUnit}`;
+      // Preserve privileged roles & units (admin / sysadmin / leader) instead of accidentally demoting/moving them
+      const isPrivileged =
+        existingUser.role === 'sysadmin' ||
+        existingUser.role === 'admin' ||
+        existingUser.role === 'leader';
+
+      if (!isPrivileged) {
+        existingUser.role = 'member';
+        existingUser.unit = targetUnit;
+        existingUser.committee = targetUnit;
+        existingUser.position = position || `Thành viên ${unitDisplayName}`;
+      }
       existingUser.status = 'active';
       existingUser.statusEffectiveDate = nowISO.split('T')[0];
       if (!existingUser.memberId) {
-        existingUser.memberId = `BKIC-${targetUnit}-${app.studentId}`;
+        existingUser.memberId = `BKIC-${existingUser.unit || targetUnit}-${app.studentId}`;
+      }
+      if (!existingUser.passwordHash) {
+        const tokenData = generateSecureResetToken(ONBOARDING_TOKEN_TTL_MS);
+        existingUser.accountStatus = 'pending_setup';
+        existingUser.resetTokenHash = tokenData.tokenHash;
+        existingUser.resetTokenExpiresAt = tokenData.expiresAt;
+        inviteLink = `${host}/reset-password?token=${tokenData.rawToken}`;
+        activationExpiresAt = tokenData.expiresAt;
+      } else {
+        existingUser.accountStatus = 'active';
+        existingUser.emailVerified = true;
       }
       targetUser = existingUser;
     } else {
+      const tokenData = generateSecureResetToken(ONBOARDING_TOKEN_TTL_MS);
+      inviteLink = `${host}/reset-password?token=${tokenData.rawToken}`;
+      activationExpiresAt = tokenData.expiresAt;
       targetUser = {
         id: `usr-member-${Date.now()}`,
         memberId: `BKIC-${targetUnit}-${app.studentId}`,
@@ -180,7 +796,7 @@ cmsRouter.post(
         role: 'member',
         unit: targetUnit,
         committee: targetUnit,
-        position: position || `Thành viên ${targetUnit} (Gen 2026)`,
+        position: position || `Thành viên ${unitDisplayName}`,
         joinDate: nowISO.split('T')[0],
         status: 'active',
         statusEffectiveDate: nowISO.split('T')[0],
@@ -188,6 +804,8 @@ cmsRouter.post(
         emailVerified: false,
         createdAt: nowISO,
         phone: app.phone,
+        resetTokenHash: tokenData.tokenHash,
+        resetTokenExpiresAt: tokenData.expiresAt,
         statusHistory: [
           {
             id: `sh-${Date.now()}`,
@@ -204,9 +822,131 @@ cmsRouter.post(
       store.users.push(targetUser);
     }
 
+    if (!Array.isArray(app.emailHistory)) app.emailHistory = [];
     app.status = 'approved';
-    app.reviewNotes = `Đã kết nạp vào đơn vị ${targetUnit}. Phê duyệt bởi: ${actor.fullName}`;
+    app.convertedUserId = targetUser.id;
     app.reviewedBy = actor.fullName;
+    app.reviewedAt = nowISO;
+    if (!app.reviewNotes) {
+      app.reviewNotes = `Đã kết nạp vào ${unitDisplayName}. Phê duyệt bởi: ${actor.fullName}`;
+    }
+
+    let emailDelivery: any = null;
+    if (sendEmail !== false) {
+      try {
+        emailDelivery = await sendRecruitmentWelcomeEmail({
+          to: app.email,
+          fullName: app.fullName,
+          unitName: getUnitDisplayName((targetUser.unit || targetUnit) as UnitId),
+          activationLink: inviteLink,
+          loginUrl,
+          expiresAt: activationExpiresAt
+        });
+        app.emailHistory.unshift({
+          type: 'welcome_onboard',
+          sentAt: new Date().toISOString(),
+          success: Boolean(emailDelivery.success),
+          deliveryMethod: emailDelivery.deliveryMethod,
+          note: inviteLink
+            ? `Thư chúc mừng kết nạp vào ${unitDisplayName} kèm link kích hoạt 72h`
+            : `Thư chúc mừng kết nạp vào ${unitDisplayName} (tài khoản đã có mật khẩu)`
+        });
+      } catch (err) {
+        console.error('[Recruitment] Failed to send welcome email:', err);
+      }
+    }
+
+    store.auditLogs.unshift({
+      id: `audit-${Date.now()}`,
+      timestamp: nowISO,
+      actorId: actor.id,
+      actorName: actor.fullName,
+      actorRole: actor.role,
+      actorUnit: actor.unit,
+      action: 'Kết nạp thành viên mới',
+      targetType: 'Application',
+      targetId: app.id,
+      details: `${actor.fullName} kết nạp ứng viên ${app.fullName} (${app.id}) vào ${unitDisplayName} (tài khoản ${targetUser.id}).`
+    });
+
+    db.save();
+
+    return res.json({
+      success: true,
+      message:
+        sendEmail !== false && emailDelivery?.deliveryMethod === 'smtp' && emailDelivery?.success
+          ? inviteLink
+            ? `Đã kết nạp ${app.fullName} vào ${unitDisplayName} và gửi email kích hoạt Portal (hiệu lực 72 giờ)!`
+            : `Đã kết nạp ${app.fullName} vào ${unitDisplayName} và gửi email chào mừng!`
+          : `Đã kết nạp ${app.fullName} vào ${unitDisplayName} thành công!`,
+      member: sanitizeUser(targetUser),
+      application: app,
+      inviteLink,
+      emailDelivery: emailDelivery
+        ? {
+            success: emailDelivery.success,
+            deliveryMethod: emailDelivery.deliveryMethod,
+            message: emailDelivery.message
+          }
+        : null
+    });
+  }
+);
+
+// POST /api/applications/:id/resend-welcome - Re-issue 72h activation link & resend welcome email (BCN & SysAdmin)
+cmsRouter.post(
+  '/applications/:id/resend-welcome',
+  requireAuth,
+  requireNormalSession,
+  requireRecruitmentAdmin,
+  async (req, res) => {
+    const actor = req.user!;
+    const store = db.get();
+    const app = (store.applications || []).find(a => a.id === req.params.id);
+
+    if (!app) {
+      return res.status(404).json({ success: false, message: 'Không tìm thấy hồ sơ ứng viên.' });
+    }
+    if (app.status !== 'approved') {
+      return res.status(400).json({ success: false, message: 'Chỉ có thể gửi lại thư kích hoạt cho hồ sơ đã được kết nạp thành viên.' });
+    }
+
+    const user = (store.users || []).find(
+      u =>
+        (app.convertedUserId && u.id === app.convertedUserId) ||
+        u.email.toLowerCase() === app.email.toLowerCase() ||
+        u.studentId.trim().toLowerCase() === app.studentId.trim().toLowerCase()
+    );
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'Không tìm thấy tài khoản thành viên tương ứng.' });
+    }
+
+    const { rawToken, tokenHash, expiresAt } = generateSecureResetToken(ONBOARDING_TOKEN_TTL_MS);
+    user.resetTokenHash = tokenHash;
+    user.resetTokenExpiresAt = expiresAt;
+
+    const host = getPublicAppUrl(req);
+    const inviteLink = `${host}/reset-password?token=${rawToken}`;
+    const loginUrl = `${host}/login`;
+    const unitDisplayName = getUnitDisplayName((user.unit || 'BTV') as UnitId);
+
+    const emailDelivery = await sendRecruitmentWelcomeEmail({
+      to: user.email,
+      fullName: user.fullName,
+      unitName: unitDisplayName,
+      activationLink: inviteLink,
+      loginUrl,
+      expiresAt
+    });
+
+    if (!Array.isArray(app.emailHistory)) app.emailHistory = [];
+    app.emailHistory.unshift({
+      type: 'welcome_onboard',
+      sentAt: new Date().toISOString(),
+      success: Boolean(emailDelivery.success),
+      deliveryMethod: emailDelivery.deliveryMethod,
+      note: 'Gửi lại link kích hoạt Portal (hiệu lực 72h)'
+    });
 
     store.auditLogs.unshift({
       id: `audit-${Date.now()}`,
@@ -215,18 +955,221 @@ cmsRouter.post(
       actorName: actor.fullName,
       actorRole: actor.role,
       actorUnit: actor.unit,
-      action: 'Kết nạp thành viên mới',
+      action: 'Gửi lại email kích hoạt tân thành viên',
       targetType: 'Application',
       targetId: app.id,
-      details: `${actor.fullName} kết nạp ứng viên ${app.fullName} vào đơn vị ${targetUnit} với chức vụ: ${targetUser.position}`
+      details: `${actor.fullName} phát hành lại liên kết kích hoạt 72h cho ${user.fullName} (${user.email}).`
     });
 
     db.save();
 
-    res.json({
+    return res.json({
       success: true,
-      message: `Đã kết nạp ${app.fullName} vào ${targetUnit} thành công!`,
-      member: targetUser
+      message:
+        emailDelivery.deliveryMethod === 'smtp' && emailDelivery.success
+          ? `Đã gửi lại email kích hoạt Portal (hiệu lực 72 giờ) tới ${user.email}!`
+          : `Đã tạo lại liên kết kích hoạt 72 giờ cho ${user.fullName} (đã lưu trong Hộp thư Quản trị).`,
+      application: app,
+      inviteLink,
+      emailDelivery: {
+        success: emailDelivery.success,
+        deliveryMethod: emailDelivery.deliveryMethod,
+        message: emailDelivery.message
+      }
+    });
+  }
+);
+
+// DELETE /api/applications/:id - Delete spam/test application (BCN & SysAdmin)
+cmsRouter.delete(
+  '/applications/:id',
+  requireAuth,
+  requireNormalSession,
+  requireRecruitmentAdmin,
+  (req, res) => {
+    const actor = req.user!;
+    const store = db.get();
+    const idx = (store.applications || []).findIndex(a => a.id === req.params.id);
+    if (idx === -1) {
+      return res.status(404).json({ success: false, message: 'Không tìm thấy hồ sơ để xóa.' });
+    }
+
+    const removed = store.applications.splice(idx, 1)[0];
+    store.auditLogs.unshift({
+      id: `audit-${Date.now()}`,
+      timestamp: new Date().toISOString(),
+      actorId: actor.id,
+      actorName: actor.fullName,
+      actorRole: actor.role,
+      actorUnit: actor.unit,
+      action: 'Xóa hồ sơ ứng tuyển',
+      targetType: 'Application',
+      targetId: removed.id,
+      details: `${actor.fullName} đã xóa hồ sơ của ${removed.fullName} (${removed.studentId}).`
+    });
+
+    db.save();
+    return res.json({ success: true, message: `Đã xóa hồ sơ ${removed.id} khỏi hệ thống.` });
+  }
+);
+
+// POST /api/recruitment/waitlist - Public signup for early recruitment notification
+cmsRouter.post('/recruitment/waitlist', (req, res) => {
+  const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+  const rate = checkRateLimit(`waitlist-ip-${clientIp}`, 5, 15 * 60 * 1000);
+  if (!rate.allowed) {
+    return res.status(429).json({
+      success: false,
+      message: `Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau ${Math.ceil((rate.retryAfterSec || 60) / 60)} phút.`
+    });
+  }
+
+  const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+  const fullName = typeof req.body?.fullName === 'string' ? req.body.fullName.trim() : undefined;
+  const studentId = typeof req.body?.studentId === 'string' ? req.body.studentId.trim() : undefined;
+
+  if (!email || !isValidEmailFormat(email)) {
+    return res.status(400).json({
+      success: false,
+      message: 'Vui lòng nhập địa chỉ email hợp lệ để nhận thông báo mở đợt tuyển.'
+    });
+  }
+
+  const store = db.get();
+  if (!Array.isArray(store.recruitmentWaitlist)) {
+    store.recruitmentWaitlist = [];
+  }
+
+  const existing = store.recruitmentWaitlist.find(w => w.email.toLowerCase() === email);
+  if (existing) {
+    if (fullName && !existing.fullName) existing.fullName = fullName;
+    if (studentId && !existing.studentId) existing.studentId = studentId;
+    db.save();
+    return res.json({
+      success: true,
+      alreadyRegistered: true,
+      message: 'Email của bạn đã có trong danh sách nhận thông báo sớm của BK-IC!',
+      entry: existing
+    });
+  }
+
+  const entry: RecruitmentWaitlistEntry = {
+    id: `wl-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    email,
+    fullName: fullName || undefined,
+    studentId: studentId || undefined,
+    createdAt: new Date().toISOString()
+  };
+
+  store.recruitmentWaitlist.unshift(entry);
+  db.save();
+
+  return res.json({
+    success: true,
+    alreadyRegistered: false,
+    message: 'Đăng ký thành công! BK-IC sẽ gửi email thông báo ngay khi đợt tuyển thành viên mới mở đơn.',
+    entry
+  });
+});
+
+// GET /api/recruitment/waitlist - View early-interest waitlist (BCN & SysAdmin)
+cmsRouter.get(
+  '/recruitment/waitlist',
+  requireAuth,
+  requireNormalSession,
+  requireRecruitmentAdmin,
+  (req, res) => {
+    const store = db.get();
+    const waitlist = [...(store.recruitmentWaitlist || [])].sort((a, b) =>
+      (b.createdAt || '').localeCompare(a.createdAt || '')
+    );
+    return res.json({
+      success: true,
+      waitlist,
+      currentBatchId: getCurrentBatchId(store.siteSettings)
+    });
+  }
+);
+
+// POST /api/recruitment/waitlist/notify - Broadcast open recruitment notice to un-notified waitlist entries (BCN & SysAdmin)
+cmsRouter.post(
+  '/recruitment/waitlist/notify',
+  requireAuth,
+  requireNormalSession,
+  requireRecruitmentAdmin,
+  async (req, res) => {
+    const actor = req.user!;
+    const store = db.get();
+    const { phase } = getRecruitmentPhase(store.siteSettings);
+
+    if (phase !== 'open') {
+      return res.status(400).json({
+        success: false,
+        message: 'Chỉ có thể gửi thông báo mở tuyển khi cổng đăng ký đang ở trạng thái Đang mở.'
+      });
+    }
+
+    const currentBatchId = getCurrentBatchId(store.siteSettings);
+    const batchTitle = store.siteSettings?.recruitmentTitle || 'Đợt Tuyển Thành Viên BK-IC';
+    const deadline = store.siteSettings?.recruitmentDeadline || '';
+    const applyUrl = `${getPublicAppUrl(req)}/join`;
+
+    const waitlist = store.recruitmentWaitlist || [];
+    let notifiedCount = 0;
+    let alreadyNotifiedCount = 0;
+    const failedEmails: string[] = [];
+
+    for (const entry of waitlist) {
+      if (entry.batchIdNotified === currentBatchId) {
+        alreadyNotifiedCount++;
+        continue;
+      }
+
+      try {
+        const delivery = await sendRecruitmentWaitlistOpenEmail({
+          to: entry.email,
+          fullName: entry.fullName,
+          batchTitle,
+          deadline,
+          applyUrl
+        });
+        if (isOutboxOrSmtpSuccess(delivery)) {
+          entry.notifiedAt = new Date().toISOString();
+          entry.batchIdNotified = currentBatchId;
+          notifiedCount++;
+        } else {
+          failedEmails.push(entry.email);
+        }
+      } catch {
+        failedEmails.push(entry.email);
+      }
+    }
+
+    if (notifiedCount > 0) {
+      store.auditLogs.unshift({
+        id: `audit-${Date.now()}`,
+        timestamp: new Date().toISOString(),
+        actorId: actor.id,
+        actorName: actor.fullName,
+        actorRole: actor.role,
+        actorUnit: actor.unit,
+        action: 'Gửi thông báo mở tuyển tới danh sách chờ',
+        targetType: 'RecruitmentWaitlist',
+        targetId: currentBatchId,
+        details: `${actor.fullName} gửi email mở tuyển đợt "${batchTitle}" tới ${notifiedCount} sinh viên trong danh sách chờ.`
+      });
+      db.save();
+    }
+
+    return res.json({
+      success: true,
+      message:
+        notifiedCount > 0
+          ? `Đã gửi thông báo mở đợt tuyển tới ${notifiedCount} email trong danh sách chờ!`
+          : 'Tất cả email trong danh sách chờ đã được thông báo cho đợt tuyển hiện tại.',
+      notifiedCount,
+      alreadyNotifiedCount,
+      failedEmails
     });
   }
 );
@@ -599,29 +1542,51 @@ cmsRouter.patch('/partnerships/requests/:id', requireAuth, requireNormalSession,
 // GET /api/settings (Public site settings - strictly excluding internal SMTP configuration)
 cmsRouter.get('/settings', (req, res) => {
   const store = db.get();
-  const todayVN = getVNCurrentDateStr();
-  if (
-    store.siteSettings.recruitmentStatus === 'open' &&
-    store.siteSettings.recruitmentDeadline &&
-    todayVN > store.siteSettings.recruitmentDeadline
-  ) {
-    store.siteSettings.recruitmentStatus = 'closed';
-    db.save();
-  }
   const { smtpConfig, ...safeSettings } = (store.siteSettings || {}) as any;
   res.json({ success: true, settings: safeSettings });
 });
 
-// PATCH /api/settings (Admin, BN, or BTV for recruitment and site settings)
-cmsRouter.patch('/settings', requireAuth, requireNormalSession, requireUnitOrRole(['BN', 'BTV'], ['admin']), (req, res) => {
+// PATCH /api/settings (Strictly BCN & SysAdmin for recruitment and site settings)
+cmsRouter.patch('/settings', requireAuth, requireNormalSession, requireRecruitmentAdmin, (req, res) => {
   const actor = req.user!;
   const store = db.get();
   
   // Do not allow updating smtpConfig via public settings PATCH
-  const { smtpConfig, ...rest } = req.body;
+  const { smtpConfig, ...rest } = req.body || {};
+  const nextStart = rest.recruitmentStartDate ?? store.siteSettings.recruitmentStartDate;
+  const nextDeadline = rest.recruitmentDeadline ?? store.siteSettings.recruitmentDeadline;
+  if (!isValidIsoDate(nextStart) || !isValidIsoDate(nextDeadline)) {
+    return res.status(400).json({
+      success: false,
+      message: 'Định dạng ngày mở đơn hoặc hạn chót không hợp lệ (cần dạng YYYY-MM-DD).'
+    });
+  }
+  if (nextStart && nextDeadline && nextStart > nextDeadline) {
+    return res.status(400).json({
+      success: false,
+      message: 'Ngày bắt đầu mở đơn không được lớn hơn hạn chót kết thúc nhận đơn.'
+    });
+  }
+  if (rest.recruitmentFormUrl && !isValidHttpUrl(String(rest.recruitmentFormUrl).trim())) {
+    return res.status(400).json({
+      success: false,
+      message: 'Liên kết biểu mẫu dự phòng phải là đường dẫn http:// hoặc https:// hợp lệ.'
+    });
+  }
+  if (rest.recruitmentFanpageUrl && !isValidHttpUrl(String(rest.recruitmentFanpageUrl).trim())) {
+    return res.status(400).json({
+      success: false,
+      message: 'Liên kết Fanpage phải là đường dẫn http:// hoặc https:// hợp lệ.'
+    });
+  }
+
   store.siteSettings = {
     ...store.siteSettings,
-    ...rest
+    ...rest,
+    recruitmentBatchId:
+      typeof rest.recruitmentBatchId === 'string' && rest.recruitmentBatchId.trim()
+        ? rest.recruitmentBatchId.trim()
+        : getCurrentBatchId(store.siteSettings)
   };
 
   store.auditLogs.unshift({
@@ -634,12 +1599,13 @@ cmsRouter.patch('/settings', requireAuth, requireNormalSession, requireUnitOrRol
     action: 'Cập nhật cấu hình hệ thống / tuyển dụng',
     targetType: 'SystemSettings',
     targetId: 'siteSettings',
-    details: `${actor.fullName} cập nhật cấu hình: trạng thái tuyển ${store.siteSettings.recruitmentStatus}`
+    details: `${actor.fullName} cập nhật cấu hình: trạng thái tuyển ${store.siteSettings.recruitmentStatus} (đợt ${store.siteSettings.recruitmentBatchId})`
   });
 
   db.save();
 
-  res.json({ success: true, settings: store.siteSettings });
+  const { smtpConfig: _ignored, ...safeSettings } = store.siteSettings as any;
+  res.json({ success: true, settings: safeSettings });
 });
 
 // POST /api/system/clean-test-data - Clean synthetic test accounts and mock sessions (Strictly Admin only)

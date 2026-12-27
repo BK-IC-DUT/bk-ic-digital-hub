@@ -13,6 +13,7 @@ import type {
   ExportLog,
   AuditLog,
   Application,
+  RecruitmentWaitlistEntry,
   InnovationProject,
   ClubEvent,
   ProvenanceArticle,
@@ -89,6 +90,7 @@ export interface DatabaseSchema {
   exportLogs: ExportLog[];
   auditLogs: AuditLog[];
   applications: Application[];
+  recruitmentWaitlist?: RecruitmentWaitlistEntry[];
   projects: InnovationProject[];
   events: ClubEvent[];
   articles: ProvenanceArticle[];
@@ -350,6 +352,7 @@ export const INITIAL_SITE_SETTINGS: SiteSettings = {
   heroTagline: 'Think. Build. Impact.',
   englishTagline: 'Empowering Student Innovation & Entrepreneurship at Danang University of Science and Technology',
   recruitmentStatus: 'closed',
+  recruitmentBatchId: 'batch-2026-01',
   recruitmentDeadline: '2026-11-15',
   recruitmentStartDate: '',
   recruitmentFormUrl: '',
@@ -514,11 +517,15 @@ class DatabaseManager {
     data.exportLogs = Array.isArray(data.exportLogs) ? data.exportLogs : [];
     data.auditLogs = Array.isArray(data.auditLogs) ? data.auditLogs : [];
     data.applications = Array.isArray(data.applications) ? data.applications : [];
+    data.recruitmentWaitlist = Array.isArray(data.recruitmentWaitlist) ? data.recruitmentWaitlist : [];
     data.projects = Array.isArray(data.projects) ? data.projects : [];
     data.events = Array.isArray(data.events) ? data.events : [];
     data.articles = Array.isArray(data.articles) ? data.articles : [];
     data.news = Array.isArray(data.news) && data.news.length > 0 ? data.news : [...INITIAL_NEWS];
-    data.siteSettings = data.siteSettings || INITIAL_SITE_SETTINGS;
+    data.siteSettings = data.siteSettings || { ...INITIAL_SITE_SETTINGS };
+    if (!data.siteSettings.recruitmentBatchId) {
+      data.siteSettings.recruitmentBatchId = INITIAL_SITE_SETTINGS.recruitmentBatchId || 'batch-2026-01';
+    }
 
     return this.applySystemAdminMigration(data);
   }
@@ -702,6 +709,7 @@ class DatabaseManager {
     data.evaluations = [];
     data.notifications = [];
     data.applications = [];
+    data.recruitmentWaitlist = [];
     data.exportLogs = [];
     data.projects = [];
     data.events = [];
@@ -763,6 +771,7 @@ class DatabaseManager {
         }
       ],
       applications: [],
+      recruitmentWaitlist: [],
       projects: [],
       events: [],
       articles: [],

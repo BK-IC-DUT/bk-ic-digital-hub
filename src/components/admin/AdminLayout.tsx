@@ -60,8 +60,15 @@ export const AdminLayout: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Role verification (Section 7 & 12)
-  if (!currentUser || (currentRole !== 'admin' && currentRole !== 'sysadmin' && currentRole !== 'leader')) {
+  // Role verification: allow Admin, SysAdmin, Leader, or any Ban Chủ nhiệm (BN) member
+  const canAccessAdminLayout =
+    currentUser &&
+    (currentRole === 'admin' ||
+      currentRole === 'sysadmin' ||
+      currentRole === 'leader' ||
+      currentUser.unit === 'BN');
+
+  if (!canAccessAdminLayout) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4 bg-slate-950 text-white">
         <div className="max-w-md text-center space-y-4">
@@ -87,6 +94,13 @@ export const AdminLayout: React.FC = () => {
     );
   }
 
+  const canManageRecruitment =
+    currentRole === 'admin' ||
+    currentRole === 'sysadmin' ||
+    currentUser.role === 'admin' ||
+    currentUser.role === 'sysadmin' ||
+    currentUser.unit === 'BN';
+
   const adminNav = [
     { to: '/admin', label: 'Tổng quan & Thống kê', icon: LayoutDashboard, end: true },
     { to: '/admin/members', label: 'Quản lý Thành viên', icon: Users },
@@ -94,7 +108,7 @@ export const AdminLayout: React.FC = () => {
     { to: '/admin/attendance', label: 'Dữ liệu Điểm danh', icon: QrCode },
     { to: '/admin/evaluations', label: 'Đánh giá Rèn luyện', icon: Award },
     { to: '/admin/feedback', label: 'Phản hồi Sinh hoạt', icon: MessageSquare },
-    { to: '/admin/applications', label: 'Đơn Tuyển dụng', icon: FileText },
+    ...(canManageRecruitment ? [{ to: '/admin/applications', label: 'Đơn Tuyển dụng', icon: FileText }] : []),
     { to: '/admin/partnerships', label: 'Đề xuất Hợp tác', icon: Handshake },
     { to: '/admin/content', label: 'Quản trị Nội dung (CMS)', icon: Sliders },
     { to: '/admin/settings', label: 'Cấu hình Hệ thống', icon: Settings }

@@ -70,7 +70,7 @@ export const ResetPasswordPage: React.FC = () => {
           setIsValidToken(false);
           setTokenError(
             res.message ||
-              'Liên kết đặt lại mật khẩu không hợp lệ, đã hết hạn (quá 15 phút) hoặc đã được sử dụng trước đó.'
+              'Liên kết thiết lập/đặt lại mật khẩu không hợp lệ, đã hết hạn hoặc đã được sử dụng trước đó.'
           );
         }
       }
@@ -153,7 +153,7 @@ export const ResetPasswordPage: React.FC = () => {
                   <span>Quy định an toàn BK-IC:</span>
                 </div>
                 <p>
-                  Liên kết đặt lại mật khẩu chỉ có thời hạn <strong>15 phút</strong> và bị vô hiệu hóa ngay sau khi sử dụng một lần nhằm bảo vệ tài khoản sinh viên.
+                  Liên kết thiết lập hoặc đặt lại mật khẩu có thời hạn bảo mật (<strong>15 phút</strong> cho đặt lại mật khẩu, <strong>72 giờ</strong> cho kích hoạt tài khoản tân thành viên) và bị vô hiệu hóa ngay sau khi sử dụng một lần.
                 </p>
               </div>
 

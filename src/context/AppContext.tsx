@@ -6,6 +6,7 @@ import {
   UnitId,
   ClubUnit,
   Application,
+  ApplicationStatus,
   TrainingSession,
   AttendanceRecord,
   AttendanceRequest,
@@ -141,9 +142,59 @@ interface AppContextType {
   // Applications
   applications: Application[];
   reloadApplications: () => Promise<void>;
-  submitApplication: (data: any) => Promise<Application>;
-  updateApplicationStatus: (id: string, status: any, notes?: string) => Promise<void>;
-  convertApplicationToMember: (applicationId: string, unit: UnitId, position?: string) => Promise<User | null>;
+  submitApplication: (data: any) => Promise<{
+    application: Application;
+    message: string;
+    emailDelivery?: { success: boolean; deliveryMethod?: string; message?: string } | null;
+  }>;
+  updateApplication: (
+    id: string,
+    payload: {
+      status?: ApplicationStatus;
+      reviewNotes?: string;
+      interview?: { date: string; time: string; location: string; notes?: string };
+      sendEmail?: boolean;
+      resendInterviewEmail?: boolean;
+    }
+  ) => Promise<{
+    success: boolean;
+    message: string;
+    application: Application;
+    emailDelivery?: { success: boolean; deliveryMethod?: string; message?: string } | null;
+  }>;
+  updateApplicationStatus: (id: string, status: ApplicationStatus, notes?: string) => Promise<void>;
+  bulkInviteInterview: (payload: {
+    applicationIds: string[];
+    interview: { date: string; time: string; location: string; notes?: string };
+    sendEmail?: boolean;
+  }) => Promise<{
+    success: boolean;
+    message: string;
+    invitedCount: number;
+    skippedCount: number;
+    emailedCount: number;
+    failedEmails: string[];
+  }>;
+  convertApplicationToMember: (
+    applicationId: string,
+    unit: UnitId,
+    position?: string,
+    sendEmail?: boolean
+  ) => Promise<{
+    member: User | null;
+    application?: Application;
+    inviteLink?: string;
+    emailDelivery?: { success: boolean; deliveryMethod?: string; message?: string } | null;
+    message?: string;
+  }>;
+  resendApplicationWelcome: (id: string) => Promise<{
+    success: boolean;
+    message: string;
+    application?: Application;
+    inviteLink?: string;
+    emailDelivery?: { success: boolean; deliveryMethod?: string; message?: string } | null;
+  }>;
+  deleteApplication: (id: string) => Promise<{ success: boolean; message: string }>;
 
   // CMS Content
   projects: any[];
@@ -341,16 +392,30 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     }
   }, []);
 
+  const reloadSiteSettings = useCallback(async () => {
+    try {
+      const res = await api.cms.getSettings();
+      if (res?.success && res.settings) {
+        setSiteSettings(prev => ({
+          ...prev,
+          ...res.settings
+        }));
+      }
+    } catch (err) {
+      console.warn('Could not load site settings from backend:', err);
+    }
+  }, []);
+
   // Sync all data from server
   const syncAllData = useCallback(async () => {
     setIsLoading(true);
     setServerError(null);
     try {
-      // Fast path for unauthenticated public visitors: skip protected /api/auth/me call (zero 401 noise)
+      // Fast path for unauthenticated public visitors: load public settings + server time (zero 401 noise)
       if (!getApiAuthToken()) {
         setCurrentUser(null);
         setApiUserContext(null);
-        await refreshServerTime();
+        await Promise.allSettled([reloadSiteSettings(), refreshServerTime()]);
         return;
       }
 
@@ -370,7 +435,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
           // If in mandatory recovery session, do not call protected business endpoints (avoids 403)
           if (userObj.mustChangePassword || userObj.isRecoverySession) {
-            await refreshServerTime();
+            await Promise.allSettled([reloadSiteSettings(), refreshServerTime()]);
             return;
           }
         }
@@ -379,7 +444,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
           setCurrentUser(null);
           setApiAuthToken(null);
           setApiUserContext(null);
-          await refreshServerTime();
+          await Promise.allSettled([reloadSiteSettings(), refreshServerTime()]);
           return;
         }
       }
@@ -387,6 +452,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       const isAdminOrBN = activeUser?.role === 'admin' || activeUser?.role === 'sysadmin' || activeUser?.unit === 'BN';
 
       await Promise.allSettled([
+        reloadSiteSettings(),
         reloadMembers(),
         reloadSessions(),
         reloadAttendance(),
@@ -403,6 +469,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       setIsLoading(false);
     }
   }, [
+    reloadSiteSettings,
     reloadMembers,
     reloadSessions,
     reloadAttendance,
@@ -959,25 +1026,85 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   };
 
   // Applications
-  const submitApplication = async (data: any): Promise<Application> => {
+  const submitApplication = async (data: any) => {
     const res = await api.cms.submitApplication(data);
-    alert(res.message);
-    await reloadApplications();
-    await reloadAuditLogs();
-    return res.application;
+    return {
+      application: res.application,
+      message: res.message,
+      emailDelivery: res.emailDelivery
+    };
   };
 
-  const convertApplicationToMember = async (applicationId: string, unit: UnitId, position?: string): Promise<User | null> => {
-    const res = await api.cms.convertApplicant(applicationId, { unit, position });
-    alert(res.message);
+  const updateApplication = async (
+    id: string,
+    payload: {
+      status?: ApplicationStatus;
+      reviewNotes?: string;
+      interview?: { date: string; time: string; location: string; notes?: string };
+      sendEmail?: boolean;
+      resendInterviewEmail?: boolean;
+    }
+  ) => {
+    const res = await api.cms.updateApplication(id, payload);
+    setApplications(prev => prev.map(a => (a.id === id ? res.application : a)));
+    await reloadAuditLogs();
+    return res;
+  };
+
+  const updateApplicationStatus = async (id: string, status: ApplicationStatus, notes?: string) => {
+    await updateApplication(id, { status, reviewNotes: notes });
+  };
+
+  const bulkInviteInterview = async (payload: {
+    applicationIds: string[];
+    interview: { date: string; time: string; location: string; notes?: string };
+    sendEmail?: boolean;
+  }) => {
+    const res = await api.cms.bulkInviteInterview(payload);
     await reloadApplications();
+    await reloadAuditLogs();
+    return res;
+  };
+
+  const convertApplicationToMember = async (
+    applicationId: string,
+    unit: UnitId,
+    position?: string,
+    sendEmail: boolean = true
+  ) => {
+    const res = await api.cms.convertApplicant(applicationId, { unit, position, sendEmail });
+    if (res.application) {
+      setApplications(prev => prev.map(a => (a.id === applicationId ? res.application! : a)));
+    } else {
+      await reloadApplications();
+    }
     await reloadMembers();
     await reloadAuditLogs();
-    return res.member;
+    return {
+      member: res.member,
+      application: res.application,
+      inviteLink: res.inviteLink,
+      emailDelivery: res.emailDelivery,
+      message: res.message
+    };
   };
 
-  const updateApplicationStatus = async (id: string, status: any, notes?: string) => {
-    setApplications(prev => prev.map(a => a.id === id ? { ...a, status, reviewNotes: notes } : a));
+  const resendApplicationWelcome = async (id: string) => {
+    const res = await api.cms.resendApplicationWelcome(id);
+    if (res.application) {
+      setApplications(prev => prev.map(a => (a.id === id ? res.application! : a)));
+    } else {
+      await reloadApplications();
+    }
+    await reloadAuditLogs();
+    return res;
+  };
+
+  const deleteApplication = async (id: string) => {
+    const res = await api.cms.deleteApplication(id);
+    setApplications(prev => prev.filter(a => a.id !== id));
+    await reloadAuditLogs();
+    return res;
   };
 
   const addProject = (prj: any) => {
@@ -1117,8 +1244,12 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         applications,
         reloadApplications,
         submitApplication,
+        updateApplication,
         updateApplicationStatus,
+        bulkInviteInterview,
         convertApplicationToMember,
+        resendApplicationWelcome,
+        deleteApplication,
 
         projects,
         events,

@@ -166,6 +166,32 @@ export function requireAdmin(req: Request, res: Response, next: NextFunction) {
 }
 
 /**
+ * Recruitment Administration Access Middleware.
+ * Strictly limited to Ban Chủ nhiệm (unit === 'BN' or role === 'admin') and System Administrator (role === 'sysadmin').
+ * Blocks ordinary BTV members and BDH/BTV leaders from accessing applicant PII or onboarding controls.
+ */
+export function requireRecruitmentAdmin(req: Request, res: Response, next: NextFunction) {
+  if (!req.user) {
+    return res.status(401).json({
+      success: false,
+      code: 'UNAUTHORIZED',
+      message: 'Yêu cầu đăng nhập để truy cập quản trị tuyển thành viên.'
+    });
+  }
+
+  const isAuthorized = isAdminRole(req.user.role) || req.user.unit === 'BN';
+  if (!isAuthorized) {
+    return res.status(403).json({
+      success: false,
+      code: 'FORBIDDEN',
+      message: 'Chỉ Ban Chủ nhiệm (BCN) và Quản trị Hệ thống mới có quyền quản lý hồ sơ tuyển thành viên.'
+    });
+  }
+
+  next();
+}
+
+/**
  * Unit or Role based access control middleware (e.g. BN, BDH, BTV or specific roles).
  */
 export function requireUnitOrRole(units: UnitId[], roles: UserRole[]) {

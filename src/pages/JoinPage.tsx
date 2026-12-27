@@ -1,134 +1,333 @@
-// BK-IC Member Recruitment Application & Status Tracker Page
-import React, { useState } from 'react';
+// BK-IC Member Recruitment Application, Waitlist & Secure 3-Round Status Tracker Page
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import confetti from 'canvas-confetti';
+import {
+  CheckCircle2,
+  Clock,
+  Calendar,
+  MapPin,
+  Copy,
+  Check,
+  AlertCircle,
+  Bell,
+  Search,
+  ExternalLink,
+  Mail,
+  FileCheck2
+} from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { api } from '../services/api';
 import { extractAcademicYear } from '../utils/academicYear';
+import { getRecruitmentPhase, formatVNDateDisplay } from '../utils/recruitmentSchedule';
 import { PageHeroBanner } from '../components/layout/PageHeroBanner';
 import { PageContentCanvas } from '../components/layout/PageContentCanvas';
 import { ScrollReveal } from '../components/effects/ScrollReveal';
+import { ActivityCountdown } from '../components/activities/ActivityCountdown';
+import type { ApplicationStatus } from '../types';
+
+const DUT_FACULTIES = [
+  'Khoa Công nghệ Thông tin',
+  'Khoa Điện tử và Trí tuệ nhân tạo',
+  'Khoa Điện tử - Viễn thông',
+  'Khoa Điện',
+  'Khoa Cơ khí',
+  'Khoa Cơ khí Giao thông',
+  'Khoa Quản lý Dự án',
+  'Khoa Kiến trúc',
+  'Khoa Xây dựng Dân dụng & Công nghiệp',
+  'Khoa Xây dựng Cầu - Đường',
+  'Khoa Xây dựng Công trình Thủy',
+  'Khoa Hóa',
+  'Khoa Môi trường',
+  'Khoa Khoa học Công nghệ Tiên tiến (FAST)',
+  'Khoa Công nghệ Nhiệt - Điện lạnh'
+];
+
+interface TrackedApplication {
+  id: string;
+  fullName: string;
+  studentId: string;
+  faculty: string;
+  classId: string;
+  status: ApplicationStatus;
+  submittedAt: string;
+  recruitmentBatch?: string;
+  interview?: {
+    date: string;
+    time: string;
+    location: string;
+    notes?: string;
+  } | null;
+}
 
 export const JoinPage: React.FC = () => {
-  const { submitApplication, applications, siteSettings } = useApp();
-  const [activeTab, setActiveTab] = useState<'apply' | 'track'>('apply');
+  const { submitApplication, siteSettings } = useApp();
+  const [searchParams] = useSearchParams();
 
-  // Form State
+  const initialTab = searchParams.get('tab') === 'track' ? 'track' : 'apply';
+  const [activeTab, setActiveTab] = useState<'apply' | 'track'>(initialTab);
+  const [nowTick, setNowTick] = useState<number>(() => Date.now());
+
+  // Unified Application Form State (No ban/committee selection)
   const [formData, setFormData] = useState({
     fullName: '',
     studentId: '',
     email: '',
     phone: '',
-    faculty: 'Khoa Công nghệ Thông tin',
+    faculty: DUT_FACULTIES[0],
     classId: '',
-    academicYear: 'K24 (Năm nhất)',
-    interestTrack: 'Tech & Innovation',
     motivation: '',
     skills: '',
-    experience: '',
     portfolioUrl: ''
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submitErrorCode, setSubmitErrorCode] = useState<string | null>(null);
+  const [submittedResult, setSubmittedResult] = useState<{
+    code: string;
+    studentId: string;
+    email: string;
+    message: string;
+    emailSent?: boolean;
+  } | null>(null);
+  const [copiedCode, setCopiedCode] = useState(false);
 
-  const [submittedAppId, setSubmittedAppId] = useState<string | null>(null);
-  const [searchStudentId, setSearchStudentId] = useState('');
-  const [foundApp, setFoundApp] = useState<any | null>(null);
-  const [searched, setSearched] = useState(false);
+  // Waitlist State (for closed / scheduled / expired phases)
+  const [waitlistEmail, setWaitlistEmail] = useState('');
+  const [waitlistName, setWaitlistName] = useState('');
+  const [waitlistMssv, setWaitlistMssv] = useState('');
+  const [waitlistSubmitting, setWaitlistSubmitting] = useState(false);
+  const [waitlistFeedback, setWaitlistFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
-  const dutFaculties = [
-    'Khoa Công nghệ Thông tin',
-    'Khoa Điện tử - Viễn thông',
-    'Khoa Điện',
-    'Khoa Cơ khí',
-    'Khoa Cơ khí Giao thông',
-    'Khoa Quản lý Dự án',
-    'Khoa Kiến trúc',
-    'Khoa Xây dựng Công trình Thủy',
-    'Khoa Xây dựng Dân dụng & Công nghiệp',
-    'Khoa Hóa',
-    'Khoa Môi trường'
-  ];
+  // Secure Tracker State (MSSV + Application Code)
+  const [trackStudentId, setTrackStudentId] = useState(() => searchParams.get('mssv') || '');
+  const [trackCode, setTrackCode] = useState(() => searchParams.get('code') || '');
+  const [isTracking, setIsTracking] = useState(false);
+  const [trackError, setTrackError] = useState<string | null>(null);
+  const [trackedApp, setTrackedApp] = useState<TrackedApplication | null>(null);
 
-  const tracks = [
-    {
-      id: 'BDH',
-      name: 'Ban Điều hành (BĐH)',
-      desc: 'Tổ chức hoạt động chuyên môn, phối hợp giữa các ban và điều phối dự án đổi mới sáng tạo.'
-    },
-    {
-      id: 'BTV',
-      name: 'Ban Thành viên (BTV)',
-      desc: 'Quản lý hồ sơ thành viên, theo dõi tình trạng thành viên và thực hiện các nghiệp vụ nhân sự, điểm danh.'
-    },
-    {
-      id: 'BN',
-      name: 'Ban Chủ nhiệm (BCN)',
-      desc: 'Quản lý chung và đưa ra quyết định phê duyệt cuối cùng theo thẩm quyền.'
-    }
-  ];
-
-  const todayStr = new Date().toISOString().split('T')[0];
-  const isStarted = !siteSettings.recruitmentStartDate || todayStr >= siteSettings.recruitmentStartDate;
-  const isExpired = !!siteSettings.recruitmentDeadline && todayStr > siteSettings.recruitmentDeadline;
-  const isOpen = siteSettings.recruitmentStatus === 'open' && isStarted && !isExpired;
+  const phaseInfo = getRecruitmentPhase(siteSettings, new Date(nowTick));
   const fanpageUrl = siteSettings.recruitmentFanpageUrl || 'https://www.facebook.com/dut.bkic';
+  const backupFormUrl = siteSettings.recruitmentFormUrl?.trim() || '';
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.fullName || !formData.studentId || !formData.email || !formData.motivation) {
-      alert('Vui lòng điền đầy đủ các thông tin bắt buộc (*).');
+  const performTrackLookup = async (mssv: string, code: string) => {
+    setTrackError(null);
+    setTrackedApp(null);
+    if (!mssv.trim() || !code.trim()) {
+      setTrackError('Vui lòng nhập đầy đủ cả MSSV và Mã hồ sơ để tra cứu.');
       return;
     }
-
-    const created = await submitApplication({
-      fullName: formData.fullName,
-      studentId: formData.studentId,
-      email: formData.email,
-      phone: formData.phone,
-      faculty: formData.faculty,
-      classId: formData.classId || 'DUT-2026',
-      academicYear: formData.academicYear,
-      interestTrack: formData.interestTrack,
-      motivation: formData.motivation,
-      skills: formData.skills,
-      experience: formData.experience,
-      portfolioUrl: formData.portfolioUrl
-    });
-
-    setSubmittedAppId(created.id);
-
+    setIsTracking(true);
     try {
-      confetti({
-        particleCount: 100,
-        spread: 70,
-        origin: { y: 0.6 }
+      const res = await api.cms.trackApplication({
+        studentId: mssv.trim(),
+        applicationCode: code.trim()
       });
-    } catch {
-      // fallback
+      setTrackedApp(res.application);
+    } catch (err: any) {
+      setTrackError(err?.message || 'Không tìm thấy hồ sơ phù hợp. Vui lòng kiểm tra lại MSSV và Mã hồ sơ.');
+    } finally {
+      setIsTracking(false);
     }
   };
 
-  const handleTrackSearch = (e: React.FormEvent) => {
+  // Auto-run lookup if arriving directly from email tracking link (?tab=track&code=...&mssv=...)
+  useEffect(() => {
+    const qTab = searchParams.get('tab');
+    const qCode = searchParams.get('code');
+    const qMssv = searchParams.get('mssv');
+    if (qTab === 'track') {
+      setActiveTab('track');
+      if (qCode && qMssv) {
+        setTrackCode(qCode);
+        setTrackStudentId(qMssv);
+        performTrackLookup(qMssv, qCode);
+      }
+    }
+  }, [searchParams]);
+
+  const handleApplicationSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSearched(true);
-    const query = searchStudentId.trim().toLowerCase();
-    const match = applications.find(
-      a => a.studentId.toLowerCase() === query || a.id.toLowerCase() === query || a.email.toLowerCase() === query
+    setSubmitError(null);
+    setSubmitErrorCode(null);
+
+    if (
+      !formData.fullName.trim() ||
+      !formData.studentId.trim() ||
+      !formData.email.trim() ||
+      !formData.phone.trim() ||
+      !formData.classId.trim() ||
+      !formData.motivation.trim()
+    ) {
+      setSubmitError('Vui lòng điền đầy đủ các thông tin bắt buộc được đánh dấu (*).');
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const result = await submitApplication({
+        fullName: formData.fullName.trim(),
+        studentId: formData.studentId.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        faculty: formData.faculty,
+        classId: formData.classId.trim(),
+        academicYear: extractAcademicYear(formData.classId),
+        motivation: formData.motivation.trim(),
+        skills: formData.skills.trim(),
+        portfolioUrl: formData.portfolioUrl.trim() || undefined
+      });
+
+      setSubmittedResult({
+        code: result.application.id,
+        studentId: result.application.studentId,
+        email: result.application.email,
+        message: result.message,
+        emailSent: result.emailDelivery?.deliveryMethod === 'smtp' && result.emailDelivery?.success
+      });
+
+      try {
+        confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+      } catch {
+        // optional celebration effect
+      }
+    } catch (err: any) {
+      setSubmitErrorCode(err?.data?.code || err?.code || null);
+      setSubmitError(err?.message || 'Không thể gửi đơn ứng tuyển vào lúc này. Vui lòng thử lại.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleWaitlistSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setWaitlistFeedback(null);
+    if (!waitlistEmail.trim()) {
+      setWaitlistFeedback({ type: 'error', text: 'Vui lòng nhập địa chỉ email của bạn.' });
+      return;
+    }
+
+    setWaitlistSubmitting(true);
+    try {
+      const res = await api.cms.joinRecruitmentWaitlist({
+        email: waitlistEmail.trim(),
+        fullName: waitlistName.trim() || undefined,
+        studentId: waitlistMssv.trim() || undefined
+      });
+      setWaitlistFeedback({ type: 'success', text: res.message });
+      setWaitlistEmail('');
+      setWaitlistName('');
+      setWaitlistMssv('');
+    } catch (err: any) {
+      setWaitlistFeedback({
+        type: 'error',
+        text: err?.message || 'Không thể đăng ký nhận thông báo. Vui lòng kiểm tra lại email.'
+      });
+    } finally {
+      setWaitlistSubmitting(false);
+    }
+  };
+
+  const handleCopyCode = async (code: string) => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 2000);
+    } catch {
+      // clipboard fallback ignored
+    }
+  };
+
+  const renderTrackerStepper = (app: TrackedApplication) => {
+    const normalized = app.status === 'under_review' ? 'interview_invited' : app.status;
+    const isInvited = normalized === 'interview_invited';
+    const isApproved = normalized === 'approved';
+    const isRejected = normalized === 'rejected';
+
+    const steps = [
+      {
+        num: '01',
+        title: 'Nộp hồ sơ trực tuyến',
+        desc: `Đã tiếp nhận ngày ${new Date(app.submittedAt).toLocaleDateString('vi-VN')}`,
+        state: 'done' as const
+      },
+      {
+        num: '02',
+        title: 'Phỏng vấn trực tiếp',
+        desc: isInvited
+          ? 'Đã duyệt — Xem lịch bên dưới'
+          : isApproved
+            ? 'Đã hoàn thành phỏng vấn'
+            : isRejected
+              ? 'Kết thúc quá trình xét tuyển'
+              : 'Đang chờ BCN xét duyệt hồ sơ',
+        state: isApproved ? ('done' as const) : isInvited ? ('active' as const) : ('upcoming' as const)
+      },
+      {
+        num: '03',
+        title: 'Công nhận Thành viên',
+        desc: isApproved
+          ? 'Chúc mừng bạn đã trúng tuyển!'
+          : isRejected
+            ? 'Chưa phù hợp đợt tuyển này'
+            : 'Chờ kết quả sau phỏng vấn',
+        state: isApproved ? ('done' as const) : isRejected ? ('rejected' as const) : ('upcoming' as const)
+      }
+    ];
+
+    return (
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {steps.map(step => {
+          const cardStyles =
+            step.state === 'done'
+              ? 'border-emerald-200 bg-emerald-50/70'
+              : step.state === 'active'
+                ? 'border-[#38BDF8] bg-[#F0F8FF] ring-1 ring-[#38BDF8]/30'
+                : step.state === 'rejected'
+                  ? 'border-rose-200 bg-rose-50/60'
+                  : 'border-slate-200 bg-white';
+          const badgeStyles =
+            step.state === 'done'
+              ? 'bg-emerald-600 text-white'
+              : step.state === 'active'
+                ? 'bg-[#0284C7] text-white'
+                : step.state === 'rejected'
+                  ? 'bg-rose-500 text-white'
+                  : 'bg-slate-200 text-slate-600';
+
+          return (
+            <div key={step.num} className={`rounded-2xl border p-4 space-y-2 ${cardStyles}`}>
+              <div className="flex items-center justify-between">
+                <span className={`inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-mono font-bold ${badgeStyles}`}>
+                  Vòng {step.num}
+                </span>
+                {step.state === 'done' && <CheckCircle2 className="h-4 w-4 text-emerald-600" />}
+                {step.state === 'active' && <Clock className="h-4 w-4 text-[#0284C7]" />}
+              </div>
+              <div className="font-bold text-sm text-[#0F172A]">{step.title}</div>
+              <div className="text-xs text-slate-600 leading-relaxed">{step.desc}</div>
+            </div>
+          );
+        })}
+      </div>
     );
-    setFoundApp(match || null);
   };
 
   return (
     <div className="min-h-screen text-[#334155] selection:bg-sky-100 selection:text-[#0284C7] overflow-x-clip">
-      {/* 1. Institutional Hero Banner (Cosmic Gradient + Flowing Light Trails) */}
       <PageHeroBanner
         breadcrumbs={[{ label: 'Tuyển thành viên' }]}
-        eyebrow="TUYỂN THÀNH VIÊN BK-IC GEN 2026 • DUT"
+        eyebrow={siteSettings.recruitmentTitle || 'CỔNG TUYỂN THÀNH VIÊN • BK-IC DUT'}
         title="Gia nhập Bách Khoa"
         titleHighlight="Innovation Club"
-        subtitle="Cùng chúng mình xây dựng những sản phẩm công nghệ tạo ra tác động thực tế cho cộng đồng sinh viên DUT và xã hội."
+        subtitle="Ứng tuyển trực tuyến vào BK-IC — môi trường đổi mới sáng tạo, công nghệ và khởi nghiệp dành cho sinh viên Trường ĐH Bách khoa – ĐHĐN."
         actions={
           <div className="inline-flex p-1 bg-white/10 border border-white/20 backdrop-blur-md rounded-2xl shadow-xs">
             <button
+              type="button"
               onClick={() => setActiveTab('apply')}
-              className={`px-5 py-2.5 text-sm font-bold rounded-xl transition duration-200 ${
+              className={`px-4 sm:px-5 py-2.5 text-sm font-bold rounded-xl transition duration-200 cursor-pointer ${
                 activeTab === 'apply'
                   ? 'bg-gradient-to-r from-white via-slate-100 to-sky-50 text-[#075985] shadow-xs'
                   : 'text-slate-200 hover:text-white'
@@ -137,422 +336,618 @@ export const JoinPage: React.FC = () => {
               Nộp đơn Ứng tuyển
             </button>
             <button
+              type="button"
               onClick={() => setActiveTab('track')}
-              className={`px-5 py-2.5 text-sm font-bold rounded-xl transition duration-200 ${
+              className={`px-4 sm:px-5 py-2.5 text-sm font-bold rounded-xl transition duration-200 cursor-pointer ${
                 activeTab === 'track'
                   ? 'bg-gradient-to-r from-white via-slate-100 to-sky-50 text-[#075985] shadow-xs'
                   : 'text-slate-200 hover:text-white'
               }`}
             >
-              Tra cứu Trạng thái Hồ sơ
+              Tra cứu Hồ sơ
             </button>
           </div>
         }
       />
 
-      {/* 2. Seamless Pure White Content Canvas with Tech Grid & Trails */}
       <PageContentCanvas className="max-w-4xl">
-        {/* TAB 1: APPLICATION FORM */}
+        {/* TAB 1: APPLICATION / SCHEDULED / WAITLIST */}
         {activeTab === 'apply' && (
-          <ScrollReveal direction="up" distance={20} duration={0.65}>
-            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-10 shadow-xs hover:border-[#38BDF8]/60 hover:shadow-xl hover:shadow-sky-500/5 transition-all duration-300">
-            {!isOpen ? (
-              <div className="text-center py-10 space-y-6">
-                <div className="space-y-3 max-w-lg mx-auto">
-                  <h2 className="text-3xl font-bold text-slate-900">
-                    Chưa mở đợt tuyển thành viên mới
-                  </h2>
-                  <div className="rounded-2xl border border-blue-200 bg-blue-50/70 p-5 text-base sm:text-lg text-slate-800 leading-relaxed font-medium">
-                    Hiện tại chưa đến thời gian tuyển thành viên mới. Hãy theo dõi Fanpage chính thức của BK-IC để cập nhật thông tin về đợt tuyển tiếp theo!
+          <ScrollReveal direction="up" distance={20} duration={0.6}>
+            <div className="rounded-3xl border border-slate-200/80 bg-white p-5 sm:p-10 shadow-xs space-y-8">
+              {phaseInfo.phase !== 'open' ? (
+                <div className="space-y-8 py-2">
+                  {/* Status Header */}
+                  <div className="text-center space-y-4 max-w-xl mx-auto">
+                    {phaseInfo.phase === 'scheduled' ? (
+                      <>
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E0F2FE] text-[#075985] text-xs font-bold uppercase tracking-wider">
+                          <Calendar className="h-3.5 w-3.5" />
+                          <span>Sắp mở đợt tuyển thành viên</span>
+                        </div>
+                        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+                          {siteSettings.recruitmentTitle || 'Đợt tuyển thành viên mới sắp mở đơn!'}
+                        </h2>
+                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                          Cổng nộp đơn sẽ tự động mở vào lúc <strong>00:00 ngày {formatVNDateDisplay(siteSettings.recruitmentStartDate)}</strong> (giờ Việt Nam)
+                          {siteSettings.recruitmentDeadline
+                            ? ` và kéo dài đến hết ngày ${formatVNDateDisplay(siteSettings.recruitmentDeadline)}.`
+                            : '.'}
+                        </p>
+                        {phaseInfo.startIso && (
+                          <div className="pt-2 max-w-md mx-auto">
+                            <ActivityCountdown
+                              deadlineIso={phaseInfo.startIso}
+                              label="Thời gian còn lại đến lúc mở cổng nộp đơn"
+                              expiredLabel="Cổng nộp đơn đã mở!"
+                              onExpire={() => setNowTick(Date.now())}
+                            />
+                          </div>
+                        )}
+                      </>
+                    ) : phaseInfo.phase === 'expired' ? (
+                      <>
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold uppercase tracking-wider">
+                          <Clock className="h-3.5 w-3.5" />
+                          <span>Đã hết hạn nhận hồ sơ</span>
+                        </div>
+                        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+                          Đợt tuyển thành viên vừa kết thúc
+                        </h2>
+                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                          Cảm ơn các bạn sinh viên đã quan tâm. Nếu bạn đã nộp hồ sơ, hãy dùng mục <strong>Tra cứu Hồ sơ</strong> để xem tiến độ phỏng vấn nhé.
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 text-xs font-bold uppercase tracking-wider">
+                          <Clock className="h-3.5 w-3.5" />
+                          <span>Đợt tuyển đang đóng</span>
+                        </div>
+                        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+                          Chưa mở đợt tuyển thành viên mới
+                        </h2>
+                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                          Hiện tại chưa đến thời gian tiếp nhận hồ sơ mới. Để lại email bên dưới để nhận thông báo sớm nhất ngay khi BK-IC mở đơn!
+                        </p>
+                      </>
+                    )}
                   </div>
-                </div>
 
-                <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-                  <a
-                    href={fanpageUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#245BFA] px-7 py-3 text-sm font-bold text-white hover:bg-blue-700 transition shadow-xs"
-                  >
-                    <span>Theo dõi Fanpage chính thức</span>
-                  </a>
-                  <button
-                    onClick={() => setActiveTab('track')}
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition"
-                  >
-                    <span>Tra cứu hồ sơ đã nộp</span>
-                  </button>
-                </div>
-              </div>
-            ) : submittedAppId ? (
-              <div className="text-center py-8 space-y-5">
-                <div className="space-y-2">
-                  <h2 className="text-3xl font-bold text-slate-900">
-                    Nộp đơn ứng tuyển thành công!
-                  </h2>
-                  <p className="text-base text-slate-600 max-w-md mx-auto leading-relaxed">
-                    Hội đồng Tuyển dụng BK-IC đã tiếp nhận hồ sơ của bạn. Chúng mình sẽ liên hệ qua email và số điện thoại để thông báo lịch phỏng vấn.
-                  </p>
-                </div>
-
-                <div className="max-w-xs mx-auto rounded-xl bg-slate-50 border border-slate-200 p-4 font-mono text-sm text-slate-700">
-                  Mã hồ sơ: <strong className="text-blue-600 text-base">{submittedAppId}</strong>
-                </div>
-
-                <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-                  <button
-                    onClick={() => {
-                      setSubmittedAppId(null);
-                      setFormData({
-                        fullName: '',
-                        studentId: '',
-                        email: '',
-                        phone: '',
-                        faculty: 'Khoa Công nghệ Thông tin',
-                        classId: '',
-                        academicYear: 'K24 (Năm nhất)',
-                        interestTrack: 'BDH',
-                        motivation: '',
-                        skills: '',
-                        experience: '',
-                        portfolioUrl: ''
-                      });
-                    }}
-                    className="rounded-xl border border-slate-300 px-6 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition"
-                  >
-                    Nộp đơn khác
-                  </button>
-                  <button
-                    onClick={() => {
-                      setActiveTab('track');
-                      setSearchStudentId(formData.studentId);
-                      setSubmittedAppId(null);
-                    }}
-                    className="rounded-xl bg-[#245BFA] px-6 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 transition"
-                  >
-                    Xem tiến độ xét duyệt
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-8">
-                {/* Notice */}
-                <div className="rounded-xl bg-blue-50 border border-blue-200 p-4 text-sm text-blue-900 leading-relaxed flex items-start gap-2.5">
-                  <div>
-                    <strong>Quy trình tuyển dụng minh bạch:</strong> Tất cả sinh viên đang theo học tại Trường ĐH Bách khoa - ĐHĐN đều có cơ hội bình đẳng. Đơn ứng tuyển sẽ được xem xét kỹ lưỡng bởi Ban Chủ nhiệm (BCN) và Ban Thành viên (BTV) trước khi xếp lịch phỏng vấn.
-                  </div>
-                </div>
-
-                {/* Section 1: Personal Info */}
-                <div className="space-y-4">
-                  <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
-                    <span>1. Thông tin Cá nhân & Học tập</span>
-                  </h3>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-sm font-semibold text-slate-700 mb-1">
-                        Họ và tên *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="Nguyễn Văn An"
-                        value={formData.fullName}
-                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:border-blue-500 focus:outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-semibold text-slate-700 mb-1">
-                        Mã số sinh viên (MSSV) *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="Ví dụ: 102240012"
-                        value={formData.studentId}
-                        onChange={(e) => setFormData({ ...formData, studentId: e.target.value })}
-                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono text-slate-800 focus:border-blue-500 focus:outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-semibold text-slate-700 mb-1">
-                        Email sinh viên (hoặc Gmail cá nhân) *
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        placeholder="an.nv@dut.udn.vn"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:border-blue-500 focus:outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-semibold text-slate-700 mb-1">
-                        Số điện thoại / Zalo *
-                      </label>
-                      <input
-                        type="tel"
-                        required
-                        placeholder="0901 234 567"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-800 focus:border-blue-500 focus:outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-semibold text-slate-700 mb-1">
-                        Khoa đào tạo *
-                      </label>
-                      <select
-                        value={formData.faculty}
-                        onChange={(e) => setFormData({ ...formData, faculty: e.target.value })}
-                        className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-800 focus:border-blue-500 focus:outline-none"
-                      >
-                        {dutFaculties.map((f) => (
-                          <option key={f} value={f}>{f}</option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2">
+                  {/* Early-Interest Waitlist Card */}
+                  <div className="max-w-xl mx-auto rounded-2xl border border-[#BAE6FD] bg-[#F0F8FF]/80 p-5 sm:p-6 space-y-4">
+                    <div className="flex items-start gap-3">
+                      <div className="h-9 w-9 rounded-xl bg-[#0284C7] text-white flex items-center justify-center shrink-0">
+                        <Bell className="h-4 w-4" />
+                      </div>
                       <div>
-                        <div className="flex items-center justify-between mb-1">
+                        <h3 className="text-base font-bold text-[#075985]">
+                          Đăng ký nhận thông báo khi mở tuyển
+                        </h3>
+                        <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                          Chúng mình sẽ gửi email thông báo ngay khi cổng nộp đơn chính thức mở.
+                        </p>
+                      </div>
+                    </div>
+
+                    {waitlistFeedback && (
+                      <div
+                        className={`rounded-xl p-3 text-sm flex items-start gap-2 ${
+                          waitlistFeedback.type === 'success'
+                            ? 'bg-emerald-50 border border-emerald-200 text-emerald-800'
+                            : 'bg-rose-50 border border-rose-200 text-rose-700'
+                        }`}
+                      >
+                        {waitlistFeedback.type === 'success' ? (
+                          <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
+                        ) : (
+                          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                        )}
+                        <span>{waitlistFeedback.text}</span>
+                      </div>
+                    )}
+
+                    <form onSubmit={handleWaitlistSubmit} className="space-y-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input
+                          type="text"
+                          placeholder="Họ và tên (tùy chọn)"
+                          value={waitlistName}
+                          onChange={e => setWaitlistName(e.target.value)}
+                          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-[#0284C7] focus:outline-none"
+                        />
+                        <input
+                          type="text"
+                          placeholder="MSSV (tùy chọn)"
+                          value={waitlistMssv}
+                          onChange={e => setWaitlistMssv(e.target.value)}
+                          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-mono text-slate-800 focus:border-[#0284C7] focus:outline-none"
+                        />
+                      </div>
+                      <div className="flex flex-col sm:flex-row gap-2.5">
+                        <input
+                          type="email"
+                          required
+                          placeholder="Nhập email của bạn (vd: ten@dut.udn.vn) *"
+                          value={waitlistEmail}
+                          onChange={e => setWaitlistEmail(e.target.value)}
+                          className="flex-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-[#0284C7] focus:outline-none"
+                        />
+                        <button
+                          type="submit"
+                          disabled={waitlistSubmitting}
+                          className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0284C7] text-white text-sm font-bold hover:bg-[#075985] transition disabled:opacity-60 cursor-pointer shrink-0"
+                        >
+                          {waitlistSubmitting ? 'Đang lưu...' : 'Nhận thông báo sớm'}
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+
+                  {/* Secondary Actions */}
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+                    <a
+                      href={fanpageUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#075985] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#0284C7] transition"
+                    >
+                      <span>Theo dõi Fanpage BK-IC</span>
+                      <ExternalLink className="h-4 w-4" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('track')}
+                      className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer"
+                    >
+                      <Search className="h-4 w-4" />
+                      <span>Tra cứu hồ sơ đã nộp</span>
+                    </button>
+                  </div>
+                </div>
+              ) : submittedResult ? (
+                <div className="text-center py-6 space-y-6 max-w-lg mx-auto">
+                  <div className="h-14 w-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                    <CheckCircle2 className="h-8 w-8" />
+                  </div>
+                  <div className="space-y-2">
+                    <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+                      Nộp hồ sơ thành công!
+                    </h2>
+                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                      {submittedResult.message}
+                    </p>
+                  </div>
+
+                  {/* Application Code Copy Box */}
+                  <div className="rounded-2xl bg-[#F0F8FF] border border-[#7DD3FC] p-5 space-y-2">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#0284C7]">
+                      Mã hồ sơ tra cứu của bạn (hãy lưu lại)
+                    </div>
+                    <div className="flex items-center justify-center gap-3">
+                      <span className="font-mono text-2xl sm:text-3xl font-black text-[#075985] tracking-wider">
+                        {submittedResult.code}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleCopyCode(submittedResult.code)}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-[#BAE6FD] text-xs font-semibold text-[#075985] hover:bg-[#E0F2FE] transition cursor-pointer"
+                      >
+                        {copiedCode ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+                        <span>{copiedCode ? 'Đã sao chép' : 'Sao chép'}</span>
+                      </button>
+                    </div>
+                    <div className="text-xs text-slate-500 flex items-center justify-center gap-1.5 pt-1">
+                      <Mail className="h-3.5 w-3.5 text-[#0284C7]" />
+                      <span>
+                        {submittedResult.emailSent
+                          ? `Đã gửi email xác nhận đến ${submittedResult.email}`
+                          : `Hãy chụp màn hình hoặc lưu lại mã hồ sơ cùng MSSV ${submittedResult.studentId}`}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const mssv = submittedResult.studentId;
+                        const code = submittedResult.code;
+                        setSubmittedResult(null);
+                        setTrackStudentId(mssv);
+                        setTrackCode(code);
+                        setActiveTab('track');
+                        performTrackLookup(mssv, code);
+                      }}
+                      className="w-full sm:w-auto min-h-[46px] rounded-xl bg-[#0284C7] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#075985] transition cursor-pointer"
+                    >
+                      Xem tiến độ hồ sơ ngay
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubmittedResult(null);
+                        setFormData({
+                          fullName: '',
+                          studentId: '',
+                          email: '',
+                          phone: '',
+                          faculty: DUT_FACULTIES[0],
+                          classId: '',
+                          motivation: '',
+                          skills: '',
+                          portfolioUrl: ''
+                        });
+                      }}
+                      className="w-full sm:w-auto min-h-[46px] rounded-xl border border-slate-300 px-6 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer"
+                    >
+                      Nộp hồ sơ khác
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleApplicationSubmit} className="space-y-8">
+                  {/* Open Campaign Banner */}
+                  <div className="rounded-2xl bg-[#F0F8FF] border border-[#BAE6FD] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="space-y-1">
+                      <div className="inline-flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider">
+                        <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                        <span>Đang mở tiếp nhận hồ sơ trực tuyến</span>
+                      </div>
+                      <p className="text-sm text-[#075985]">
+                        Ứng tuyển chung vào <strong>BK-IC</strong> (không chia ban trước). Hồ sơ qua Vòng 1 sẽ nhận <strong>email mời phỏng vấn trực tiếp</strong> tại Trường ĐH Bách khoa – ĐHĐN.
+                      </p>
+                    </div>
+                    {phaseInfo.deadlineIso && (
+                      <div className="shrink-0">
+                        <ActivityCountdown
+                          deadlineIso={phaseInfo.deadlineIso}
+                          compact={true}
+                          onExpire={() => setNowTick(Date.now())}
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  {submitError && (
+                    <div className="rounded-2xl bg-rose-50 border border-rose-200 p-4 text-sm text-rose-700 flex items-start gap-2.5">
+                      <AlertCircle className="h-5 w-5 shrink-0 mt-0.5 text-rose-500" />
+                      <div className="space-y-1">
+                        <div>{submitError}</div>
+                        {submitErrorCode === 'DUPLICATE_APPLICATION' && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setTrackStudentId(formData.studentId);
+                              setActiveTab('track');
+                            }}
+                            className="text-xs font-bold text-[#0284C7] underline cursor-pointer"
+                          >
+                            Chuyển sang tab Tra cứu Hồ sơ →
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Section 1: Student Info */}
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-extrabold text-[#0F172A] border-b border-slate-100 pb-2">
+                      1. Thông tin Cá nhân &amp; Học tập
+                    </h3>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-sm font-semibold text-slate-700 mb-1.5">
+                          Họ và tên *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="Nguyễn Văn An"
+                          value={formData.fullName}
+                          onChange={e => setFormData({ ...formData, fullName: e.target.value })}
+                          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-[#0284C7] focus:outline-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-semibold text-slate-700 mb-1.5">
+                          Mã số sinh viên (MSSV) *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="Ví dụ: 102250342"
+                          value={formData.studentId}
+                          onChange={e => setFormData({ ...formData, studentId: e.target.value })}
+                          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono text-slate-800 focus:border-[#0284C7] focus:outline-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-semibold text-slate-700 mb-1.5">
+                          Email liên hệ (nhận thông báo phỏng vấn) *
+                        </label>
+                        <input
+                          type="email"
+                          required
+                          placeholder="an.nv@dut.udn.vn hoặc Gmail"
+                          value={formData.email}
+                          onChange={e => setFormData({ ...formData, email: e.target.value })}
+                          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-[#0284C7] focus:outline-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-semibold text-slate-700 mb-1.5">
+                          Số điện thoại / Zalo *
+                        </label>
+                        <input
+                          type="tel"
+                          required
+                          placeholder="0901 234 567"
+                          value={formData.phone}
+                          onChange={e => setFormData({ ...formData, phone: e.target.value })}
+                          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-[#0284C7] focus:outline-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-semibold text-slate-700 mb-1.5">
+                          Khoa đào tạo *
+                        </label>
+                        <select
+                          value={formData.faculty}
+                          onChange={e => setFormData({ ...formData, faculty: e.target.value })}
+                          className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-[#0284C7] focus:outline-none"
+                        >
+                          {DUT_FACULTIES.map(f => (
+                            <option key={f} value={f}>
+                              {f}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <div className="flex items-center justify-between mb-1.5">
                           <label className="block text-sm font-semibold text-slate-700">
-                            Lớp sinh hoạt
+                            Lớp sinh hoạt *
                           </label>
-                          <span className="text-[13px] font-medium text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">
+                          <span className="text-xs font-bold text-[#0284C7] bg-[#F0F8FF] border border-[#BAE6FD] px-2 py-0.5 rounded-md">
                             Khóa {extractAcademicYear(formData.classId)}
                           </span>
                         </div>
                         <input
                           type="text"
-                          placeholder="VD: 25T_KHDL, 22TDH1..."
+                          required
+                          placeholder="VD: 25T_KHDL, 24T_CLC..."
                           value={formData.classId}
-                          onChange={(e) => {
-                            const val = e.target.value;
-                            setFormData({ 
-                              ...formData, 
-                              classId: val,
-                              academicYear: extractAcademicYear(val)
-                            });
-                          }}
-                          className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-blue-500 focus:outline-none"
+                          onChange={e => setFormData({ ...formData, classId: e.target.value })}
+                          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-[#0284C7] focus:outline-none"
                         />
                       </div>
+                    </div>
+                  </div>
+
+                  {/* Section 2: Motivation & Skills (Unified, no ban selection) */}
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-extrabold text-[#0F172A] border-b border-slate-100 pb-2">
+                      2. Giới thiệu &amp; Động lực Gia nhập BK-IC
+                    </h3>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-slate-700 mb-1.5">
+                        Vì sao bạn muốn gia nhập BK-IC? Bạn mong muốn học hỏi hoặc đóng góp điều gì? *
+                      </label>
+                      <textarea
+                        required
+                        rows={4}
+                        placeholder="Chia sẻ ngắn gọn về mục tiêu, ý tưởng hoặc trải nghiệm bạn kỳ vọng khi đồng hành cùng cộng đồng BK-IC..."
+                        value={formData.motivation}
+                        onChange={e => setFormData({ ...formData, motivation: e.target.value })}
+                        className="w-full rounded-xl border border-slate-300 p-3.5 text-sm text-slate-800 leading-relaxed focus:border-[#0284C7] focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-semibold text-slate-700 mb-1">
-                          Khóa học (Nhận diện tự động)
+                        <label className="block text-sm font-semibold text-slate-700 mb-1.5">
+                          Kỹ năng / Thế mạnh đã tiếp cận (tùy chọn)
                         </label>
                         <input
                           type="text"
-                          readOnly
-                          value={`Khóa ${extractAcademicYear(formData.classId)}`}
-                          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-600 font-medium focus:outline-none cursor-not-allowed"
+                          placeholder="VD: Python, Web, IoT, Thiết kế, MC, Truyền thông..."
+                          value={formData.skills}
+                          onChange={e => setFormData({ ...formData, skills: e.target.value })}
+                          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-[#0284C7] focus:outline-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-semibold text-slate-700 mb-1.5">
+                          Link GitHub / Portfolio / CV (tùy chọn)
+                        </label>
+                        <input
+                          type="url"
+                          placeholder="https://github.com/... hoặc link Drive"
+                          value={formData.portfolioUrl}
+                          onChange={e => setFormData({ ...formData, portfolioUrl: e.target.value })}
+                          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-[#0284C7] focus:outline-none"
                         />
                       </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Section 2: Track Selection */}
-                <div className="space-y-4">
-                  <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
-                    <span>2. Chọn Ban / Mảng Chuyên môn quan tâm *</span>
-                  </h3>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {tracks.map((t) => (
-                      <label
-                        key={t.id}
-                        className={`flex flex-col justify-between p-4 rounded-2xl border cursor-pointer transition ${
-                          formData.interestTrack === t.id
-                            ? 'border-blue-600 bg-blue-50/50 shadow-xs'
-                            : 'border-slate-200 hover:border-slate-300'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="text-sm font-bold text-slate-900">{t.name}</span>
-                          <input
-                            type="radio"
-                            name="interestTrack"
-                            value={t.id}
-                            checked={formData.interestTrack === t.id}
-                            onChange={() => setFormData({ ...formData, interestTrack: t.id })}
-                            className="text-blue-600 focus:ring-blue-500 h-4 w-4"
-                          />
+                  {/* Submit Footer */}
+                  <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="text-xs sm:text-sm text-slate-500 space-y-1">
+                      <div>(*) Các trường bắt buộc điền</div>
+                      {backupFormUrl && (
+                        <div>
+                          Hoặc{' '}
+                          <a
+                            href={backupFormUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-[#0284C7] font-semibold hover:underline"
+                          >
+                            mở biểu mẫu dự phòng
+                          </a>
                         </div>
-                        <p className="text-[13px] text-slate-500 leading-relaxed">
-                          {t.desc}
-                        </p>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Section 3: Motivation & Skills */}
-                <div className="space-y-4">
-                  <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
-                    <span>3. Động lực & Năng lực Bản thân</span>
-                  </h3>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-slate-700 mb-1">
-                      Vì sao bạn muốn gia nhập BK-IC? Bạn kỳ vọng sẽ đóng góp điều gì cho câu lạc bộ? *
-                    </label>
-                    <textarea
-                      required
-                      rows={4}
-                      placeholder="Chia sẻ lý do và mong muốn của bạn khi tham gia môi trường đổi mới sáng tạo..."
-                      value={formData.motivation}
-                      onChange={(e) => setFormData({ ...formData, motivation: e.target.value })}
-                      className="w-full rounded-xl border border-slate-300 p-3 text-sm text-slate-800 leading-relaxed focus:border-blue-500 focus:outline-none"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-sm font-semibold text-slate-700 mb-1">
-                        Kỹ năng / Công nghệ bạn đã từng tiếp cận
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="Ví dụ: Python, C++, Figma, SolidWorks, Tiếng Anh..."
-                        value={formData.skills}
-                        onChange={(e) => setFormData({ ...formData, skills: e.target.value })}
-                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-blue-500 focus:outline-none"
-                      />
+                      )}
                     </div>
 
-                    <div>
-                      <label className="block text-sm font-semibold text-slate-700 mb-1">
-                        Link GitHub / Portfolio / CV (Nếu có)
-                      </label>
-                      <input
-                        type="url"
-                        placeholder="https://github.com/..."
-                        value={formData.portfolioUrl}
-                        onChange={(e) => setFormData({ ...formData, portfolioUrl: e.target.value })}
-                        className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-blue-500 focus:outline-none"
-                      />
-                    </div>
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#0284C7] px-8 py-3 text-sm font-bold text-white shadow-md shadow-sky-500/20 hover:bg-[#075985] transition disabled:opacity-60 cursor-pointer"
+                    >
+                      <FileCheck2 className="h-4 w-4" />
+                      <span>{isSubmitting ? 'Đang gửi hồ sơ...' : 'Gửi đơn Ứng tuyển'}</span>
+                    </button>
                   </div>
-                </div>
-
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-sm text-slate-400">
-                    (*) Các trường bắt buộc điền
-                  </span>
-                  <button
-                    type="submit"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#245BFA] px-7 py-3 text-sm font-semibold text-white shadow-md shadow-blue-500/20 hover:bg-blue-700 transition"
-                  >
-                    <span>Gửi đơn Ứng tuyển</span>
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
+                </form>
+              )}
+            </div>
           </ScrollReveal>
         )}
 
-        {/* TAB 2: APPLICATION TRACKER */}
+        {/* TAB 2: SECURE APPLICATION TRACKER */}
         {activeTab === 'track' && (
-          <ScrollReveal direction="up" distance={20} duration={0.65}>
-            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-10 shadow-xs hover:border-[#38BDF8]/60 hover:shadow-xl hover:shadow-sky-500/5 transition-all duration-300 space-y-6">
-            <div className="max-w-md mx-auto text-center space-y-2">
-              <h2 className="text-2xl font-bold text-slate-900">
-                Kiểm tra tiến độ xét duyệt đơn
-              </h2>
-              <p className="text-sm text-slate-500">
-                Nhập Mã số sinh viên (MSSV) hoặc Mã hồ sơ để tra cứu kết quả phỏng vấn.
-              </p>
-            </div>
+          <ScrollReveal direction="up" distance={20} duration={0.6}>
+            <div className="rounded-3xl border border-slate-200/80 bg-white p-5 sm:p-10 shadow-xs space-y-6">
+              <div className="max-w-lg mx-auto text-center space-y-2">
+                <h2 className="text-2xl font-extrabold text-[#0F172A]">
+                  Tra cứu Tiến độ Hồ sơ Ứng tuyển
+                </h2>
+                <p className="text-sm text-slate-600">
+                  Nhập <strong>MSSV</strong> và <strong>Mã hồ sơ</strong> (được gửi trong email xác nhận) để xem trạng thái xét duyệt và lịch phỏng vấn trực tiếp.
+                </p>
+              </div>
 
-            <form onSubmit={handleTrackSearch} className="max-w-md mx-auto flex gap-2">
-              <input
-                type="text"
-                required
-                placeholder="Nhập MSSV (vd: 102240012) hoặc Mã đơn"
-                value={searchStudentId}
-                onChange={(e) => setSearchStudentId(e.target.value)}
-                className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono text-slate-800 focus:border-blue-500 focus:outline-none"
-              />
-              <button
-                type="submit"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-5 py-2 text-sm font-semibold text-white hover:bg-slate-800 transition"
+              <form
+                onSubmit={e => {
+                  e.preventDefault();
+                  performTrackLookup(trackStudentId, trackCode);
+                }}
+                className="max-w-xl mx-auto grid grid-cols-1 sm:grid-cols-12 gap-2.5"
               >
-                <span>Tra cứu</span>
-              </button>
-            </form>
+                <input
+                  type="text"
+                  required
+                  placeholder="MSSV (vd: 102250342)"
+                  value={trackStudentId}
+                  onChange={e => setTrackStudentId(e.target.value)}
+                  className="sm:col-span-5 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono text-slate-800 focus:border-[#0284C7] focus:outline-none"
+                />
+                <input
+                  type="text"
+                  required
+                  placeholder="Mã hồ sơ (vd: BKIC-26-A7K9)"
+                  value={trackCode}
+                  onChange={e => setTrackCode(e.target.value.toUpperCase())}
+                  className="sm:col-span-4 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono uppercase text-slate-800 focus:border-[#0284C7] focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={isTracking}
+                  className="sm:col-span-3 min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#075985] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0284C7] transition disabled:opacity-60 cursor-pointer"
+                >
+                  <Search className="h-4 w-4" />
+                  <span>{isTracking ? 'Đang tìm...' : 'Tra cứu'}</span>
+                </button>
+              </form>
 
-            {searched && (
-              <div className="max-w-lg mx-auto pt-4">
-                {foundApp ? (
-                  <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 space-y-4">
-                    <div className="flex items-center justify-between border-b border-slate-200/80 pb-3">
+              {trackError && (
+                <div className="max-w-xl mx-auto rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700 flex items-start gap-2.5">
+                  <AlertCircle className="h-5 w-5 shrink-0 mt-0.5 text-rose-500" />
+                  <span>{trackError}</span>
+                </div>
+              )}
+
+              {trackedApp && (
+                <div className="max-w-2xl mx-auto pt-2 space-y-5">
+                  <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 space-y-5">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
                       <div>
-                        <div className="text-sm text-slate-400 font-mono">{foundApp.id}</div>
-                        <h4 className="text-lg font-bold text-slate-900">{foundApp.fullName}</h4>
+                        <div className="text-xs font-mono font-bold text-[#0284C7]">{trackedApp.id}</div>
+                        <h3 className="text-xl font-extrabold text-[#0F172A]">{trackedApp.fullName}</h3>
+                        <div className="text-xs text-slate-500 mt-0.5">
+                          MSSV: <span className="font-mono font-semibold text-slate-700">{trackedApp.studentId}</span> · {trackedApp.faculty} ({trackedApp.classId})
+                        </div>
                       </div>
-                      <span className={`text-sm font-semibold px-3 py-1 rounded-full ${
-                        foundApp.status === 'approved'
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : foundApp.status === 'under_review'
-                          ? 'bg-blue-100 text-blue-800'
-                          : foundApp.status === 'rejected'
-                          ? 'bg-rose-100 text-rose-800'
-                          : 'bg-amber-100 text-amber-800'
-                      }`}>
-                        {foundApp.status === 'approved'
+                      <span
+                        className={`self-start sm:self-center text-xs font-bold px-3.5 py-1.5 rounded-full ${
+                          trackedApp.status === 'approved'
+                            ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                            : trackedApp.status === 'interview_invited' || trackedApp.status === 'under_review'
+                              ? 'bg-[#E0F2FE] text-[#075985] border border-[#7DD3FC]'
+                              : trackedApp.status === 'rejected'
+                                ? 'bg-rose-100 text-rose-800 border border-rose-200'
+                                : 'bg-amber-100 text-amber-800 border border-amber-200'
+                        }`}
+                      >
+                        {trackedApp.status === 'approved'
                           ? 'Đã trúng tuyển chính thức'
-                          : foundApp.status === 'under_review'
-                          ? 'Đang chấm & xếp lịch phỏng vấn'
-                          : foundApp.status === 'rejected'
-                          ? 'Chưa phù hợp đợt này'
-                          : 'Đang chờ xét duyệt hồ sơ'}
+                          : trackedApp.status === 'interview_invited' || trackedApp.status === 'under_review'
+                            ? 'Mời phỏng vấn trực tiếp'
+                            : trackedApp.status === 'rejected'
+                              ? 'Chưa phù hợp đợt này'
+                              : 'Đang chờ xét duyệt Vòng 1'}
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 text-sm text-slate-600">
-                      <div>
-                        <span className="text-slate-400 block">MSSV:</span>
-                        <span className="font-mono font-medium">{foundApp.studentId}</span>
-                      </div>
-                      <div>
-                        <span className="text-slate-400 block">Khoa:</span>
-                        <span className="font-medium truncate">{foundApp.faculty}</span>
-                      </div>
-                      <div>
-                        <span className="text-slate-400 block">Ban ứng tuyển:</span>
-                        <span className="font-medium text-blue-700">{foundApp.interestTrack}</span>
-                      </div>
-                      <div>
-                        <span className="text-slate-400 block">Thời gian nộp:</span>
-                        <span className="font-medium">{new Date(foundApp.submittedAt).toLocaleDateString('vi-VN')}</span>
-                      </div>
-                    </div>
+                    {/* 3-Round Stepper */}
+                    {renderTrackerStepper(trackedApp)}
 
-                    {foundApp.reviewNotes && (
-                      <div className="rounded-xl bg-white border border-slate-200 p-3 text-sm text-slate-700">
-                        <strong>Ghi chú từ Ban Tuyển dụng:</strong> {foundApp.reviewNotes}
+                    {/* Highlighted In-Person Interview Schedule Card (hidden if rejected) */}
+                    {trackedApp.interview && trackedApp.status !== 'rejected' && (
+                      <div className="rounded-2xl border border-[#7DD3FC] bg-gradient-to-br from-[#F0F8FF] to-white p-5 space-y-3">
+                        <div className="flex items-center gap-2 text-sm font-extrabold text-[#075985]">
+                          <Calendar className="h-4 w-4 text-[#0284C7]" />
+                          <span>
+                            {trackedApp.status === 'approved'
+                              ? 'Thông tin buổi phỏng vấn trực tiếp đã tham dự'
+                              : 'Thông tin Lịch Phỏng vấn Trực tiếp'}
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                          <div className="flex items-start gap-2">
+                            <Clock className="h-4 w-4 text-[#0284C7] shrink-0 mt-0.5" />
+                            <div>
+                              <div className="text-xs text-slate-500">Ngày &amp; Giờ phỏng vấn</div>
+                              <div className="font-bold text-[#0F172A]">
+                                {formatVNDateDisplay(trackedApp.interview.date)} · {trackedApp.interview.time}
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <MapPin className="h-4 w-4 text-[#0284C7] shrink-0 mt-0.5" />
+                            <div>
+                              <div className="text-xs text-slate-500">Địa điểm trực tiếp</div>
+                              <div className="font-bold text-[#0F172A]">{trackedApp.interview.location}</div>
+                            </div>
+                          </div>
+                        </div>
+                        {trackedApp.interview.notes && (
+                          <div className="rounded-xl bg-white/90 border border-[#BAE6FD] p-3 text-xs sm:text-sm text-slate-700">
+                            <strong className="text-[#075985]">Lưu ý chuẩn bị:</strong> {trackedApp.interview.notes}
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {trackedApp.status === 'approved' && (
+                      <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-emerald-900">
+                        Chúc mừng bạn đã trở thành thành viên chính thức của BK-IC! Vui lòng kiểm tra hộp thư email đã đăng ký để bấm liên kết kích hoạt tài khoản BK-IC Digital Hub.
                       </div>
                     )}
                   </div>
-                ) : (
-                  <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">
-                    Không tìm thấy hồ sơ nào tương ứng với từ khóa "{searchStudentId}". Vui lòng kiểm tra lại chính xác MSSV.
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
+                </div>
+              )}
+            </div>
           </ScrollReveal>
         )}
       </PageContentCanvas>

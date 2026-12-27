@@ -106,8 +106,8 @@ export function upgradeRecoverySession(rawToken: string): AuthSession | null {
   return session;
 }
 
-// Periodic cleanup of expired sessions every 10 minutes
-setInterval(() => {
+// Periodic cleanup of expired sessions every 10 minutes (unref so CLI/test runners exit cleanly)
+const sessionCleanupInterval = setInterval(() => {
   const now = Date.now();
   for (const [hash, session] of sessions.entries()) {
     if (now > session.expiresAt) {
@@ -115,3 +115,4 @@ setInterval(() => {
     }
   }
 }, 10 * 60 * 1000);
+sessionCleanupInterval.unref?.();

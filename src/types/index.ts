@@ -93,7 +93,31 @@ export interface User {
   penaltyTicketsCount?: number;
 }
 
-export type ApplicationStatus = 'pending' | 'under_review' | 'approved' | 'rejected';
+export type ApplicationStatus =
+  | 'pending'
+  | 'interview_invited'
+  | 'approved'
+  | 'rejected'
+  | 'under_review';
+
+export interface InterviewSchedule {
+  date: string; // YYYY-MM-DD
+  time: string; // e.g. "08:30 - 09:00" or "14:00"
+  location: string; // e.g. "Phòng A102 - Trường ĐH Bách khoa ĐHĐN"
+  notes?: string;
+  invitedAt: string;
+  invitedBy: string;
+  emailSent?: boolean;
+  deliveryMethod?: 'smtp' | 'outbox_fallback';
+}
+
+export interface ApplicationEmailLog {
+  type: 'confirmation' | 'interview_invite' | 'welcome_onboard' | 'rejection';
+  sentAt: string;
+  success: boolean;
+  deliveryMethod?: 'smtp' | 'outbox_fallback';
+  note?: string;
+}
 
 export interface Application {
   id: string;
@@ -104,15 +128,31 @@ export interface Application {
   faculty: string;
   classId: string;
   academicYear: string;
-  interestTrack: string;
+  interestTrack?: string;
   motivation: string;
   skills: string;
   experience?: string;
   portfolioUrl?: string;
   status: ApplicationStatus;
   submittedAt: string;
+  recruitmentBatchId?: string;
+  recruitmentBatch?: string;
+  interview?: InterviewSchedule;
   reviewNotes?: string;
   reviewedBy?: string;
+  reviewedAt?: string;
+  convertedUserId?: string;
+  emailHistory?: ApplicationEmailLog[];
+}
+
+export interface RecruitmentWaitlistEntry {
+  id: string;
+  email: string;
+  fullName?: string;
+  studentId?: string;
+  createdAt: string;
+  notifiedAt?: string;
+  batchIdNotified?: string;
 }
 
 export type SessionStatus = 'draft' | 'scheduled' | 'ongoing' | 'ended' | 'cancelled' | 'open' | 'closed';
@@ -629,6 +669,7 @@ export interface SiteSettings {
   heroTagline: string;
   englishTagline: string;
   recruitmentStatus: 'open' | 'closed';
+  recruitmentBatchId?: string;
   recruitmentDeadline: string;
   recruitmentStartDate?: string;
   recruitmentFormUrl?: string;

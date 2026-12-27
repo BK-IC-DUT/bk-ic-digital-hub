@@ -168,7 +168,11 @@ assert.ok(RECRUITMENT_FAQS.length >= 5, 'Recruitment FAQ must have at least 5 qu
 
 const recruitTabFile = path.resolve('src/pages/activities/tabs/RecruitmentTab.tsx');
 const recruitTabContent = fs.readFileSync(recruitTabFile, 'utf8');
-assert.ok(recruitTabContent.includes('siteSettings.recruitmentStatus'), 'RecruitmentTab must read dynamic siteSettings.recruitmentStatus');
+assert.ok(
+  recruitTabContent.includes('getRecruitmentPhase(siteSettings') ||
+    recruitTabContent.includes('siteSettings.recruitmentStatus'),
+  'RecruitmentTab must read dynamic recruitment status from siteSettings'
+);
 assert.ok(recruitTabContent.includes('to="/join"'), 'RecruitmentTab must direct user to official /join application pipeline');
 console.log('[PASS] Scenario 9: BK Shark seasons and Recruitment dynamic settings & JoinPage integration verified');
 

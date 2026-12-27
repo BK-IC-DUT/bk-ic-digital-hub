@@ -1,6 +1,7 @@
 // BK-IC Admin Content Management System (CMS)
 // Manages Homepage Settings, Recruitment campaign and News/Articles CMS
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import { api } from '../../services/api';
 import { HOME_NEWS_DATA, type NewsItem } from '../../data/homeData';
@@ -35,8 +36,6 @@ export const AdminContentPage: React.FC = () => {
     heroSubheadline: siteSettings.heroSubheadline,
     heroTagline: siteSettings.heroTagline,
     englishTagline: siteSettings.englishTagline,
-    recruitmentStatus: siteSettings.recruitmentStatus,
-    recruitmentDeadline: siteSettings.recruitmentDeadline,
     contactEmail: siteSettings.contactEmail,
     contactAddress: siteSettings.contactAddress
   });
@@ -65,11 +64,27 @@ export const AdminContentPage: React.FC = () => {
     };
   }, []);
 
-  const handleSaveSettings = (e: React.FormEvent) => {
+  useEffect(() => {
+    setFormData({
+      heroEyebrow: siteSettings.heroEyebrow,
+      heroHeadline: siteSettings.heroHeadline,
+      heroSubheadline: siteSettings.heroSubheadline,
+      heroTagline: siteSettings.heroTagline,
+      englishTagline: siteSettings.englishTagline,
+      contactEmail: siteSettings.contactEmail,
+      contactAddress: siteSettings.contactAddress
+    });
+  }, [siteSettings]);
+
+  const handleSaveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
-    updateSiteSettings(formData);
-    setSavedSuccess(true);
-    setTimeout(() => setSavedSuccess(false), 3000);
+    try {
+      await updateSiteSettings(formData);
+      setSavedSuccess(true);
+      setTimeout(() => setSavedSuccess(false), 3000);
+    } catch (err: any) {
+      alert(err?.message || 'Không thể lưu cấu hình. Chỉ Ban Chủ nhiệm hoặc Quản trị Hệ thống có quyền cập nhật.');
+    }
   };
 
   // Quick toggle status: draft <-> published
@@ -631,40 +646,23 @@ export const AdminContentPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Section 2: Recruitment Campaign Settings */}
-          <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6 sm:p-8 space-y-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-wider">
-              <Globe className="h-4 w-4" />
-              <span>Cấu hình Chiến dịch Tuyển dụng</span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-semibold text-slate-400 mb-1">
-                  Trạng thái cổng tuyển sinh viên
-                </label>
-                <select
-                  value={formData.recruitmentStatus}
-                  onChange={(e) => setFormData({ ...formData, recruitmentStatus: e.target.value as any })}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs text-white focus:outline-none"
-                >
-                  <option value="open">Đang mở nhận hồ sơ (Open)</option>
-                  <option value="closed">Đã đóng nhận hồ sơ (Closed)</option>
-                </select>
+          {/* Section 2: Recruitment Campaign Settings (Consolidated in /admin/settings) */}
+          <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-wider">
+                <Globe className="h-4 w-4" />
+                <span>Cấu hình Chiến dịch Tuyển Thành Viên</span>
               </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-400 mb-1">
-                  Hạn chót nộp đơn
-                </label>
-                <input
-                  type="date"
-                  value={formData.recruitmentDeadline}
-                  onChange={(e) => setFormData({ ...formData, recruitmentDeadline: e.target.value })}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs text-white focus:outline-none"
-                />
-              </div>
+              <p className="text-xs text-slate-400">
+                Lịch mở/đóng đơn tự động, mã đợt tuyển và danh sách chờ được quản lý tập trung tại trang Cấu hình Hệ thống.
+              </p>
             </div>
+            <Link
+              to="/admin/settings"
+              className="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-sky-600/20 border border-sky-500/40 text-sky-300 hover:bg-sky-600 hover:text-white text-xs font-bold transition shrink-0"
+            >
+              Mở Cấu hình Tuyển quân →
+            </Link>
           </div>
 
           {/* Section 3: Contact & Address */}

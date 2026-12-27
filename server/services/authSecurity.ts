@@ -45,15 +45,15 @@ export function validatePasswordPolicy(password: string): { isValid: boolean; me
   return { isValid: true };
 }
 
-// Cryptographically Secure Single-Use Reset Token (15-minute expiration)
-export function generateSecureResetToken(): {
+// Cryptographically Secure Single-Use Reset / Activation Token (default 15-minute expiration; supports custom TTL e.g. 72h for onboarding)
+export function generateSecureResetToken(ttlMs: number = 15 * 60 * 1000): {
   rawToken: string;
   tokenHash: string;
   expiresAt: string;
 } {
   const rawToken = crypto.randomBytes(32).toString('hex');
   const tokenHash = crypto.createHash('sha256').update(rawToken).digest('hex');
-  const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toISOString(); // 15 minutes validity
+  const expiresAt = new Date(Date.now() + ttlMs).toISOString();
   return { rawToken, tokenHash, expiresAt };
 }
 
@@ -161,26 +161,14 @@ export function getPublicAppUrl(req?: any): string {
   const renderUrl = process.env.RENDER_EXTERNAL_URL;
   const configuredAppUrl = process.env.APP_URL || process.env.VITE_APP_URL;
 
-  // 1. If running on Render (RENDER_EXTERNAL_URL) and APP_URL is unset or points to localhost
-  if (renderUrl && (!configuredAppUrl || configuredAppUrl.includes('localhost') || configuredAppUrl.includes('127.0.0.1'))) {
-    return renderUrl.trim().replace(/\/$/, '');
-  }
-
-  // 2. Derive automatically from incoming HTTP request if request comes from a real public host
-  if (req) {
-    const rawHost = req.headers ? (req.headers['x-forwarded-host'] || req.headers['host']) : (req.get ? req.get('host') : '');
-    if (rawHost && typeof rawHost === 'string' && rawHost.trim()) {
-      const hostClean = rawHost.trim().split(',')[0].trim();
-      const isReqLocal = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(hostClean);
-      if (!isReqLocal) {
-        const proto = req.headers?.['x-forwarded-proto'] || (req.secure ? 'https' : 'https');
-        return `${proto}://${hostClean}`;
-      }
-    }
-  }
-
-  // 3. Explicitly configured non-localhost APP_URL
-  if (configuredAppUrl && typeof configuredAppUrl === 'string' && configuredAppUrl.trim()) {
+  // 1. Explicitly configured non-localhost APP_URL / VITE_APP_URL takes top precedence (prevents Host-header poisoning)
+  if (
+    configuredAppUrl &&
+    typeof configuredAppUrl === 'string' &&
+    configuredAppUrl.trim() &&
+    !configuredAppUrl.includes('localhost') &&
+    !configuredAppUrl.includes('127.0.0.1')
+  ) {
     let clean = configuredAppUrl.trim().replace(/\/$/, '');
     if (!clean.startsWith('http://') && !clean.startsWith('https://')) {
       clean = `https://${clean}`;
@@ -188,13 +176,22 @@ export function getPublicAppUrl(req?: any): string {
     return clean;
   }
 
-  // 4. Derive from request even if local
+  // 2. Render platform URL if running on Render without custom APP_URL
+  if (renderUrl && renderUrl.trim()) {
+    return renderUrl.trim().replace(/\/$/, '');
+  }
+
+  // 3. Derive from incoming HTTP request with strict host sanitization
   if (req) {
     const rawHost = req.headers ? (req.headers['x-forwarded-host'] || req.headers['host']) : (req.get ? req.get('host') : '');
     if (rawHost && typeof rawHost === 'string' && rawHost.trim()) {
       const hostClean = rawHost.trim().split(',')[0].trim();
-      const proto = req.headers?.['x-forwarded-proto'] || (req.secure ? 'https' : 'http');
-      return `${proto}://${hostClean}`;
+      if (/^[a-zA-Z0-9.-]+(:\d{1,5})?$/.test(hostClean)) {
+        const isReqLocal = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(hostClean);
+        const rawProto = req.headers?.['x-forwarded-proto'];
+        const proto = rawProto === 'http' || rawProto === 'https' ? rawProto : (isReqLocal ? 'http' : 'https');
+        return `${proto}://${hostClean}`;
+      }
     }
   }
 

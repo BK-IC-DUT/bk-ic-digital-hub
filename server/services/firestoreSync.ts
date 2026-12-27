@@ -50,6 +50,7 @@ function getServiceAccountCredentials(): any | null {
 }
 
 export function initFirestore(): Firestore | null {
+  if (process.env.DISABLE_FIRESTORE_SYNC === '1') return null;
   if (isInitialized) return firestoreInstance;
   isInitialized = true;
 

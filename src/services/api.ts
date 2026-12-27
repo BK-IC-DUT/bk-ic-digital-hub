@@ -9,6 +9,8 @@ import {
   Notification,
   AuditLog,
   Application,
+  ApplicationStatus,
+  RecruitmentWaitlistEntry,
   FeedbackSummary,
   AttendanceStatus,
   MemberStatus,
@@ -540,11 +542,117 @@ export const api = {
   },
 
   cms: {
-    getApplications: () => request<{ success: boolean; applications: Application[] }>('/api/applications'),
-    submitApplication: (payload: any) => request<{ success: boolean; message: string; application: Application }>('/api/applications', {
-      method: 'POST',
-      body: JSON.stringify(payload)
-    }),
+    getApplications: () =>
+      request<{
+        success: boolean;
+        applications: Application[];
+        stats?: { total: number; pending: number; interviewInvited: number; approved: number; rejected: number };
+      }>('/api/applications'),
+    submitApplication: (payload: any) =>
+      request<{
+        success: boolean;
+        message: string;
+        application: Application;
+        emailDelivery?: { success: boolean; deliveryMethod?: string; message?: string } | null;
+      }>('/api/applications', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      }),
+    trackApplication: (payload: { studentId: string; applicationCode: string }) =>
+      request<{
+        success: boolean;
+        application: {
+          id: string;
+          fullName: string;
+          studentId: string;
+          faculty: string;
+          classId: string;
+          status: ApplicationStatus;
+          submittedAt: string;
+          recruitmentBatch?: string;
+          interview?: { date: string; time: string; location: string; notes?: string } | null;
+        };
+      }>('/api/applications/track', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      }),
+    updateApplication: (
+      id: string,
+      payload: {
+        status?: ApplicationStatus;
+        reviewNotes?: string;
+        interview?: { date: string; time: string; location: string; notes?: string };
+        sendEmail?: boolean;
+        resendInterviewEmail?: boolean;
+      }
+    ) =>
+      request<{
+        success: boolean;
+        message: string;
+        application: Application;
+        emailDelivery?: { success: boolean; deliveryMethod?: string; message?: string } | null;
+      }>(`/api/applications/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify(payload)
+      }),
+    bulkInviteInterview: (payload: {
+      applicationIds: string[];
+      interview: { date: string; time: string; location: string; notes?: string };
+      sendEmail?: boolean;
+    }) =>
+      request<{
+        success: boolean;
+        message: string;
+        invitedCount: number;
+        skippedCount: number;
+        emailedCount: number;
+        failedEmails: string[];
+      }>('/api/applications/bulk-invite-interview', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      }),
+    resendApplicationWelcome: (id: string) =>
+      request<{
+        success: boolean;
+        message: string;
+        application?: Application;
+        inviteLink?: string;
+        emailDelivery?: { success: boolean; deliveryMethod?: string; message?: string } | null;
+      }>(`/api/applications/${id}/resend-welcome`, {
+        method: 'POST',
+        body: JSON.stringify({})
+      }),
+    deleteApplication: (id: string) =>
+      request<{ success: boolean; message: string }>(`/api/applications/${id}`, {
+        method: 'DELETE'
+      }),
+    joinRecruitmentWaitlist: (payload: { email: string; fullName?: string; studentId?: string }) =>
+      request<{
+        success: boolean;
+        alreadyRegistered?: boolean;
+        message: string;
+        entry: RecruitmentWaitlistEntry;
+      }>('/api/recruitment/waitlist', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      }),
+    getRecruitmentWaitlist: () =>
+      request<{
+        success: boolean;
+        waitlist: RecruitmentWaitlistEntry[];
+        currentBatchId: string;
+      }>('/api/recruitment/waitlist'),
+    notifyRecruitmentWaitlist: () =>
+      request<{
+        success: boolean;
+        message: string;
+        notifiedCount: number;
+        alreadyNotifiedCount: number;
+        failedEmails: string[];
+      }>('/api/recruitment/waitlist/notify', {
+        method: 'POST',
+        body: JSON.stringify({})
+      }),
     registerWorkshop: (payload: any) => request<{ success: boolean; message: string; registration: any }>('/api/workshops/register', {
       method: 'POST',
       body: JSON.stringify(payload)
@@ -570,8 +678,15 @@ export const api = {
         method: 'PATCH',
         body: JSON.stringify(payload)
       }),
-    convertApplicant: (id: string, payload: { unit: UnitId; position?: string }) =>
-      request<{ success: boolean; message: string; member: User }>(`/api/applications/${id}/convert-to-member`, {
+    convertApplicant: (id: string, payload: { unit: UnitId; position?: string; sendEmail?: boolean }) =>
+      request<{
+        success: boolean;
+        message: string;
+        member: User;
+        application?: Application;
+        inviteLink?: string;
+        emailDelivery?: { success: boolean; deliveryMethod?: string; message?: string } | null;
+      }>(`/api/applications/${id}/convert-to-member`, {
         method: 'POST',
         body: JSON.stringify(payload)
       }),

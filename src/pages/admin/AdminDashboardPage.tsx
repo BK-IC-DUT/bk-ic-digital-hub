@@ -48,7 +48,9 @@ export const AdminDashboardPage: React.FC = () => {
     : 0;
 
   const pendingEvaluations = evaluationList.filter(e => e && (e.status === 'submitted' || e.status === 'draft')).length;
-  const pendingApplications = applicationList.filter(a => a && (a.status === 'pending' || a.status === 'under_review')).length;
+  const pendingApplications = applicationList.filter(
+    a => a && (a.status === 'pending' || a.status === 'interview_invited' || a.status === 'under_review')
+  ).length;
 
   return (
     <div className="space-y-8">

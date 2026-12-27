@@ -123,12 +123,15 @@ async function startServer() {
   app.use('/api', (req, res, next) => {
     // Skip public site settings and CMS read-only queries
     if (
+      req.path === '/settings' ||
       req.path === '/site-settings' ||
       req.path === '/system/time' ||
       req.path === '/public/projects' ||
       req.path === '/public/events' ||
       req.path === '/public/news' ||
       req.path === '/applications' ||
+      req.path === '/applications/track' ||
+      req.path === '/recruitment/waitlist' ||
       req.path.startsWith('/attendance/session-info')
     ) {
       return next();

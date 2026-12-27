@@ -7,6 +7,7 @@ import { ScrollReveal } from '../../../components/effects/ScrollReveal';
 import { ActivityCountdown } from '../../../components/activities/ActivityCountdown';
 import { DetailInfoModal, type DetailInfoData } from '../../../components/common/DetailInfoModal';
 import { vn } from '../../../utils/vietnameseTypography';
+import { getRecruitmentPhase, formatVNDateDisplay } from '../../../utils/recruitmentSchedule';
 import { 
   CLUB_UNITS_DATA, 
   RECRUITMENT_ROADMAP_STEPS, 
@@ -18,11 +19,11 @@ export const RecruitmentTab: React.FC = () => {
   const { siteSettings } = useApp();
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [selectedDetail, setSelectedDetail] = useState<DetailInfoData | null>(null);
+  const [nowTick, setNowTick] = useState<number>(() => Date.now());
 
-  const todayStr = new Date().toISOString().split('T')[0];
-  const isStarted = !siteSettings.recruitmentStartDate || todayStr >= siteSettings.recruitmentStartDate;
-  const isExpired = !!siteSettings.recruitmentDeadline && todayStr > siteSettings.recruitmentDeadline;
-  const isOpen = siteSettings.recruitmentStatus === 'open' && isStarted && !isExpired;
+  const phaseInfo = getRecruitmentPhase(siteSettings, new Date(nowTick));
+  const isOpen = phaseInfo.phase === 'open';
+  const isScheduled = phaseInfo.phase === 'scheduled';
   const fanpageUrl = siteSettings.recruitmentFanpageUrl || 'https://www.facebook.com/dut.bkic';
 
   return (
@@ -53,14 +54,42 @@ export const RecruitmentTab: React.FC = () => {
                       <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
                       <span>Đợt Tuyển Thành Viên Mới Đang Mở Đơn!</span>
                     </div>
-                    <p className="text-slate-600">
-                      Hạn chót tiếp nhận hồ sơ trực tuyến: <span className="font-semibold text-slate-900">{siteSettings.recruitmentDeadline}</span>
-                    </p>
                     {siteSettings.recruitmentDeadline && (
+                      <p className="text-slate-600">
+                        Hạn chót tiếp nhận hồ sơ trực tuyến:{' '}
+                        <span className="font-semibold text-slate-900">
+                          {formatVNDateDisplay(siteSettings.recruitmentDeadline)}
+                        </span>
+                      </p>
+                    )}
+                    {phaseInfo.deadlineIso && (
                       <div className="pt-1">
                         <ActivityCountdown
-                          deadlineIso={`${siteSettings.recruitmentDeadline}T23:59:59`}
+                          deadlineIso={phaseInfo.deadlineIso}
                           compact={true}
+                          onExpire={() => setNowTick(Date.now())}
+                        />
+                      </div>
+                    )}
+                  </div>
+                ) : isScheduled ? (
+                  <div className="p-4 rounded-2xl bg-[#F0F8FF] border border-[#7DD3FC] text-sm text-[#075985] space-y-2">
+                    <div className="flex items-center gap-2 font-bold text-base text-[#075985]">
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#0284C7] animate-pulse" />
+                      <span>
+                        Sắp mở đợt tuyển vào ngày {formatVNDateDisplay(siteSettings.recruitmentStartDate)}
+                      </span>
+                    </div>
+                    <p className="text-slate-600">
+                      Cổng nộp đơn sẽ tự động mở đúng 00:00 ngày {formatVNDateDisplay(siteSettings.recruitmentStartDate)}. Đăng ký nhận thông báo sớm để không bỏ lỡ!
+                    </p>
+                    {phaseInfo.startIso && (
+                      <div className="pt-1">
+                        <ActivityCountdown
+                          deadlineIso={phaseInfo.startIso}
+                          expiredLabel="Cổng nộp đơn đã mở!"
+                          compact={true}
+                          onExpire={() => setNowTick(Date.now())}
                         />
                       </div>
                     )}
@@ -71,7 +100,7 @@ export const RecruitmentTab: React.FC = () => {
                       <span>Đợt tuyển thành viên hiện đang đóng</span>
                     </div>
                     <p className="text-slate-500">
-                      Đợt tuyển thành viên mới chưa mở hoặc đã kết thúc. Hãy theo dõi Fanpage chính thức của BK-IC để cập nhật thông tin về đợt tuyển tiếp theo!
+                      Để lại email nhận thông báo sớm tại cổng tuyển quân hoặc theo dõi Fanpage chính thức của BK-IC để cập nhật đợt tuyển tiếp theo!
                     </p>
                   </div>
                 )}
@@ -82,23 +111,31 @@ export const RecruitmentTab: React.FC = () => {
                 {isOpen ? (
                   <Link
                     to="/join"
-                    className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition shadow-xs"
+                    className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#075985] transition shadow-xs"
                   >
                     <span>Nộp đơn Ứng tuyển Ngay</span>
                   </Link>
                 ) : (
-                  <a
-                    href={fanpageUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#0369A1] transition shadow-xs"
-                  >
-                    <span>Theo dõi Fanpage BK-IC</span>
-                  </a>
+                  <>
+                    <Link
+                      to="/join"
+                      className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0284C7] text-white font-bold text-sm hover:bg-[#075985] transition shadow-xs"
+                    >
+                      <span>Đăng ký nhận thông báo mở tuyển</span>
+                    </Link>
+                    <a
+                      href={fanpageUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#BAE6FD] bg-white text-[#075985] font-semibold text-sm hover:bg-[#F0F8FF] transition"
+                    >
+                      <span>Theo dõi Fanpage BK-IC</span>
+                    </a>
+                  </>
                 )}
 
                 <Link
-                  to="/join"
+                  to="/join?tab=track"
                   className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold text-sm hover:bg-slate-50 transition"
                 >
                   <span>Tra cứu trạng thái hồ sơ</span>
@@ -172,8 +209,8 @@ export const RecruitmentTab: React.FC = () => {
                     title: unit.fullName,
                     description: unit.roleDescription,
                     points: unit.keyResponsibilities,
-                    highlight: `Kỹ năng phù hợp: ${unit.idealSkills.join(', ')}`,
-                    primaryAction: { label: 'Ứng tuyển ban này', to: '/join' }
+                    highlight: `Kỹ năng phù hợp: ${unit.idealSkills.join(', ')} (Ứng viên ứng tuyển chung vào BK-IC trước, sau đó sẽ được định hướng vào ban phù hợp)`,
+                    primaryAction: { label: isOpen ? 'Nộp đơn Ứng tuyển' : 'Đăng ký nhận thông báo', to: '/join' }
                   })
                 }
                 className="group text-left rounded-2xl border border-slate-200/90 bg-white p-6 hover:border-[#0284C7] hover:shadow-md hover:shadow-sky-900/5 transition-all flex flex-col justify-between space-y-5 cursor-pointer"

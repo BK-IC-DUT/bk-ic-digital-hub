@@ -50,6 +50,8 @@ export function sanitizeUser(user: User): User {
     passwordSalt,
     resetTokenHash,
     resetTokenExpiresAt,
+    verificationTokenHash,
+    verificationTokenExpiresAt,
     tempPasswordHash,
     tempPasswordSalt,
     tempPasswordExpiresAt,
@@ -1103,7 +1105,7 @@ authRouter.get('/verify-reset-token', (req, res) => {
   if (expiresTime < Date.now()) {
     return res.status(400).json({
       success: false,
-      message: 'Liên kết đặt lại mật khẩu đã hết hạn (thời hạn tối đa 15 phút). Vui lòng gửi lại yêu cầu mới.'
+      message: 'Liên kết thiết lập/đặt lại mật khẩu đã hết hạn. Vui lòng sử dụng "Quên mật khẩu?" trên trang đăng nhập hoặc liên hệ Ban Chủ nhiệm để nhận liên kết mới.'
     });
   }
 

@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { api } from '../../services/api';
+import { getRecruitmentPhase, formatVNDateDisplay } from '../../utils/recruitmentSchedule';
 import { 
   RotateCcw, 
   ShieldCheck, 
@@ -44,7 +45,17 @@ interface OutboxItem {
   htmlContent: string;
   resetLink?: string;
   tempPassword?: string;
-  type: 'password_reset' | 'account_invitation' | 'verification' | 'test' | 'temporary_password';
+  type:
+    | 'password_reset'
+    | 'account_invitation'
+    | 'verification'
+    | 'test'
+    | 'temporary_password'
+    | 'recruitment_confirmation'
+    | 'recruitment_interview'
+    | 'recruitment_welcome'
+    | 'recruitment_result'
+    | 'recruitment_waitlist';
   sentAt: string;
   expiresAt?: string;
   status: 'delivered' | 'failed';
@@ -60,6 +71,7 @@ export const AdminSettingsPage: React.FC = () => {
   // Recruitment settings state
   const [recruitmentForm, setRecruitmentForm] = useState({
     recruitmentStatus: siteSettings.recruitmentStatus || 'closed',
+    recruitmentBatchId: siteSettings.recruitmentBatchId || 'batch-2026-01',
     recruitmentStartDate: siteSettings.recruitmentStartDate || '',
     recruitmentDeadline: siteSettings.recruitmentDeadline || '',
     recruitmentFormUrl: siteSettings.recruitmentFormUrl || '',
@@ -69,10 +81,12 @@ export const AdminSettingsPage: React.FC = () => {
   });
   const [savingRecruitment, setSavingRecruitment] = useState(false);
   const [recruitmentSaveSuccess, setRecruitmentSaveSuccess] = useState(false);
+  const [recruitmentError, setRecruitmentError] = useState<string | null>(null);
 
   useEffect(() => {
     setRecruitmentForm({
       recruitmentStatus: siteSettings.recruitmentStatus || 'closed',
+      recruitmentBatchId: siteSettings.recruitmentBatchId || 'batch-2026-01',
       recruitmentStartDate: siteSettings.recruitmentStartDate || '',
       recruitmentDeadline: siteSettings.recruitmentDeadline || '',
       recruitmentFormUrl: siteSettings.recruitmentFormUrl || '',
@@ -82,8 +96,27 @@ export const AdminSettingsPage: React.FC = () => {
     });
   }, [siteSettings]);
 
+  const handleGenerateNewBatchId = () => {
+    const now = new Date();
+    const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+    setRecruitmentForm(prev => ({
+      ...prev,
+      recruitmentBatchId: `batch-${ym}-${rand}`
+    }));
+  };
+
   const handleSaveRecruitment = async (e: React.FormEvent) => {
     e.preventDefault();
+    setRecruitmentError(null);
+    if (
+      recruitmentForm.recruitmentStartDate &&
+      recruitmentForm.recruitmentDeadline &&
+      recruitmentForm.recruitmentStartDate > recruitmentForm.recruitmentDeadline
+    ) {
+      setRecruitmentError('Ngày bắt đầu mở đơn không được lớn hơn hạn chót kết thúc nhận đơn.');
+      return;
+    }
     setSavingRecruitment(true);
     setRecruitmentSaveSuccess(false);
     try {
@@ -91,11 +124,13 @@ export const AdminSettingsPage: React.FC = () => {
       setRecruitmentSaveSuccess(true);
       setTimeout(() => setRecruitmentSaveSuccess(false), 3000);
     } catch (err: any) {
-      alert(err.message || 'Lỗi khi lưu cấu hình tuyển thành viên');
+      setRecruitmentError(err.message || 'Lỗi khi lưu cấu hình tuyển thành viên');
     } finally {
       setSavingRecruitment(false);
     }
   };
+
+  const liveRecruitmentPhase = getRecruitmentPhase(recruitmentForm);
 
   // SMTP & Outbox states
   const [smtpStatus, setSmtpStatus] = useState<SmtpStatusState | null>(null);
@@ -259,14 +294,31 @@ export const AdminSettingsPage: React.FC = () => {
 
           <div className="flex items-center gap-2">
             <span className={`px-3 py-1 rounded-full text-xs font-semibold border ${
-              recruitmentForm.recruitmentStatus === 'open'
+              liveRecruitmentPhase.phase === 'open'
                 ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
-                : 'bg-slate-800 text-slate-400 border-slate-700'
+                : liveRecruitmentPhase.phase === 'scheduled'
+                  ? 'bg-sky-500/20 text-sky-300 border-sky-500/30'
+                  : liveRecruitmentPhase.phase === 'expired'
+                    ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+                    : 'bg-slate-800 text-slate-400 border-slate-700'
             }`}>
-              {recruitmentForm.recruitmentStatus === 'open' ? '🟢 Đang Mở Tuyển' : '⚪ Đang Đóng Tuyển'}
+              {liveRecruitmentPhase.phase === 'open'
+                ? '🟢 Đang Mở Tuyển'
+                : liveRecruitmentPhase.phase === 'scheduled'
+                  ? `🔵 Sắp Mở (${formatVNDateDisplay(recruitmentForm.recruitmentStartDate)})`
+                  : liveRecruitmentPhase.phase === 'expired'
+                    ? '🟠 Đã Hết Hạn'
+                    : '⚪ Đang Đóng Tuyển'}
             </span>
           </div>
         </div>
+
+        {recruitmentError && (
+          <div className="rounded-2xl bg-rose-500/20 border border-rose-500/30 p-3 text-xs text-rose-300 flex items-center gap-2">
+            <AlertTriangle className="h-4 w-4 shrink-0" />
+            <span>{recruitmentError}</span>
+          </div>
+        )}
 
         {recruitmentSaveSuccess && (
           <div className="rounded-2xl bg-emerald-500/20 border border-emerald-500/30 p-3 text-xs text-emerald-400 flex items-center gap-2">
@@ -287,14 +339,39 @@ export const AdminSettingsPage: React.FC = () => {
                 className="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500"
               >
                 <option value="closed">Đóng đợt tuyển (Mặc định)</option>
-                <option value="open">Mở đợt tuyển thành viên</option>
+                <option value="open">Mở / Hẹn lịch mở đợt tuyển thành viên</option>
               </select>
               <p className="text-[11px] text-slate-500 mt-1">
-                Khi đóng, website hiển thị thông báo chưa đến thời gian tuyển và nút theo dõi Fanpage.
+                Chọn "Mở / Hẹn lịch" + đặt Ngày bắt đầu tương lai để web tự đếm ngược và tự mở đúng 00:00 (giờ VN).
               </p>
             </div>
 
             <div>
+              <label className="block text-xs font-medium text-slate-400 mb-1">
+                Mã đợt tuyển ổn định (Chống nộp trùng &amp; quản lý Waitlist)
+              </label>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  readOnly
+                  value={recruitmentForm.recruitmentBatchId}
+                  className="flex-1 px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-xs font-mono text-sky-300 focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={handleGenerateNewBatchId}
+                  className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white shrink-0"
+                  title="Tạo mã đợt mới khi mở một mùa tuyển hoàn toàn mới"
+                >
+                  Tạo đợt mới
+                </button>
+              </div>
+              <p className="text-[11px] text-slate-500 mt-1">
+                Chỉ bấm "Tạo đợt mới" khi mở mùa tuyển tiếp theo. Sửa tiêu đề bên dưới sẽ không làm ảnh hưởng mã đợt.
+              </p>
+            </div>
+
+            <div className="sm:col-span-2">
               <label className="block text-xs font-medium text-slate-400 mb-1">
                 Tiêu đề đợt tuyển
               </label>
@@ -309,7 +386,7 @@ export const AdminSettingsPage: React.FC = () => {
 
             <div>
               <label className="block text-xs font-medium text-slate-400 mb-1">
-                Thời gian bắt đầu mở đơn
+                Ngày bắt đầu mở đơn (tự động mở lúc 00:00 giờ VN)
               </label>
               <input
                 type="date"
@@ -321,7 +398,7 @@ export const AdminSettingsPage: React.FC = () => {
 
             <div>
               <label className="block text-xs font-medium text-slate-400 mb-1">
-                Hạn chót kết thúc nhận đơn
+                Hạn chót kết thúc nhận đơn (tự đóng sau 23:59 giờ VN)
               </label>
               <input
                 type="date"
@@ -329,24 +406,21 @@ export const AdminSettingsPage: React.FC = () => {
                 onChange={e => setRecruitmentForm({ ...recruitmentForm, recruitmentDeadline: e.target.value })}
                 className="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500"
               />
-              <p className="text-[11px] text-slate-500 mt-1">
-                Hệ thống tự động đóng đơn khi quá ngày kết thúc này.
-              </p>
             </div>
 
             <div className="sm:col-span-2">
               <label className="block text-xs font-medium text-slate-400 mb-1">
-                Đường dẫn Biểu mẫu Đăng ký chính thức (Google Form / Microsoft Form / URL bên ngoài)
+                Liên kết biểu mẫu dự phòng (Tùy chọn — để trống để dùng hoàn toàn cổng nộp đơn trên website)
               </label>
               <input
                 type="url"
-                placeholder="https://forms.gle/... hoặc link biểu mẫu chính thức"
+                placeholder="Để trống nếu dùng form trực tiếp trên bkic.studio/join"
                 value={recruitmentForm.recruitmentFormUrl}
                 onChange={e => setRecruitmentForm({ ...recruitmentForm, recruitmentFormUrl: e.target.value })}
                 className="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500 font-mono"
               />
               <p className="text-[11px] text-slate-500 mt-1">
-                Khi ứng viên nhấn "Đăng ký ngay", trình duyệt sẽ mở liên kết này.
+                Cổng nộp đơn chính thức luôn chạy trực tiếp tại trang /join. Nếu điền link này, web chỉ hiển thị thêm một đường dẫn dự phòng nhỏ ở cuối form.
               </p>
             </div>
 
@@ -542,11 +616,11 @@ export const AdminSettingsPage: React.FC = () => {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                          mail.type === 'verification'
+                          mail.type === 'verification' || mail.type === 'recruitment_welcome'
                             ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                            : mail.type === 'temporary_password'
+                            : mail.type === 'temporary_password' || mail.type === 'recruitment_waitlist'
                             ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
-                            : mail.type === 'account_invitation'
+                            : mail.type === 'account_invitation' || mail.type === 'recruitment_interview'
                             ? 'bg-purple-500/20 text-purple-400 border border-purple-500/30'
                             : 'bg-blue-500/20 text-blue-400 border border-blue-500/30'
                         }`}>
@@ -554,6 +628,11 @@ export const AdminSettingsPage: React.FC = () => {
                           {mail.type === 'temporary_password' && 'Mật khẩu Tạm thời'}
                           {mail.type === 'password_reset' && 'Đặt lại Mật khẩu'}
                           {mail.type === 'account_invitation' && 'Thư mời Gia nhập'}
+                          {mail.type === 'recruitment_confirmation' && 'Xác nhận Đơn Tuyển'}
+                          {mail.type === 'recruitment_interview' && 'Mời Phỏng vấn Trực tiếp'}
+                          {mail.type === 'recruitment_welcome' && 'Chào mừng Tân Thành viên'}
+                          {mail.type === 'recruitment_result' && 'Kết quả Tuyển quân'}
+                          {mail.type === 'recruitment_waitlist' && 'Thông báo Mở tuyển'}
                           {mail.type === 'test' && 'Thư thử nghiệm'}
                         </span>
 

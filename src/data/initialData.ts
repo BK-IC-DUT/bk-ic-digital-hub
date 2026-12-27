@@ -108,6 +108,7 @@ export const INITIAL_SITE_SETTINGS: SiteSettings = {
   heroTagline: 'Think. Build. Impact.',
   englishTagline: 'Empowering Student Innovation & Entrepreneurship at Danang University of Science and Technology',
   recruitmentStatus: 'closed',
+  recruitmentBatchId: 'batch-2026-01',
   recruitmentDeadline: '2026-11-15',
   recruitmentStartDate: '',
   recruitmentFormUrl: '',

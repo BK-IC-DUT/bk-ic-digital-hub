@@ -11,7 +11,20 @@ export interface OutboxEmail {
   resetLink?: string;
   verificationLink?: string;
   tempPassword?: string;
-  type: 'password_reset' | 'account_invitation' | 'verification' | 'test' | 'temporary_password' | 'feedback_warning' | 'penalty_ticket' | 'partnership_acknowledgment';
+  type:
+    | 'password_reset'
+    | 'account_invitation'
+    | 'verification'
+    | 'test'
+    | 'temporary_password'
+    | 'feedback_warning'
+    | 'penalty_ticket'
+    | 'partnership_acknowledgment'
+    | 'recruitment_confirmation'
+    | 'recruitment_interview'
+    | 'recruitment_welcome'
+    | 'recruitment_result'
+    | 'recruitment_waitlist';
   sentAt: string;
   expiresAt?: string;
   status: 'delivered' | 'failed';
@@ -1792,5 +1805,446 @@ export async function sendPenaltyTicketEmail({
     subject,
     htmlContent,
     type: 'penalty_ticket'
+  });
+}
+
+// =========================================================================
+// RECRUITMENT EMAIL SUITE (3-ROUND IN-PERSON PROCESS + WAITLIST)
+// =========================================================================
+
+function escapeEmailHtml(raw?: string): string {
+  if (!raw) return '';
+  return raw
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatDateVN(dateStr?: string): string {
+  if (!dateStr) return '';
+  const match = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!match) return escapeEmailHtml(dateStr);
+  return `${match[3]}/${match[2]}/${match[1]}`;
+}
+
+export async function sendRecruitmentConfirmationEmail({
+  to,
+  fullName,
+  applicationCode,
+  studentId,
+  trackingUrl,
+  batchName
+}: {
+  to: string;
+  fullName: string;
+  applicationCode: string;
+  studentId: string;
+  trackingUrl: string;
+  batchName?: string;
+}): Promise<DispatchEmailResult> {
+  const safeName = escapeEmailHtml(fullName);
+  const safeCode = escapeEmailHtml(applicationCode);
+  const safeMssv = escapeEmailHtml(studentId);
+  const safeBatch = escapeEmailHtml(batchName || 'Đợt Tuyển Thành Viên BK-IC');
+  const safeTrackingUrl = escapeEmailHtml(trackingUrl);
+  const subject = `[BK-IC] Xác nhận đã tiếp nhận hồ sơ ứng tuyển (${applicationCode})`;
+
+  const htmlContent = `
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f0f8ff; color: #1e293b; margin: 0; padding: 24px; }
+    .card { max-width: 580px; margin: 0 auto; background: #ffffff; border-radius: 16px; border: 1px solid #bae6fd; overflow: hidden; box-shadow: 0 6px 20px -4px rgba(2, 132, 199, 0.08); }
+    .header { background: linear-gradient(135deg, #075985 0%, #0284c7 100%); color: #ffffff; padding: 26px 28px; }
+    .badge { display: inline-block; background: rgba(255,255,255,0.18); color: #ffffff; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px; }
+    .header h2 { margin: 12px 0 4px 0; font-size: 21px; font-weight: 800; }
+    .body { padding: 28px; font-size: 14px; line-height: 1.65; color: #334155; }
+    .code-box { background: #f0f8ff; border: 1px solid #7dd3fc; border-radius: 12px; padding: 16px; text-align: center; margin: 18px 0; }
+    .code-val { font-family: monospace; font-size: 22px; font-weight: 800; color: #075985; letter-spacing: 0.08em; }
+    .steps { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px; margin: 16px 0; font-size: 13px; }
+    .btn { display: inline-block; background: #0284c7; color: #ffffff !important; font-weight: 700; font-size: 14px; padding: 12px 26px; border-radius: 10px; text-decoration: none; margin: 16px 0; }
+    .footer { text-align: center; padding: 16px 24px 22px; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <span class="badge">XÁC NHẬN HỒ SƠ TUYỂN THÀNH VIÊN</span>
+      <h2>BK-IC đã nhận được đơn ứng tuyển của bạn!</h2>
+    </div>
+    <div class="body">
+      <p>Xin chào <strong>${safeName}</strong> (MSSV: <strong>${safeMssv}</strong>),</p>
+      <p>Cảm ơn bạn đã quan tâm và nộp hồ sơ tham gia <strong>${safeBatch}</strong> của Câu lạc bộ Khởi nghiệp và Đổi mới sáng tạo Trường Đại học Bách khoa – ĐHĐN (BK-IC).</p>
+
+      <div class="code-box">
+        <div style="font-size: 11px; font-weight: 700; color: #0284c7; text-transform: uppercase; margin-bottom: 4px;">Mã hồ sơ tra cứu của bạn</div>
+        <div class="code-val">${safeCode}</div>
+      </div>
+
+      <div class="steps">
+        <strong>Quy trình tuyển thành viên 3 vòng tại BK-IC:</strong><br>
+        1. <strong>Vòng 1 (Hoàn tất):</strong> Tiếp nhận &amp; xét duyệt hồ sơ trực tuyến.<br>
+        2. <strong>Vòng 2:</strong> Phỏng vấn trực tiếp tại Trường ĐH Bách khoa – ĐHĐN (thông báo lịch qua email khi qua Vòng 1).<br>
+        3. <strong>Vòng 3:</strong> Công nhận thành viên chính thức &amp; kích hoạt tài khoản BK-IC Digital Hub.
+      </div>
+
+      <p>Bạn có thể sử dụng <strong>MSSV (${safeMssv})</strong> cùng <strong>Mã hồ sơ (${safeCode})</strong> để theo dõi tiến độ xét duyệt bất cứ lúc nào:</p>
+
+      <div style="text-align: center;">
+        <a href="${safeTrackingUrl}" class="btn" target="_blank">Tra cứu Tiến độ Hồ sơ</a>
+      </div>
+    </div>
+    <div class="footer">
+      BK-IC · Câu lạc bộ Khởi nghiệp và Đổi mới sáng tạo Trường ĐH Bách khoa – ĐHĐN
+    </div>
+  </div>
+</body>
+</html>
+  `.trim();
+
+  return await dispatchEmail({
+    to,
+    recipientName: fullName,
+    subject,
+    htmlContent,
+    type: 'recruitment_confirmation'
+  });
+}
+
+export async function sendRecruitmentInterviewInviteEmail({
+  to,
+  fullName,
+  applicationCode,
+  date,
+  time,
+  location,
+  notes,
+  trackingUrl
+}: {
+  to: string;
+  fullName: string;
+  applicationCode: string;
+  date: string;
+  time: string;
+  location: string;
+  notes?: string;
+  trackingUrl: string;
+}): Promise<DispatchEmailResult> {
+  const safeName = escapeEmailHtml(fullName);
+  const safeCode = escapeEmailHtml(applicationCode);
+  const formattedDate = formatDateVN(date);
+  const safeTime = escapeEmailHtml(time);
+  const safeLocation = escapeEmailHtml(location);
+  const safeNotes = escapeEmailHtml(notes);
+  const safeTrackingUrl = escapeEmailHtml(trackingUrl);
+  const subject = `[BK-IC] Thư mời Phỏng vấn Trực tiếp — Hồ sơ ${applicationCode}`;
+
+  const htmlContent = `
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f0f8ff; color: #1e293b; margin: 0; padding: 24px; }
+    .card { max-width: 580px; margin: 0 auto; background: #ffffff; border-radius: 16px; border: 1px solid #bae6fd; overflow: hidden; box-shadow: 0 6px 20px -4px rgba(2, 132, 199, 0.08); }
+    .header { background: linear-gradient(135deg, #075985 0%, #0284c7 100%); color: #ffffff; padding: 26px 28px; }
+    .badge { display: inline-block; background: rgba(255,255,255,0.2); color: #ffffff; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px; }
+    .header h2 { margin: 12px 0 4px 0; font-size: 21px; font-weight: 800; }
+    .body { padding: 28px; font-size: 14px; line-height: 1.65; color: #334155; }
+    .schedule { background: #f0f8ff; border: 1px solid #7dd3fc; border-radius: 14px; padding: 18px 20px; margin: 18px 0; }
+    .schedule table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .schedule td { padding: 6px 0; vertical-align: top; }
+    .schedule td.label { width: 135px; color: #0369a1; font-weight: 700; }
+    .btn { display: inline-block; background: #0284c7; color: #ffffff !important; font-weight: 700; font-size: 14px; padding: 12px 26px; border-radius: 10px; text-decoration: none; margin: 14px 0; }
+    .footer { text-align: center; padding: 16px 24px 22px; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <span class="badge">VÒNG 2 · PHỎNG VẤN TRỰC TIẾP</span>
+      <h2>Chúc mừng bạn đã vượt qua Vòng Hồ sơ!</h2>
+    </div>
+    <div class="body">
+      <p>Xin chào <strong>${safeName}</strong> (Mã hồ sơ: <strong>${safeCode}</strong>),</p>
+      <p>Ban Chủ nhiệm BK-IC trân trọng chúc mừng hồ sơ của bạn đã được duyệt vào <strong>Vòng 2 — Phỏng vấn trực tiếp</strong>. Dưới đây là thông tin chi tiết buổi phỏng vấn của bạn:</p>
+
+      <div class="schedule">
+        <table>
+          <tr>
+            <td class="label">Hình thức:</td>
+            <td><strong>Phỏng vấn trực tiếp (Offline)</strong></td>
+          </tr>
+          <tr>
+            <td class="label">Ngày phỏng vấn:</td>
+            <td><strong>${formattedDate}</strong></td>
+          </tr>
+          <tr>
+            <td class="label">Thời gian:</td>
+            <td><strong>${safeTime}</strong></td>
+          </tr>
+          <tr>
+            <td class="label">Địa điểm:</td>
+            <td><strong>${safeLocation}</strong></td>
+          </tr>
+          ${
+            safeNotes
+              ? `<tr><td class="label">Lưu ý chuẩn bị:</td><td>${safeNotes}</td></tr>`
+              : ''
+          }
+        </table>
+      </div>
+
+      <p style="font-size: 13px; color: #475569;">
+        Bạn vui lòng có mặt trước giờ phỏng vấn khoảng 10 phút và mang theo thẻ sinh viên (hoặc ảnh thẻ sinh viên). Nếu có lịch học đột xuất cần trao đổi lại, hãy phản hồi trực tiếp email này hoặc nhắn tin Fanpage BK-IC sớm nhất có thể.
+      </p>
+
+      <div style="text-align: center;">
+        <a href="${safeTrackingUrl}" class="btn" target="_blank">Xem Chi tiết trên Cổng Tuyển quân</a>
+      </div>
+    </div>
+    <div class="footer">
+      BK-IC · Trường Đại học Bách khoa – Đại học Đà Nẵng
+    </div>
+  </div>
+</body>
+</html>
+  `.trim();
+
+  return await dispatchEmail({
+    to,
+    recipientName: fullName,
+    subject,
+    htmlContent,
+    type: 'recruitment_interview'
+  });
+}
+
+export async function sendRecruitmentWelcomeEmail({
+  to,
+  fullName,
+  unitName,
+  activationLink,
+  loginUrl,
+  expiresAt
+}: {
+  to: string;
+  fullName: string;
+  unitName: string;
+  activationLink?: string;
+  loginUrl: string;
+  expiresAt?: string;
+}): Promise<DispatchEmailResult> {
+  const safeName = escapeEmailHtml(fullName);
+  const safeUnit = escapeEmailHtml(unitName);
+  const safeActivationLink = activationLink ? escapeEmailHtml(activationLink) : '';
+  const safeLoginUrl = escapeEmailHtml(loginUrl);
+  const expiresDateStr = expiresAt
+    ? new Date(expiresAt).toLocaleString('vi-VN', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+        hour: '2-digit',
+        minute: '2-digit',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      })
+    : '';
+  const subject = activationLink
+    ? '[BK-IC] Chúc mừng bạn trở thành Thành viên chính thức & Kích hoạt tài khoản Portal'
+    : '[BK-IC] Chúc mừng bạn chính thức trở thành Thành viên BK-IC!';
+
+  const actionBlock = safeActivationLink
+    ? `
+      <p>Tài khoản thành viên của bạn trên cổng <strong>BK-IC Digital Hub</strong> (email đăng nhập: <strong>${escapeEmailHtml(to)}</strong>) đã được khởi tạo. Vui lòng bấm nút bên dưới để thiết lập mật khẩu cá nhân:</p>
+      <div style="text-align: center;">
+        <a href="${safeActivationLink}" class="btn" target="_blank">Thiết lập Mật khẩu &amp; Kích hoạt Portal</a>
+      </div>
+      <p style="font-size: 12px; color: #475569;">
+        Liên kết kích hoạt này có hiệu lực trong vòng <strong>72 giờ</strong>${expiresDateStr ? ` (đến ${expiresDateStr})` : ''} và chỉ sử dụng một lần. Nếu quá hạn, bạn vẫn có thể vào trang <a href="${safeLoginUrl}" style="color:#0284c7;">Đăng nhập</a> và chọn <strong>"Quên mật khẩu?"</strong> để tự lấy mật khẩu kích hoạt bất cứ lúc nào.
+      </p>
+      <div class="meta-box">${safeActivationLink}</div>
+    `
+    : `
+      <p>Tài khoản thành viên của bạn trên cổng <strong>BK-IC Digital Hub</strong> (email đăng nhập: <strong>${escapeEmailHtml(to)}</strong>) đã được nâng cấp và kích hoạt chính thức. Bạn có thể đăng nhập ngay bằng mật khẩu đã thiết lập trước đó:</p>
+      <div style="text-align: center;">
+        <a href="${safeLoginUrl}" class="btn" target="_blank">Đăng nhập Cổng Thành viên BK-IC</a>
+      </div>
+    `;
+
+  const htmlContent = `
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f0f8ff; color: #1e293b; margin: 0; padding: 24px; }
+    .card { max-width: 580px; margin: 0 auto; background: #ffffff; border-radius: 16px; border: 1px solid #bae6fd; overflow: hidden; box-shadow: 0 6px 20px -4px rgba(2, 132, 199, 0.08); }
+    .header { background: linear-gradient(135deg, #075985 0%, #0284c7 100%); color: #ffffff; padding: 26px 28px; }
+    .badge { display: inline-block; background: rgba(255,255,255,0.2); color: #ffffff; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px; }
+    .header h2 { margin: 12px 0 4px 0; font-size: 21px; font-weight: 800; }
+    .body { padding: 28px; font-size: 14px; line-height: 1.65; color: #334155; }
+    .btn { display: inline-block; background: #059669; color: #ffffff !important; font-weight: 700; font-size: 14px; padding: 13px 28px; border-radius: 10px; text-decoration: none; margin: 16px 0; }
+    .meta-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; font-family: monospace; font-size: 11px; color: #64748b; word-break: break-all; margin-top: 12px; }
+    .footer { text-align: center; padding: 16px 24px 22px; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <span class="badge">CHÀO MỪNG THÀNH VIÊN CHÍNH THỨC</span>
+      <h2>Chào mừng bạn gia nhập đại gia đình BK-IC!</h2>
+    </div>
+    <div class="body">
+      <p>Xin chào <strong>${safeName}</strong>,</p>
+      <p>Ban Chủ nhiệm CLB Khởi nghiệp và Đổi mới sáng tạo Trường ĐH Bách khoa – ĐHĐN (BK-IC) vui mừng thông báo bạn đã <strong>chính thức trúng tuyển</strong> và được tiếp nhận vào <strong>${safeUnit}</strong>.</p>
+      ${actionBlock}
+    </div>
+    <div class="footer">
+      BK-IC Digital Hub · Trường Đại học Bách khoa – Đại học Đà Nẵng
+    </div>
+  </div>
+</body>
+</html>
+  `.trim();
+
+  return await dispatchEmail({
+    to,
+    recipientName: fullName,
+    subject,
+    htmlContent,
+    type: 'recruitment_welcome',
+    resetLink: activationLink,
+    expiresAt
+  });
+}
+
+export async function sendRecruitmentRejectionEmail({
+  to,
+  fullName,
+  applicationCode,
+  fanpageUrl
+}: {
+  to: string;
+  fullName: string;
+  applicationCode: string;
+  fanpageUrl: string;
+}): Promise<DispatchEmailResult> {
+  const safeName = escapeEmailHtml(fullName);
+  const safeCode = escapeEmailHtml(applicationCode);
+  const safeFanpageUrl = escapeEmailHtml(fanpageUrl);
+  const subject = `[BK-IC] Thông báo kết quả tuyển thành viên — Hồ sơ ${applicationCode}`;
+
+  const htmlContent = `
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8fafc; color: #1e293b; margin: 0; padding: 24px; }
+    .card { max-width: 580px; margin: 0 auto; background: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; padding: 30px; }
+    h2 { margin: 0 0 12px 0; font-size: 19px; color: #0f172a; }
+    p { font-size: 14px; line-height: 1.65; color: #475569; margin: 10px 0; }
+    .btn { display: inline-block; background: #0284c7; color: #ffffff !important; font-weight: 700; font-size: 13px; padding: 10px 22px; border-radius: 10px; text-decoration: none; margin-top: 12px; }
+    .footer { text-align: center; margin-top: 24px; font-size: 11px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Cảm ơn bạn đã ứng tuyển vào BK-IC!</h2>
+    <p>Xin chào <strong>${safeName}</strong> (Mã hồ sơ: <strong>${safeCode}</strong>),</p>
+    <p>Ban Chủ nhiệm BK-IC chân thành cảm ơn bạn đã dành thời gian tìm hiểu và gửi hồ sơ tham gia đợt tuyển thành viên lần này.</p>
+    <p>Sau quá trình cân nhắc kỹ lưỡng theo định hướng và số lượng thành viên của đợt tuyển hiện tại, rất tiếc chúng mình chưa thể đồng hành cùng bạn trong vai trò thành viên chính thức ở đợt này.</p>
+    <p>BK-IC luôn mở rộng cửa chào đón bạn tham dự các buổi Workshop, cuộc thi BK SHARK và hoạt động cộng đồng đổi mới sáng tạo dành cho sinh viên Bách khoa — và rất mong được gặp lại bạn ở đợt tuyển tiếp theo!</p>
+    <div style="text-align: center;">
+      <a href="${safeFanpageUrl}" class="btn" target="_blank">Theo dõi hoạt động BK-IC trên Fanpage</a>
+    </div>
+    <div class="footer">
+      BK-IC · Trường Đại học Bách khoa – Đại học Đà Nẵng
+    </div>
+  </div>
+</body>
+</html>
+  `.trim();
+
+  return await dispatchEmail({
+    to,
+    recipientName: fullName,
+    subject,
+    htmlContent,
+    type: 'recruitment_result'
+  });
+}
+
+export async function sendRecruitmentWaitlistOpenEmail({
+  to,
+  fullName,
+  batchTitle,
+  deadline,
+  applyUrl
+}: {
+  to: string;
+  fullName?: string;
+  batchTitle: string;
+  deadline?: string;
+  applyUrl: string;
+}): Promise<DispatchEmailResult> {
+  const safeName = escapeEmailHtml(fullName || 'bạn');
+  const safeTitle = escapeEmailHtml(batchTitle);
+  const safeApplyUrl = escapeEmailHtml(applyUrl);
+  const formattedDeadline = formatDateVN(deadline);
+  const subject = `[BK-IC] ${batchTitle} đã chính thức mở đơn đăng ký!`;
+
+  const htmlContent = `
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f0f8ff; color: #1e293b; margin: 0; padding: 24px; }
+    .card { max-width: 580px; margin: 0 auto; background: #ffffff; border-radius: 16px; border: 1px solid #bae6fd; overflow: hidden; }
+    .header { background: linear-gradient(135deg, #075985 0%, #0284c7 100%); color: #ffffff; padding: 26px 28px; }
+    .header h2 { margin: 8px 0 0; font-size: 21px; font-weight: 800; }
+    .body { padding: 28px; font-size: 14px; line-height: 1.65; color: #334155; }
+    .btn { display: inline-block; background: #0284c7; color: #ffffff !important; font-weight: 700; font-size: 14px; padding: 13px 28px; border-radius: 10px; text-decoration: none; margin: 16px 0; }
+    .footer { text-align: center; padding: 16px 24px 22px; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.9;">THÔNG BÁO MỞ TUYỂN THÀNH VIÊN</div>
+      <h2>${safeTitle}</h2>
+    </div>
+    <div class="body">
+      <p>Xin chào <strong>${safeName}</strong>,</p>
+      <p>Cổng đăng ký tuyển thành viên mới của <strong>BK-IC (CLB Khởi nghiệp &amp; Đổi mới sáng tạo ĐH Bách khoa – ĐHĐN)</strong> đã chính thức mở đơn!</p>
+      ${
+        formattedDeadline
+          ? `<p>Hạn chót tiếp nhận hồ sơ trực tuyến: <strong style="color:#075985;">${formattedDeadline}</strong>.</p>`
+          : ''
+      }
+      <p>Bạn chỉ mất 2–3 phút để hoàn thành hồ sơ trực tuyến và theo dõi tiến độ xét duyệt ngay trên website.</p>
+      <div style="text-align: center;">
+        <a href="${safeApplyUrl}" class="btn" target="_blank">Nộp đơn Ứng tuyển Ngay</a>
+      </div>
+    </div>
+    <div class="footer">
+      Bạn nhận được email này vì đã đăng ký nhận thông báo tuyển thành viên sớm tại BK-IC Digital Hub.
+    </div>
+  </div>
+</body>
+</html>
+  `.trim();
+
+  return await dispatchEmail({
+    to,
+    recipientName: fullName || to,
+    subject,
+    htmlContent,
+    type: 'recruitment_waitlist'
   });
 }
