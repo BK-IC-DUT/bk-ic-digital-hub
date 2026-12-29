@@ -466,6 +466,48 @@ async function run() {
       assert.strictEqual(store.siteSettings.recruitmentStatus, 'open');
     });
 
+    // 13. Campus Wi-Fi NAT scalability: 8 distinct students from same IP all succeed + auditLogs capped at <= 500
+    await test('13. Campus Wi-Fi NAT burst: 8 distinct students from same IP succeed & auditLogs cap <= 500', async () => {
+      activeActor = null;
+      store.siteSettings.recruitmentStatus = 'open';
+      store.siteSettings.recruitmentStartDate = '2026-01-01';
+      store.siteSettings.recruitmentDeadline = '2099-12-31';
+
+      for (let i = 1; i <= 8; i++) {
+        const burstRes = await reqJson(baseUrl, 'POST', '/api/applications', {
+          fullName: `Sinh viên DUT ${i}`,
+          studentId: `10225800${i}`,
+          gender: i % 2 === 0 ? 'Nữ' : 'Nam',
+          classId: '25T_CLC',
+          major: 'Công nghệ Thông tin',
+          faculty: 'Khoa Công nghệ Thông tin',
+          school: 'Trường ĐH Bách khoa – ĐHĐN',
+          dateOfBirth: '2007-04-10',
+          address: 'Đà Nẵng',
+          email: `burst${i}.test@dut.udn.vn`,
+          phone: `090510000${i}`,
+          facebookUrl: `https://facebook.com/dutstudent${i}`,
+          skills: 'Làm việc nhóm, thuyết trình'
+        });
+        assert.strictEqual(burstRes.status, 200, `Burst student ${i} failed: ${JSON.stringify(burstRes.data)}`);
+      }
+
+      // Verify auditLogs cap prevents Firestore 1 MiB overflow
+      const fakeLogs = Array.from({ length: 700 }, (_, idx) => ({
+        id: `audit-cap-${idx}`,
+        timestamp: new Date().toISOString(),
+        actorName: 'Test',
+        action: 'Test',
+        targetType: 'System',
+        targetId: 'cap',
+        details: 'x'.repeat(200)
+      }));
+      const mockDb: any = { users: [], auditLogs: fakeLogs, notifications: fakeLogs };
+      (db as any).normalizeData(mockDb);
+      assert.strictEqual(mockDb.auditLogs.length, 500);
+      assert.strictEqual(mockDb.notifications.length, 500);
+    });
+
     console.log(`RESULT: ${passed}/${total} passed`);
     if (passed !== total) process.exit(1);
   } finally {

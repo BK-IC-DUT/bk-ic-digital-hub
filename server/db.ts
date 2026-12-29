@@ -291,6 +291,10 @@ export const INITIAL_UNITS: ClubUnit[] = [
   }
 ];
 
+const MAX_AUDIT_LOGS = 500;
+const MAX_NOTIFICATIONS = 500;
+const MAX_EXPORT_LOGS = 200;
+
 export const SYSADMIN_USER_ID = 'usr-1792903694464';
 export const SYSADMIN_EMAIL = 'hoanglong280907@gmail.com';
 export const SYSADMIN_STUDENT_ID = '102250342';
@@ -513,9 +517,9 @@ class DatabaseManager {
     data.penaltyTickets = Array.isArray(data.penaltyTickets) ? data.penaltyTickets : [];
     data.tasks = Array.isArray(data.tasks) ? data.tasks : [];
     data.evaluations = Array.isArray(data.evaluations) ? data.evaluations : [];
-    data.notifications = Array.isArray(data.notifications) ? data.notifications : [];
-    data.exportLogs = Array.isArray(data.exportLogs) ? data.exportLogs : [];
-    data.auditLogs = Array.isArray(data.auditLogs) ? data.auditLogs : [];
+    data.notifications = Array.isArray(data.notifications) ? data.notifications.slice(0, MAX_NOTIFICATIONS) : [];
+    data.exportLogs = Array.isArray(data.exportLogs) ? data.exportLogs.slice(0, MAX_EXPORT_LOGS) : [];
+    data.auditLogs = Array.isArray(data.auditLogs) ? data.auditLogs.slice(0, MAX_AUDIT_LOGS) : [];
     data.applications = Array.isArray(data.applications) ? data.applications : [];
     data.recruitmentWaitlist = Array.isArray(data.recruitmentWaitlist) ? data.recruitmentWaitlist : [];
     data.projects = Array.isArray(data.projects) ? data.projects : [];
@@ -569,6 +573,17 @@ class DatabaseManager {
     this.isWriting = true;
     let tempFile: string | null = null;
     try {
+      // Keep unbounded log collections safely capped well below Firestore's 1 MiB document limit
+      if (Array.isArray(this.data.auditLogs) && this.data.auditLogs.length > MAX_AUDIT_LOGS) {
+        this.data.auditLogs = this.data.auditLogs.slice(0, MAX_AUDIT_LOGS);
+      }
+      if (Array.isArray(this.data.notifications) && this.data.notifications.length > MAX_NOTIFICATIONS) {
+        this.data.notifications = this.data.notifications.slice(0, MAX_NOTIFICATIONS);
+      }
+      if (Array.isArray(this.data.exportLogs) && this.data.exportLogs.length > MAX_EXPORT_LOGS) {
+        this.data.exportLogs = this.data.exportLogs.slice(0, MAX_EXPORT_LOGS);
+      }
+
       if (!fs.existsSync(DATA_DIR)) {
         fs.mkdirSync(DATA_DIR, { recursive: true });
       }

@@ -103,8 +103,14 @@ export async function loadCloudData(localFallback: DatabaseSchema): Promise<Data
     }
 
     const merged: Partial<DatabaseSchema> = { ...localFallback };
+    let applicationsAreSharded = false;
     snapshot.forEach(doc => {
       const docData = doc.data();
+      if (doc.id === 'applications' && docData?.sharded === true) {
+        applicationsAreSharded = true;
+        merged.applications = [];
+        return;
+      }
       if (docData && docData.items !== undefined) {
         // For essential seed collections (units, users), prevent empty cloud collection from overwriting
         const isSeedCollection = doc.id === 'units' || doc.id === 'users';
@@ -122,6 +128,23 @@ export async function loadCloudData(localFallback: DatabaseSchema): Promise<Data
         }
       }
     });
+
+    // Reassemble applications from root "applications" collection when sharded (>850 KB) or bkic_data/applications is empty
+    if (applicationsAreSharded || !Array.isArray(merged.applications) || merged.applications.length === 0) {
+      try {
+        const appsSnap = await db.collection('applications').get();
+        if (!appsSnap.empty) {
+          const rootApps: any[] = [];
+          appsSnap.forEach(aDoc => rootApps.push(aDoc.data()));
+          rootApps.sort((a, b) => String(b.submittedAt || '').localeCompare(String(a.submittedAt || '')));
+          if (applicationsAreSharded || rootApps.length > (merged.applications?.length || 0)) {
+            merged.applications = rootApps;
+          }
+        }
+      } catch (aErr) {
+        console.warn('[FirestoreSync] Could not read root applications collection:', aErr);
+      }
+    }
 
     // Fallback to root "users" collection only if bkic_data/users was missing/empty
     if (!Array.isArray(merged.users) || merged.users.length === 0) {
@@ -154,10 +177,151 @@ export async function loadCloudData(localFallback: DatabaseSchema): Promise<Data
 
 let syncTimeout: NodeJS.Timeout | null = null;
 let pendingData: DatabaseSchema | null = null;
+let isSyncing = false;
+
+const MAX_FIRESTORE_DOC_BYTES = 850_000; // Safe margin under Firestore's hard 1 MiB (1,048,576 B) limit
+const MAX_BATCH_OPS = 400; // Safe margin under Firestore's hard 500-op WriteBatch limit
+
+type BatchOp =
+  | { type: 'set'; ref: FirebaseFirestore.DocumentReference; data: any }
+  | { type: 'delete'; ref: FirebaseFirestore.DocumentReference };
+
+function trimArrayToByteLimit(items: any[], maxBytes: number): any[] {
+  let result = items;
+  while (result.length > 10 && Buffer.byteLength(JSON.stringify(result), 'utf8') > maxBytes) {
+    result = result.slice(0, Math.floor(result.length * 0.75));
+  }
+  return result;
+}
+
+async function flushCloudSync(db: Firestore): Promise<void> {
+  if (isSyncing) return;
+  isSyncing = true;
+
+  try {
+    while (pendingData) {
+      const currentData = pendingData;
+      pendingData = null;
+
+      try {
+        const colRef = db.collection('bkic_data');
+        const ops: BatchOp[] = [];
+        const deferredOps: BatchOp[] = [];
+        const keys = Object.keys(currentData) as (keyof DatabaseSchema)[];
+        const nowISO = new Date().toISOString();
+
+        for (const key of keys) {
+          const docRef = colRef.doc(String(key));
+          let payloadValue: any = currentData[key];
+
+          // Automatically shard applications to root collection if combined array ever approaches 1 MiB.
+          // Defer the sharded marker so all root applications/{id} docs are committed first.
+          if (key === 'applications' && Array.isArray(payloadValue)) {
+            const byteSize = Buffer.byteLength(JSON.stringify(payloadValue), 'utf8');
+            if (byteSize > MAX_FIRESTORE_DOC_BYTES) {
+              deferredOps.push({
+                type: 'set',
+                ref: docRef,
+                data: { sharded: true, count: payloadValue.length, updatedAt: nowISO }
+              });
+              continue;
+            }
+          }
+
+          // Defensive byte-size guard on log collections so a single oversized log doc never aborts syncing
+          if (
+            (key === 'auditLogs' || key === 'notifications' || key === 'exportLogs') &&
+            Array.isArray(payloadValue) &&
+            Buffer.byteLength(JSON.stringify(payloadValue), 'utf8') > MAX_FIRESTORE_DOC_BYTES
+          ) {
+            payloadValue = trimArrayToByteLimit(payloadValue, MAX_FIRESTORE_DOC_BYTES);
+          }
+
+          ops.push({
+            type: 'set',
+            ref: docRef,
+            data: { items: payloadValue, updatedAt: nowISO }
+          });
+        }
+
+        // Mirror each user into root "users" collection and prune deleted accounts
+        if (Array.isArray(currentData.users)) {
+          const activeUserIds = new Set<string>();
+          for (const u of currentData.users) {
+            if (u && u.id) {
+              activeUserIds.add(u.id);
+              ops.push({
+                type: 'set',
+                ref: db.collection('users').doc(u.id),
+                data: JSON.parse(JSON.stringify(u))
+              });
+            }
+          }
+          try {
+            const existingRootUsers = await db.collection('users').get();
+            existingRootUsers.forEach(uDoc => {
+              if (!activeUserIds.has(uDoc.id)) {
+                ops.push({ type: 'delete', ref: uDoc.ref });
+              }
+            });
+          } catch (pruneErr) {
+            console.warn('[FirestoreSync] Could not prune stale root users docs:', pruneErr);
+          }
+        }
+
+        // Mirror each recruitment application into root "applications" collection (eliminates 1 MiB scaling ceiling)
+        if (Array.isArray(currentData.applications)) {
+          const activeAppIds = new Set<string>();
+          for (const app of currentData.applications) {
+            if (app && app.id) {
+              activeAppIds.add(app.id);
+              ops.push({
+                type: 'set',
+                ref: db.collection('applications').doc(app.id),
+                data: JSON.parse(JSON.stringify(app))
+              });
+            }
+          }
+          try {
+            const existingRootApps = await db.collection('applications').get();
+            existingRootApps.forEach(aDoc => {
+              if (!activeAppIds.has(aDoc.id)) {
+                ops.push({ type: 'delete', ref: aDoc.ref });
+              }
+            });
+          } catch (pruneErr) {
+            console.warn('[FirestoreSync] Could not prune stale root applications docs:', pruneErr);
+          }
+        }
+
+        if (deferredOps.length > 0) {
+          ops.push(...deferredOps);
+        }
+
+        // Commit in chunks of <= 400 operations (never exceeds Firestore's 500-op WriteBatch limit)
+        for (let i = 0; i < ops.length; i += MAX_BATCH_OPS) {
+          const chunk = ops.slice(i, i + MAX_BATCH_OPS);
+          const batch = db.batch();
+          for (const op of chunk) {
+            if (op.type === 'set') batch.set(op.ref, op.data);
+            else batch.delete(op.ref);
+          }
+          await batch.commit();
+        }
+
+        console.log(`[FirestoreSync] ✓ Cloud Firestore updated successfully (${keys.length} sections, ${currentData.users?.length || 0} users, ${currentData.applications?.length || 0} applications synchronized).`);
+      } catch (err) {
+        console.error('[FirestoreSync] ⚠ Error committing batch update to Cloud Firestore:', err);
+      }
+    }
+  } finally {
+    isSyncing = false;
+  }
+}
 
 /**
  * Save complete dataset to Cloud Firestore.
- * Uses atomic batch commits with a debounce to prevent excessive write rates.
+ * Uses chunked atomic batch commits with debounce + re-entrant sync queue to prevent race conditions or 1 MiB/500-op errors.
  */
 export async function saveCloudData(data: DatabaseSchema): Promise<void> {
   const db = initFirestore();
@@ -169,50 +333,8 @@ export async function saveCloudData(data: DatabaseSchema): Promise<void> {
     clearTimeout(syncTimeout);
   }
 
-  syncTimeout = setTimeout(async () => {
-    if (!pendingData) return;
-    const currentData = pendingData;
-    pendingData = null;
-
-    try {
-      const colRef = db.collection('bkic_data');
-      const batch = db.batch();
-      const keys = Object.keys(currentData) as (keyof DatabaseSchema)[];
-
-      for (const key of keys) {
-        const docRef = colRef.doc(String(key));
-        batch.set(docRef, {
-          items: currentData[key],
-          updatedAt: new Date().toISOString()
-        });
-      }
-
-      // Also mirror each user into root "users" collection and prune deleted accounts (e.g. legacy usr-admin)
-      if (Array.isArray(currentData.users)) {
-        const activeUserIds = new Set<string>();
-        for (const u of currentData.users) {
-          if (u && u.id) {
-            activeUserIds.add(u.id);
-            const userDocRef = db.collection('users').doc(u.id);
-            batch.set(userDocRef, JSON.parse(JSON.stringify(u)));
-          }
-        }
-        try {
-          const existingRootUsers = await db.collection('users').get();
-          existingRootUsers.forEach(uDoc => {
-            if (!activeUserIds.has(uDoc.id)) {
-              batch.delete(uDoc.ref);
-            }
-          });
-        } catch (pruneErr) {
-          console.warn('[FirestoreSync] Could not prune stale root users docs:', pruneErr);
-        }
-      }
-
-      await batch.commit();
-      console.log(`[FirestoreSync] ✓ Cloud Firestore updated successfully (${keys.length} sections and ${currentData.users?.length || 0} users synchronized).`);
-    } catch (err) {
-      console.error('[FirestoreSync] ⚠ Error committing batch update to Cloud Firestore:', err);
-    }
+  syncTimeout = setTimeout(() => {
+    syncTimeout = null;
+    void flushCloudSync(db);
   }, 300);
 }

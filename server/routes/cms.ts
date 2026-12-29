@@ -106,6 +106,26 @@ function isOutboxOrSmtpSuccess(delivery: any): boolean {
   return Boolean(delivery && (delivery.success || delivery.deliveryCategory === 'outbox_only'));
 }
 
+async function runWithConcurrency<T>(
+  items: T[],
+  concurrency: number,
+  worker: (item: T) => Promise<void>
+): Promise<void> {
+  const queue = [...items];
+  const workers = Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
+    while (queue.length > 0) {
+      const next = queue.shift();
+      if (next !== undefined) {
+        await worker(next);
+      }
+    }
+  });
+  await Promise.all(workers);
+}
+
+const CONFIRMATION_EMAIL_WAIT_MS = 2500;
+const BULK_EMAIL_CONCURRENCY = 5;
+
 export const cmsRouter = Router();
 
 // GET /api/system/time - Return authoritative server time in Asia/Ho_Chi_Minh (Public)
@@ -141,11 +161,12 @@ cmsRouter.get('/applications', requireAuth, requireNormalSession, requireRecruit
 // POST /api/applications/track - Secure public status lookup requiring BOTH studentId & applicationCode
 cmsRouter.post('/applications/track', (req, res) => {
   const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
-  const rate = checkRateLimit(`track-app-ip-${clientIp}`, 20, 15 * 60 * 1000);
-  if (!rate.allowed) {
+  // Campus Wi-Fi NAT-friendly IP ceiling (60/15m) + strict per-MSSV anti-bruteforce cap (10/15m)
+  const ipRate = checkRateLimit(`track-app-ip-${clientIp}`, 60, 15 * 60 * 1000);
+  if (!ipRate.allowed) {
     return res.status(429).json({
       success: false,
-      message: `Bạn đã tra cứu quá nhiều lần. Vui lòng thử lại sau ${Math.ceil((rate.retryAfterSec || 60) / 60)} phút.`
+      message: `Mạng của bạn đang có quá nhiều lượt tra cứu. Vui lòng thử lại sau ${Math.ceil((ipRate.retryAfterSec || 60) / 60)} phút.`
     });
   }
 
@@ -156,6 +177,14 @@ cmsRouter.post('/applications/track', (req, res) => {
     return res.status(400).json({
       success: false,
       message: 'Vui lòng nhập đầy đủ cả Mã số sinh viên (MSSV) và Mã hồ sơ để tra cứu bảo mật.'
+    });
+  }
+
+  const mssvRate = checkRateLimit(`track-app-mssv-${rawStudentId.toLowerCase()}`, 10, 15 * 60 * 1000);
+  if (!mssvRate.allowed) {
+    return res.status(429).json({
+      success: false,
+      message: `Bạn đã tra cứu MSSV này quá nhiều lần. Vui lòng thử lại sau ${Math.ceil((mssvRate.retryAfterSec || 60) / 60)} phút.`
     });
   }
 
@@ -231,13 +260,13 @@ cmsRouter.post('/applications', async (req, res) => {
     });
   }
 
-  // 2. Rate-limit open submission attempts (5 requests / 15 min per IP)
+  // 2. Campus Wi-Fi NAT-friendly IP rate-limit (40 submits / 15 min per shared campus/dorm IP)
   const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
-  const rate = checkRateLimit(`submit-app-ip-${clientIp}`, 5, 15 * 60 * 1000);
+  const rate = checkRateLimit(`submit-app-ip-${clientIp}`, 40, 15 * 60 * 1000);
   if (!rate.allowed) {
     return res.status(429).json({
       success: false,
-      message: `Bạn đã gửi quá nhiều yêu cầu nộp đơn từ thiết bị này. Vui lòng thử lại sau ${Math.ceil((rate.retryAfterSec || 60) / 60)} phút.`
+      message: `Đang có quá nhiều lượt nộp đơn từ cùng mạng này. Vui lòng thử lại sau ${Math.ceil((rate.retryAfterSec || 60) / 60)} phút.`
     });
   }
 
@@ -364,6 +393,16 @@ cmsRouter.post('/applications', async (req, res) => {
     });
   }
 
+  // Per-applicant rate-limit (prevents single student/bot hammering while keeping shared campus Wi-Fi open)
+  const mssvSubmitRate = checkRateLimit(`submit-app-mssv-${trimmedStudentId.toLowerCase()}`, 3, 15 * 60 * 1000);
+  const emailSubmitRate = checkRateLimit(`submit-app-email-${trimmedEmail}`, 3, 15 * 60 * 1000);
+  if (!mssvSubmitRate.allowed || !emailSubmitRate.allowed) {
+    return res.status(429).json({
+      success: false,
+      message: 'Bạn đã gửi yêu cầu cho MSSV hoặc email này quá nhiều lần. Vui lòng thử lại sau ít phút.'
+    });
+  }
+
   const currentBatchId = getCurrentBatchId(settings);
 
   // 3. Duplicate prevention: active club members (excluding guest/applicant accounts) OR existing active application in current recruitmentBatchId
@@ -435,30 +474,6 @@ cmsRouter.post('/applications', async (req, res) => {
 
   store.applications.unshift(newApp);
 
-  // Send confirmation email gracefully (never abort submission if SMTP is unconfigured)
-  const host = getPublicAppUrl(req);
-  const trackingUrl = `${host}/join?tab=track&code=${encodeURIComponent(newApp.id)}&mssv=${encodeURIComponent(newApp.studentId)}`;
-  let emailDelivery: any = null;
-  try {
-    emailDelivery = await sendRecruitmentConfirmationEmail({
-      to: newApp.email,
-      fullName: newApp.fullName,
-      applicationCode: newApp.id,
-      studentId: newApp.studentId,
-      trackingUrl,
-      batchName: newApp.recruitmentBatch
-    });
-    newApp.emailHistory!.unshift({
-      type: 'confirmation',
-      sentAt: new Date().toISOString(),
-      success: Boolean(emailDelivery.success),
-      deliveryMethod: emailDelivery.deliveryMethod,
-      note: 'Email xác nhận tiếp nhận hồ sơ kèm mã tra cứu'
-    });
-  } catch (err) {
-    console.error('[Recruitment] Failed to send confirmation email:', err);
-  }
-
   store.auditLogs.unshift({
     id: `audit-${Date.now()}`,
     timestamp: nowISO,
@@ -471,7 +486,50 @@ cmsRouter.post('/applications', async (req, res) => {
     details: `Ứng viên ${newApp.fullName} (${newApp.studentId}) nộp hồ sơ đợt "${newApp.recruitmentBatch}"`
   });
 
+  // Persist immediately BEFORE touching SMTP so applicant data is 100% durable right away
   db.save();
+
+  // Send confirmation email with bounded 2.5s response wait: fast SMTP returns exact status immediately,
+  // while slow SMTP never stalls the applicant's receipt screen and completes cleanly in the background.
+  const host = getPublicAppUrl(req);
+  const trackingUrl = `${host}/join?tab=track&code=${encodeURIComponent(newApp.id)}&mssv=${encodeURIComponent(newApp.studentId)}`;
+  let emailDelivery: any = null;
+
+  const emailTask = sendRecruitmentConfirmationEmail({
+    to: newApp.email,
+    fullName: newApp.fullName,
+    applicationCode: newApp.id,
+    studentId: newApp.studentId,
+    trackingUrl,
+    batchName: newApp.recruitmentBatch
+  })
+    .then(delivery => {
+      newApp.emailHistory!.unshift({
+        type: 'confirmation',
+        sentAt: new Date().toISOString(),
+        success: Boolean(delivery.success),
+        deliveryMethod: delivery.deliveryMethod,
+        note: 'Email xác nhận tiếp nhận hồ sơ kèm mã tra cứu'
+      });
+      db.save();
+      return delivery;
+    })
+    .catch(err => {
+      console.error('[Recruitment] Failed to send confirmation email:', err);
+      return null;
+    });
+
+  let timeoutHandle: NodeJS.Timeout | null = null;
+  const timeoutPromise = new Promise<'TIMEOUT'>(resolve => {
+    timeoutHandle = setTimeout(() => resolve('TIMEOUT'), CONFIRMATION_EMAIL_WAIT_MS);
+    timeoutHandle.unref?.();
+  });
+
+  const raced = await Promise.race([emailTask, timeoutPromise]);
+  if (timeoutHandle) clearTimeout(timeoutHandle);
+  if (raced !== 'TIMEOUT') {
+    emailDelivery = raced;
+  }
 
   return res.json({
     success: true,
@@ -704,6 +762,7 @@ cmsRouter.post(
     let skippedCount = 0;
     let emailedCount = 0;
     const failedEmails: string[] = [];
+    const appsToEmail: Application[] = [];
 
     for (const app of store.applications || []) {
       if (!idSet.has(app.id)) continue;
@@ -727,8 +786,14 @@ cmsRouter.post(
         emailSent: false
       };
       invitedCount++;
-
       if (sendEmail !== false) {
+        appsToEmail.push(app);
+      }
+    }
+
+    // Dispatch bulk interview invitation emails in controlled parallel batches of 5 (5x faster, avoids HTTP timeout)
+    if (appsToEmail.length > 0) {
+      await runWithConcurrency(appsToEmail, BULK_EMAIL_CONCURRENCY, async app => {
         const trackingUrl = `${host}/join?tab=track&code=${encodeURIComponent(app.id)}&mssv=${encodeURIComponent(app.studentId)}`;
         try {
           const delivery = await sendRecruitmentInterviewInviteEmail({
@@ -741,9 +806,11 @@ cmsRouter.post(
             notes: notes || undefined,
             trackingUrl
           });
-          app.interview.emailSent = Boolean(delivery.success);
-          app.interview.deliveryMethod = delivery.deliveryMethod;
-          app.emailHistory.unshift({
+          if (app.interview) {
+            app.interview.emailSent = Boolean(delivery.success);
+            app.interview.deliveryMethod = delivery.deliveryMethod;
+          }
+          app.emailHistory!.unshift({
             type: 'interview_invite',
             sentAt: new Date().toISOString(),
             success: Boolean(delivery.success),
@@ -758,7 +825,7 @@ cmsRouter.post(
         } catch {
           failedEmails.push(app.email);
         }
-      }
+      });
     }
 
     store.auditLogs.unshift({
@@ -1088,11 +1155,11 @@ cmsRouter.delete(
 // POST /api/recruitment/waitlist - Public signup for early recruitment notification
 cmsRouter.post('/recruitment/waitlist', (req, res) => {
   const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
-  const rate = checkRateLimit(`waitlist-ip-${clientIp}`, 5, 15 * 60 * 1000);
+  const rate = checkRateLimit(`waitlist-ip-${clientIp}`, 30, 15 * 60 * 1000);
   if (!rate.allowed) {
     return res.status(429).json({
       success: false,
-      message: `Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau ${Math.ceil((rate.retryAfterSec || 60) / 60)} phút.`
+      message: `Mạng của bạn đang gửi quá nhiều yêu cầu. Vui lòng thử lại sau ${Math.ceil((rate.retryAfterSec || 60) / 60)} phút.`
     });
   }
 
@@ -1104,6 +1171,14 @@ cmsRouter.post('/recruitment/waitlist', (req, res) => {
     return res.status(400).json({
       success: false,
       message: 'Vui lòng nhập địa chỉ email hợp lệ để nhận thông báo mở đợt tuyển.'
+    });
+  }
+
+  const emailRate = checkRateLimit(`waitlist-email-${email}`, 3, 15 * 60 * 1000);
+  if (!emailRate.allowed) {
+    return res.status(429).json({
+      success: false,
+      message: 'Email này đã gửi yêu cầu quá nhiều lần. Vui lòng thử lại sau ít phút.'
     });
   }
 
@@ -1190,13 +1265,17 @@ cmsRouter.post(
     let notifiedCount = 0;
     let alreadyNotifiedCount = 0;
     const failedEmails: string[] = [];
+    const pendingEntries: RecruitmentWaitlistEntry[] = [];
 
     for (const entry of waitlist) {
       if (entry.batchIdNotified === currentBatchId) {
         alreadyNotifiedCount++;
-        continue;
+      } else {
+        pendingEntries.push(entry);
       }
+    }
 
+    await runWithConcurrency(pendingEntries, BULK_EMAIL_CONCURRENCY, async entry => {
       try {
         const delivery = await sendRecruitmentWaitlistOpenEmail({
           to: entry.email,
@@ -1215,7 +1294,7 @@ cmsRouter.post(
       } catch {
         failedEmails.push(entry.email);
       }
-    }
+    });
 
     if (notifiedCount > 0) {
       store.auditLogs.unshift({

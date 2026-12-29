@@ -981,6 +981,12 @@ export const AdminApplicationsPage: React.FC = () => {
                 <span>Tự động gửi email mời phỏng vấn trực tiếp cho từng ứng viên đã chọn</span>
               </label>
 
+              {bulkInterview.sendEmail && selectedIds.length > 30 && (
+                <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3 text-[11px] text-amber-200 leading-relaxed">
+                  Mẹo: Khi dùng gói email miễn phí (Resend 100/ngày, Brevo 300/ngày), bạn nên gửi theo từng đợt 20–30 hồ sơ để tránh chạm giới hạn gửi/ngày.
+                </div>
+              )}
+
               <div className="pt-3 border-t border-slate-800 flex items-center justify-end gap-2">
                 <button
                   type="button"
